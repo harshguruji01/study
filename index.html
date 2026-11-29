@@ -43,7 +43,7 @@
       "email": "contact@webguruji.online",
       "url": "https://webguruji.online"
     },
-    "downloadUrl": "https://gurustudy.webguruji.online/downloads/GuruStudy-v1.0.apk"
+    "downloadUrl": "https://github.com/harshguruji01/study/releases/latest/download/GuruStudy-latest.apk"
   }
   </script>
 
@@ -693,13 +693,13 @@
         <li><a href="#faq">FAQ</a></li>
       </ul>
 
-      <div style="display: flex; gap: 10px; align-items: center;">
-        <button class="btn btn-glass" id="btn-pwa-install-header" style="display: none; padding: 8px 14px; font-size: 0.8rem;">
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <button class="btn btn-glass" id="btn-pwa-install-header" style="display: none; padding: 6px 12px; font-size: 0.78rem; white-space: nowrap;">
           📲 Install PWA
         </button>
-        <button class="btn btn-glow" id="btn-open-apk-modal-nav">
-          Get APK (v2.1)
-        </button>
+        <a href="/downloads.html" class="btn btn-glow" id="btn-open-apk-modal-nav" style="padding: 6px 12px; font-size: 0.78rem; white-space: nowrap; text-decoration: none;">
+          📥 Download
+        </a>
       </div>
     </div>
   </header>
@@ -736,10 +736,13 @@
       </div>
     </div>
 
-    <div class="hero-ctas">
-      <button class="btn btn-glow" style="padding: 14px 28px; font-size: 1rem;" id="hero-btn-apk-dl">
-        📥 Download Android APK (v2.1 • Direct)
-      </button>
+    <div class="hero-ctas" style="gap: 10px; flex-wrap: wrap;">
+      <a href="/downloads.html" class="btn btn-glow" style="padding: 9px 18px; font-size: 0.85rem; text-decoration: none; white-space: nowrap;" id="hero-btn-apk-dl">
+        📥 Download App
+      </a>
+      <a href="https://github.com/harshguruji01/study/releases/latest/download/GuruStudy-latest.apk" class="btn btn-glass" style="padding: 9px 16px; font-size: 0.85rem; text-decoration: none; white-space: nowrap;">
+        📲 Install Latest APK
+      </a>
       <a href="/app/" class="btn btn-glass" style="padding: 14px 28px; font-size: 1rem;" id="hero-btn-open-web">
         Open Live Web App →
       </a>
@@ -1013,8 +1016,8 @@
           📷 Scan with your phone camera to download directly to your mobile device!
         </div>
 
-        <a href="/downloads/GuruStudy-v1.0.apk" download class="btn btn-glow" style="width: 100%; padding: 12px; font-size: 0.95rem; margin-bottom: 12px;">
-          📥 Download APK Directly (.apk)
+        <a href="https://github.com/harshguruji01/study/releases/latest/download/GuruStudy-latest.apk" class="btn btn-glow" style="width: 100%; padding: 10px; font-size: 0.9rem; margin-bottom: 12px;">
+          📥 Download Latest APK (.apk)
         </a>
 
         <!-- 3-Step Visual Installation Guide -->
@@ -1082,7 +1085,7 @@
       <div class="container" style="padding: 40px 24px;">
         <strong>GuruStudy</strong> by HarshGuruJi •
         <a href="/app/">Launch Web App</a> •
-        <a href="/downloads/GuruStudy-v1.0.apk" download>Download APK</a> •
+        <a href="/downloads.html">Downloads</a> •
         <a href="https://webguruji.online/" target="_blank" rel="noopener">HarshGuruJi</a> •
         <a href="https://store.webguruji.online/" target="_blank" rel="noopener">GuruStore</a> •
         <a href="https://books.webguruji.online/" target="_blank" rel="noopener">NCERT Books</a> •
@@ -1357,16 +1360,12 @@
       modal.classList.remove('active');
     });
 
-    // 8. Smart APK Download Modal (Web App UI Prompt 4)
+    // 8. Smart Download Page Navigation
     const apkModal = document.getElementById('apk-download-modal');
-    function openApkModal() {
-      apkModal.classList.add('active');
+    const closeApkBtn = document.getElementById('btn-close-apk-modal');
+    if (closeApkBtn && apkModal) {
+      closeApkBtn.addEventListener('click', () => apkModal.classList.remove('active'));
     }
-    document.getElementById('hero-btn-apk-dl').addEventListener('click', openApkModal);
-    document.getElementById('btn-open-apk-modal-nav').addEventListener('click', openApkModal);
-    document.getElementById('btn-close-apk-modal').addEventListener('click', () => {
-      apkModal.classList.remove('active');
-    });
 
     // 9. PWA 1-Click Install Button (Web App UI Prompt 4)
     let deferredPrompt = null;
@@ -1413,8 +1412,5 @@
   <!-- Cross-Platform OTA Auto-Updater (Linux, Windows, macOS, Android) -->
   <script src="/app/js/auto-updater.js" defer></script>
 
-  <!-- Botpress Webchat Floating Widget (HarshGuruJi Main Site Bot) -->
-  <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
-  <script src="https://files.bpcontent.cloud/2026/11/14/13/20261114133455-OVF8F1K0.js" defer></script>
 </body>
 </html>

@@ -7,6 +7,7 @@ const CACHE_NAME = 'gurustudy-v2.2.6';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
+  '/downloads.html',
   '/manifest.json',
   '/app/',
   '/app/index.html',

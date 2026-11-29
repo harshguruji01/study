@@ -1,4 +1,4 @@
-name: Auto-Publish OTA Update (Android APK + Web/Desktop)
+name: Auto-Publish OTA Update (Android APK + Windows/macOS/Linux)
 
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
         id: ver
         run: |
           VC=$((10 + ${{ github.run_number }}))
-          VN="2.2.${{ github.run_number }}"
+          VN="2.3.${{ github.run_number }}"
           echo "version_code=$VC" >> $GITHUB_OUTPUT
           echo "version_name=$VN" >> $GITHUB_OUTPUT
           sed -i "s/versionCode = .*/versionCode = $VC/" android/app/build.gradle.kts
@@ -35,21 +35,29 @@ jobs:
         working-directory: android
         run: ./gradlew testDebugUnitTest assembleRelease --console=plain
 
-      - name: Prepare Release APK & SHA-256
-        id: apk
+      - name: Package All 4 OS Releases (Android, Windows, macOS, Linux)
+        id: pkg
         run: |
           APK_PATH=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
           cp "$APK_PATH" GuruStudy-latest.apk
           SHA=$(sha256sum GuruStudy-latest.apk | awk '{print $1}')
           echo "sha256=$SHA" >> $GITHUB_OUTPUT
+          chmod +x desktop/macos/GuruStudy-macOS.command desktop/linux/GuruStudy-Linux.sh
+          zip -j desktop/GuruStudy-Windows.zip desktop/windows/GuruStudy-Windows.cmd
+          zip -j desktop/GuruStudy-macOS.zip desktop/macos/GuruStudy-macOS.command
+          tar -czf desktop/GuruStudy-Linux.tar.gz -C desktop/linux GuruStudy-Linux.sh
 
-      - name: Publish GitHub Release
+      - name: Publish GitHub Release (All 4 OS Assets)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version_name }}
           name: GuruStudy v${{ steps.ver.outputs.version_name }}
-          body: "Automatic OTA release from commit ${{ github.sha }}"
-          files: GuruStudy-latest.apk
+          body: "Automatic Multi-OS OTA release from commit ${{ github.sha }}"
+          files: |
+            GuruStudy-latest.apk
+            desktop/GuruStudy-Windows.zip
+            desktop/GuruStudy-macOS.zip
+            desktop/GuruStudy-Linux.tar.gz
 
       - name: Update OTA Manifest & Service Worker Cache
         run: |
@@ -62,13 +70,13 @@ jobs:
             "minRequiredVersion": 1,
             "forceUpdate": false,
             "apkUrl": "$APK_URL",
-            "sha256": "${{ steps.apk.outputs.sha256 }}",
+            "sha256": "${{ steps.pkg.outputs.sha256 }}",
             "announcement": "New GuruStudy v${{ steps.ver.outputs.version_name }} is ready! Tap Download Now to update automatically."
           }
           EOF
           sed -i "s/const CACHE_NAME = '.*';/const CACHE_NAME = 'gurustudy-v${{ steps.ver.outputs.version_name }}';/" service-worker.js
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/manifest.json service-worker.js android/app/build.gradle.kts
+          git add data/manifest.json service-worker.js android/app/build.gradle.kts desktop/GuruStudy-Windows.zip desktop/GuruStudy-macOS.zip desktop/GuruStudy-Linux.tar.gz
           git commit -m "chore(ota): publish v${{ steps.ver.outputs.version_name }} [skip ci]"
           git push
