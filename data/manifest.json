@@ -1,8 +1,10 @@
 {
-  "versionCode": 4,
-  "versionName": "2.2.0",
+  "versionCode": 11,
+  "versionName": "2.2.1",
   "syllabusVersion": 2,
   "minRequiredVersion": 1,
-  "announcement": "GuruStudy Vol 1 & Vol 2 Ultra-Advanced Edition live on study.webguruji.online",
-  "sha256": ""
+  "forceUpdate": false,
+  "apkUrl": "https://github.com/harshguruji01/study/releases/download/v2.2.1/GuruStudy-latest.apk",
+  "sha256": "aa7dbb94100dd6d6b46548088c956e46d2acd8ae81ce3cd0bfd789228cbee495",
+  "announcement": "New GuruStudy v2.2.1 is ready! Tap Download Now to update automatically."
 }
