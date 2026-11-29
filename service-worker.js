@@ -3,11 +3,33 @@
  * URL: https://gurustudy.webguruji.online
  */
 
-const CACHE_NAME = 'gurustudy-v2.3.8';
+const CACHE_NAME = 'gurustudy-v2.4.0';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/downloads.html',
+  '/downloads/android/',
+  '/downloads/android/8/',
+  '/downloads/android/9/',
+  '/downloads/android/10/',
+  '/downloads/android/11/',
+  '/downloads/android/12/',
+  '/downloads/android/13/',
+  '/downloads/android/14/',
+  '/downloads/android/15/',
+  '/downloads/windows/',
+  '/downloads/windows/10/',
+  '/downloads/windows/11/',
+  '/downloads/macos/',
+  '/downloads/macos/monterey/',
+  '/downloads/macos/ventura/',
+  '/downloads/macos/sonoma/',
+  '/downloads/macos/sequoia/',
+  '/downloads/linux/',
+  '/downloads/linux/ubuntu/',
+  '/downloads/linux/fedora/',
+  '/downloads/linux/arch/',
+  '/downloads/linux/debian/',
   '/manifest.json',
   '/app/',
   '/app/index.html',

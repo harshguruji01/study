@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download GuruStudy for Windows — GuruStudy</title>
+<meta name="description" content="Download GuruStudy for Windows 10 and 11. Free study app for CBSE, NEET, JEE.">
+<meta property="og:title" content="Download GuruStudy for Windows — GuruStudy">
+<meta property="og:description" content="Download GuruStudy for Windows 10 and 11. Free study app for CBSE, NEET, JEE.">
+<meta property="og:image" content="https://study.webguruji.online/icon-512.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0B1120;--surface:#0F172A;--border:#1E293B;
+  --text:#F8FAFC;--muted:#94A3B8;--accent:#2563EB;--accent2:#3B82F6;
+  --green:#10B981;--green-pale:rgba(16,185,129,.15);--green-border:rgba(16,185,129,.4);
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100dvh;line-height:1.5}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;
+  background:rgba(15,23,42,.95);border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:99}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:1.05rem}
+.brand img{width:32px;height:32px;border-radius:8px}
+.nav-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-sm{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;
+  font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap;
+  border:1px solid var(--border);color:#E2E8F0;background:var(--surface);cursor:pointer;transition:.18s}
+.btn-sm:hover{background:#1E293B;border-color:#334155}
+.btn-sm.primary{background:var(--accent);border-color:var(--accent2);color:#fff}
+.btn-sm.primary:hover{background:#1D4ED8}
+.container{max-width:860px;margin:0 auto;padding:40px 18px 72px}
+.hero{text-align:center;margin-bottom:36px}
+.hero-icon{font-size:4rem;margin-bottom:12px;filter:drop-shadow(0 0 24px rgba(37,99,235,.5))}
+.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;margin-bottom:10px;
+  background:linear-gradient(135deg,#E2E8F0,#94A3B8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .sub{color:var(--muted);font-size:.95rem;max-width:580px;margin:0 auto}
+.ota-badge{display:inline-block;margin-top:14px;padding:5px 14px;border-radius:999px;
+  background:var(--green-pale);border:1px solid var(--green-border);color:#34D399;font-size:.78rem;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 24px;margin-bottom:20px}
+.card-title{font-size:1.1rem;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card-desc{color:var(--muted);font-size:.88rem;margin-bottom:18px;line-height:1.6}
+.download-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;
+  border-radius:14px;font-size:1rem;font-weight:800;text-decoration:none;cursor:pointer;border:none;
+  background:linear-gradient(135deg,var(--accent),var(--green));color:#fff;
+  box-shadow:0 4px 24px rgba(37,99,235,.35);transition:.2s;width:100%;justify-content:center}
+.download-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(37,99,235,.5)}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
+.meta-item{background:rgba(30,41,59,.5);border:1px solid var(--border);border-radius:12px;
+  padding:12px 14px;font-size:.82rem}
+.meta-label{color:var(--muted);margin-bottom:3px;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+.meta-value{font-weight:700;color:var(--text)}
+.version-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:16px}
+.ver-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 10px;
+  border-radius:12px;font-size:.85rem;font-weight:700;text-decoration:none;
+  background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.3);color:#93C5FD;transition:.18s}
+.ver-btn:hover{background:rgba(37,99,235,.25);border-color:#3B82F6;color:#fff}
+.ver-btn.active{background:var(--accent);border-color:var(--accent2);color:#fff}
+.steps{counter-reset:step;margin-top:16px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;flex-shrink:0;margin-top:1px}
+.step-text{font-size:.9rem;color:var(--muted);line-height:1.6}
+.step-text strong{color:var(--text)}
+.note{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.25);border-radius:12px;
+  padding:12px 16px;color:#FCD34D;font-size:.84rem;margin-top:16px;line-height:1.6}
+.breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:24px}
+.breadcrumb a{color:#60A5FA;text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+@media(max-width:480px){
+  .download-btn{font-size:.9rem;padding:13px 20px}
+  .hero-icon{font-size:3rem}
+}
+
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <a class="brand" href="/">
+    <img src="/icon-192.png" alt="GuruStudy logo">
+    <span>GuruStudy</span>
+  </a>
+  <div class="nav-actions">
+    <a href="/" class="btn-sm">🏠 Home</a>
+    <a href="/downloads.html" class="btn-sm primary">📥 All Downloads</a>
+    <a href="/app/" class="btn-sm">🌐 Web App</a>
+  </div>
+</nav>
+<div class="container">
+
+<p class="breadcrumb"><a href="/">Home</a> › <a href="/downloads.html">Downloads</a> › Windows</p>
+<div class="hero">
+  <div class="hero-icon">🪟</div>
+  <h1>GuruStudy for Windows</h1>
+  <p class="sub">Lightweight launcher for Windows 10 &amp; 11. No heavy install — just extract &amp; launch.</p>
+  <span class="ota-badge">⚡ Auto-updates • Always latest build</span>
+</div>
+
+<div class="card">
+  <div class="card-title">⬇️ Quick Download</div>
+  <p class="card-desc">Works on Windows 10 and Windows 11, 64-bit.</p>
+  <a href="https://github.com/harshguruji01/study/releases/latest/download/GuruStudy-Windows.zip" class="download-btn" id="dlBtn">⬇️ Download GuruStudy-Windows.zip</a>
+</div>
+
+<div class="card">
+  <div class="card-title">🪟 Choose Your Windows Version</div>
+  <div class="version-grid">
+    <a href="/downloads/windows/10/" class="ver-btn">🪟 Windows 10</a>
+<a href="/downloads/windows/11/" class="ver-btn">🪟 Windows 11</a>
+
+  </div>
+</div>
+
+<script>
+  fetch('https://api.github.com/repos/harshguruji01/study/releases/latest')
+    .then(r=>r.json()).then(d=>{
+      if(d && d.tag_name) document.getElementById('appVer').textContent = d.tag_name;
+    }).catch(()=>{});
+</script>
+
+</div>
+</body>
+</html>
