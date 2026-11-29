@@ -3,7 +3,7 @@
  * URL: https://gurustudy.webguruji.online
  */
 
-const CACHE_NAME = 'gurustudy-v2.2.4';
+const CACHE_NAME = 'gurustudy-v2.2.5';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
