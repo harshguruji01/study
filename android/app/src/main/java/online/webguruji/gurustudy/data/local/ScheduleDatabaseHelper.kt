@@ -23,7 +23,7 @@ class ScheduleDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATAB
 
     companion object {
         const val DATABASE_NAME = "gurustudy_database.db"
-        const val DATABASE_VERSION = 4
+        const val DATABASE_VERSION = 5
 
         // Table Schedules (88-Day Roadmap)
         const val TABLE_SCHEDULE = "study_schedule"
@@ -57,6 +57,42 @@ class ScheduleDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATAB
         const val COL_MISTAKE_CORRECT = "correct_answer"
         const val COL_MISTAKE_EXP = "explanation"
         const val COL_MISTAKE_DATE = "date_added"
+        const val COL_MISTAKE_REASON = "reason_tag"
+        const val COL_MISTAKE_REP_COUNT = "repetition_count"
+        const val COL_MISTAKE_INTERVAL = "interval_days"
+        const val COL_MISTAKE_NEXT_REVIEW = "next_review_at"
+        const val COL_MISTAKE_CONQUERED = "is_conquered"
+
+        // Table Timestamp Notes (Prompt 13)
+        const val TABLE_TIMESTAMP_NOTES = "timestamp_notes"
+        const val COL_TNOTE_ID = "id"
+        const val COL_TNOTE_VIDEO_ID = "video_id"
+        const val COL_TNOTE_CHAPTER_KEY = "chapter_key"
+        const val COL_TNOTE_SEC = "timestamp_sec"
+        const val COL_TNOTE_FMT = "timestamp_fmt"
+        const val COL_TNOTE_TEXT = "note_text"
+        const val COL_TNOTE_CREATED = "created_at"
+
+        // Table Mock Test Records (Prompts 20, 30, 37)
+        const val TABLE_MOCK_RECORDS = "mock_test_records"
+        const val COL_MOCK_ID = "id"
+        const val COL_MOCK_TITLE = "title"
+        const val COL_MOCK_SUBJ = "subject_name"
+        const val COL_MOCK_SCORE = "score_obtained"
+        const val COL_MOCK_TOTAL = "total_marks"
+        const val COL_MOCK_ACC = "accuracy_pct"
+        const val COL_MOCK_AVG_SEC = "avg_sec_per_q"
+        const val COL_MOCK_TS = "timestamp_ms"
+        const val COL_MOCK_FLAGGED = "is_flagged"
+        const val COL_MOCK_FAIR = "verified_fair_play"
+
+        // Table Offline Sync Queue (Prompt 05)
+        const val TABLE_SYNC_QUEUE = "sync_queue"
+        const val COL_SYNC_ID = "id"
+        const val COL_SYNC_ENTITY_TYPE = "entity_type"
+        const val COL_SYNC_PAYLOAD = "payload_json"
+        const val COL_SYNC_CREATED = "created_at"
+        const val COL_SYNC_RETRIES = "retry_count"
 
         // Table Focus Sessions
         const val TABLE_FOCUS_SESSIONS = "focus_sessions"
@@ -103,7 +139,49 @@ class ScheduleDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATAB
                 $COL_MISTAKE_WRONG TEXT,
                 $COL_MISTAKE_CORRECT TEXT,
                 $COL_MISTAKE_EXP TEXT,
-                $COL_MISTAKE_DATE TEXT
+                $COL_MISTAKE_DATE TEXT,
+                $COL_MISTAKE_REASON TEXT DEFAULT '',
+                $COL_MISTAKE_REP_COUNT INTEGER DEFAULT 0,
+                $COL_MISTAKE_INTERVAL INTEGER DEFAULT 1,
+                $COL_MISTAKE_NEXT_REVIEW INTEGER DEFAULT 0,
+                $COL_MISTAKE_CONQUERED INTEGER DEFAULT 0
+            )
+        """.trimIndent()
+
+        val createTimestampNotesTable = """
+            CREATE TABLE IF NOT EXISTS $TABLE_TIMESTAMP_NOTES (
+                $COL_TNOTE_ID TEXT PRIMARY KEY,
+                $COL_TNOTE_VIDEO_ID TEXT,
+                $COL_TNOTE_CHAPTER_KEY TEXT,
+                $COL_TNOTE_SEC INTEGER,
+                $COL_TNOTE_FMT TEXT,
+                $COL_TNOTE_TEXT TEXT,
+                $COL_TNOTE_CREATED INTEGER
+            )
+        """.trimIndent()
+
+        val createMockRecordsTable = """
+            CREATE TABLE IF NOT EXISTS $TABLE_MOCK_RECORDS (
+                $COL_MOCK_ID TEXT PRIMARY KEY,
+                $COL_MOCK_TITLE TEXT,
+                $COL_MOCK_SUBJ TEXT,
+                $COL_MOCK_SCORE REAL,
+                $COL_MOCK_TOTAL REAL,
+                $COL_MOCK_ACC INTEGER,
+                $COL_MOCK_AVG_SEC INTEGER,
+                $COL_MOCK_TS INTEGER,
+                $COL_MOCK_FLAGGED INTEGER DEFAULT 0,
+                $COL_MOCK_FAIR INTEGER DEFAULT 1
+            )
+        """.trimIndent()
+
+        val createSyncQueueTable = """
+            CREATE TABLE IF NOT EXISTS $TABLE_SYNC_QUEUE (
+                $COL_SYNC_ID TEXT PRIMARY KEY,
+                $COL_SYNC_ENTITY_TYPE TEXT,
+                $COL_SYNC_PAYLOAD TEXT,
+                $COL_SYNC_CREATED INTEGER,
+                $COL_SYNC_RETRIES INTEGER DEFAULT 0
             )
         """.trimIndent()
 
@@ -122,6 +200,9 @@ class ScheduleDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATAB
         db.execSQL(createScheduleTable)
         db.execSQL(createMistakesTable)
         db.execSQL(createFocusTable)
+        db.execSQL(createTimestampNotesTable)
+        db.execSQL(createMockRecordsTable)
+        db.execSQL(createSyncQueueTable)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -161,6 +242,47 @@ class ScheduleDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATAB
             ensureColumnExists(db, TABLE_SCHEDULE, COL_SCHEDULED_TIME, "TEXT")
             ensureColumnExists(db, TABLE_SCHEDULE, COL_ALARM_ENABLED, "INTEGER DEFAULT 0")
         }
+        if (oldVersion < 5) {
+            ensureColumnExists(db, TABLE_MISTAKES, COL_MISTAKE_REASON, "TEXT DEFAULT ''")
+            ensureColumnExists(db, TABLE_MISTAKES, COL_MISTAKE_REP_COUNT, "INTEGER DEFAULT 0")
+            ensureColumnExists(db, TABLE_MISTAKES, COL_MISTAKE_INTERVAL, "INTEGER DEFAULT 1")
+            ensureColumnExists(db, TABLE_MISTAKES, COL_MISTAKE_NEXT_REVIEW, "INTEGER DEFAULT 0")
+            ensureColumnExists(db, TABLE_MISTAKES, COL_MISTAKE_CONQUERED, "INTEGER DEFAULT 0")
+            db.execSQL("""
+                CREATE TABLE IF NOT EXISTS $TABLE_TIMESTAMP_NOTES (
+                    $COL_TNOTE_ID TEXT PRIMARY KEY,
+                    $COL_TNOTE_VIDEO_ID TEXT,
+                    $COL_TNOTE_CHAPTER_KEY TEXT,
+                    $COL_TNOTE_SEC INTEGER,
+                    $COL_TNOTE_FMT TEXT,
+                    $COL_TNOTE_TEXT TEXT,
+                    $COL_TNOTE_CREATED INTEGER
+                )
+            """.trimIndent())
+            db.execSQL("""
+                CREATE TABLE IF NOT EXISTS $TABLE_MOCK_RECORDS (
+                    $COL_MOCK_ID TEXT PRIMARY KEY,
+                    $COL_MOCK_TITLE TEXT,
+                    $COL_MOCK_SUBJ TEXT,
+                    $COL_MOCK_SCORE REAL,
+                    $COL_MOCK_TOTAL REAL,
+                    $COL_MOCK_ACC INTEGER,
+                    $COL_MOCK_AVG_SEC INTEGER,
+                    $COL_MOCK_TS INTEGER,
+                    $COL_MOCK_FLAGGED INTEGER DEFAULT 0,
+                    $COL_MOCK_FAIR INTEGER DEFAULT 1
+                )
+            """.trimIndent())
+            db.execSQL("""
+                CREATE TABLE IF NOT EXISTS $TABLE_SYNC_QUEUE (
+                    $COL_SYNC_ID TEXT PRIMARY KEY,
+                    $COL_SYNC_ENTITY_TYPE TEXT,
+                    $COL_SYNC_PAYLOAD TEXT,
+                    $COL_SYNC_CREATED INTEGER,
+                    $COL_SYNC_RETRIES INTEGER DEFAULT 0
+                )
+            """.trimIndent())
+        }
     }
 
     private fun ensureColumnExists(db: SQLiteDatabase, tableName: String, columnName: String, columnType: String) {
@@ -192,6 +314,16 @@ class ScheduleDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATAB
     private fun android.database.Cursor.getIntSafe(columnName: String, defaultValue: Int = 0): Int {
         val index = getColumnIndex(columnName)
         return if (index != -1 && !isNull(index)) getInt(index) else defaultValue
+    }
+
+    private fun android.database.Cursor.getLongSafe(columnName: String, defaultValue: Long = 0L): Long {
+        val index = getColumnIndex(columnName)
+        return if (index != -1 && !isNull(index)) getLong(index) else defaultValue
+    }
+
+    private fun android.database.Cursor.getDoubleSafe(columnName: String, defaultValue: Double = 0.0): Double {
+        val index = getColumnIndex(columnName)
+        return if (index != -1 && !isNull(index)) getDouble(index) else defaultValue
     }
 
     @Synchronized
@@ -372,6 +504,11 @@ class ScheduleDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATAB
             put(COL_MISTAKE_CORRECT, item.correctAnswer)
             put(COL_MISTAKE_EXP, item.explanation)
             put(COL_MISTAKE_DATE, item.dateAdded)
+            put(COL_MISTAKE_REASON, item.reasonTag)
+            put(COL_MISTAKE_REP_COUNT, item.repetitionCount)
+            put(COL_MISTAKE_INTERVAL, item.intervalDays)
+            put(COL_MISTAKE_NEXT_REVIEW, if (item.nextReviewAtMillis == 0L) System.currentTimeMillis() + 86_400_000L else item.nextReviewAtMillis)
+            put(COL_MISTAKE_CONQUERED, if (item.isConquered) 1 else 0)
         }
         db.insertWithOnConflict(TABLE_MISTAKES, null, values, SQLiteDatabase.CONFLICT_REPLACE)
     }
@@ -384,19 +521,144 @@ class ScheduleDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATAB
             while (it.moveToNext()) {
                 list.add(
                     MistakeItem(
-                        id = it.getString(it.getColumnIndexOrThrow(COL_MISTAKE_ID)),
-                        subjectName = it.getString(it.getColumnIndexOrThrow(COL_MISTAKE_SUBJ)),
-                        chapterTitle = it.getString(it.getColumnIndexOrThrow(COL_MISTAKE_CHAPTER)),
-                        questionText = it.getString(it.getColumnIndexOrThrow(COL_MISTAKE_QUESTION)),
-                        selectedWrongAnswer = it.getString(it.getColumnIndexOrThrow(COL_MISTAKE_WRONG)),
-                        correctAnswer = it.getString(it.getColumnIndexOrThrow(COL_MISTAKE_CORRECT)),
-                        explanation = it.getString(it.getColumnIndexOrThrow(COL_MISTAKE_EXP)),
-                        dateAdded = it.getString(it.getColumnIndexOrThrow(COL_MISTAKE_DATE))
+                        id = it.getStringSafe(COL_MISTAKE_ID),
+                        subjectName = it.getStringSafe(COL_MISTAKE_SUBJ),
+                        chapterTitle = it.getStringSafe(COL_MISTAKE_CHAPTER),
+                        questionText = it.getStringSafe(COL_MISTAKE_QUESTION),
+                        selectedWrongAnswer = it.getStringSafe(COL_MISTAKE_WRONG),
+                        correctAnswer = it.getStringSafe(COL_MISTAKE_CORRECT),
+                        explanation = it.getStringSafe(COL_MISTAKE_EXP),
+                        dateAdded = it.getStringSafe(COL_MISTAKE_DATE),
+                        reasonTag = it.getStringSafe(COL_MISTAKE_REASON),
+                        repetitionCount = it.getIntSafe(COL_MISTAKE_REP_COUNT, 0),
+                        intervalDays = it.getIntSafe(COL_MISTAKE_INTERVAL, 1),
+                        nextReviewAtMillis = it.getLongSafe(COL_MISTAKE_NEXT_REVIEW, 0L),
+                        isConquered = it.getIntSafe(COL_MISTAKE_CONQUERED, 0) == 1
                     )
                 )
             }
         }
         return list
+    }
+
+    fun updateMistakeReasonTag(id: String, reasonTag: String) {
+        val db = writableDatabase
+        val values = ContentValues().apply { put(COL_MISTAKE_REASON, reasonTag) }
+        db.update(TABLE_MISTAKES, values, "$COL_MISTAKE_ID = ?", arrayOf(id))
+    }
+
+    fun updateMistakeReview(id: String, repetitionCount: Int, intervalDays: Int, nextReviewAtMillis: Long, isConquered: Boolean) {
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put(COL_MISTAKE_REP_COUNT, repetitionCount)
+            put(COL_MISTAKE_INTERVAL, intervalDays)
+            put(COL_MISTAKE_NEXT_REVIEW, nextReviewAtMillis)
+            put(COL_MISTAKE_CONQUERED, if (isConquered) 1 else 0)
+        }
+        db.update(TABLE_MISTAKES, values, "$COL_MISTAKE_ID = ?", arrayOf(id))
+    }
+
+    // Timestamp Notes (Prompt 13)
+    fun addTimestampNote(note: online.webguruji.gurustudy.data.model.TimestampNote) {
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put(COL_TNOTE_ID, note.id)
+            put(COL_TNOTE_VIDEO_ID, note.videoId)
+            put(COL_TNOTE_CHAPTER_KEY, note.chapterKey)
+            put(COL_TNOTE_SEC, note.timestampSeconds)
+            put(COL_TNOTE_FMT, note.timestampFormatted)
+            put(COL_TNOTE_TEXT, note.noteText)
+            put(COL_TNOTE_CREATED, note.createdAtMillis)
+        }
+        db.insertWithOnConflict(TABLE_TIMESTAMP_NOTES, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun getTimestampNotesForVideo(videoId: String): List<online.webguruji.gurustudy.data.model.TimestampNote> {
+        val list = mutableListOf<online.webguruji.gurustudy.data.model.TimestampNote>()
+        val db = readableDatabase
+        val cursor = db.query(TABLE_TIMESTAMP_NOTES, null, "$COL_TNOTE_VIDEO_ID = ?", arrayOf(videoId), null, null, "$COL_TNOTE_SEC ASC")
+        cursor.use {
+            while (it.moveToNext()) {
+                list.add(
+                    online.webguruji.gurustudy.data.model.TimestampNote(
+                        id = it.getStringSafe(COL_TNOTE_ID),
+                        videoId = it.getStringSafe(COL_TNOTE_VIDEO_ID),
+                        chapterKey = it.getStringSafe(COL_TNOTE_CHAPTER_KEY),
+                        timestampSeconds = it.getIntSafe(COL_TNOTE_SEC),
+                        timestampFormatted = it.getStringSafe(COL_TNOTE_FMT),
+                        noteText = it.getStringSafe(COL_TNOTE_TEXT),
+                        createdAtMillis = it.getLongSafe(COL_TNOTE_CREATED)
+                    )
+                )
+            }
+        }
+        return list
+    }
+
+    // Mock Test Records (Prompts 20, 30, 37)
+    fun addMockTestRecord(record: online.webguruji.gurustudy.data.model.MockTestRecord) {
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put(COL_MOCK_ID, record.id)
+            put(COL_MOCK_TITLE, record.title)
+            put(COL_MOCK_SUBJ, record.subjectName)
+            put(COL_MOCK_SCORE, record.scoreObtained)
+            put(COL_MOCK_TOTAL, record.totalMarks)
+            put(COL_MOCK_ACC, record.accuracyPercent)
+            put(COL_MOCK_AVG_SEC, record.avgSecondsPerQuestion)
+            put(COL_MOCK_TS, record.timestampMillis)
+            put(COL_MOCK_FLAGGED, if (record.isFlagged) 1 else 0)
+            put(COL_MOCK_FAIR, if (record.verifiedFairPlay) 1 else 0)
+        }
+        db.insertWithOnConflict(TABLE_MOCK_RECORDS, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun getAllMockTestRecords(): List<online.webguruji.gurustudy.data.model.MockTestRecord> {
+        val list = mutableListOf<online.webguruji.gurustudy.data.model.MockTestRecord>()
+        val db = readableDatabase
+        val cursor = db.query(TABLE_MOCK_RECORDS, null, null, null, null, null, "$COL_MOCK_TS DESC")
+        cursor.use {
+            while (it.moveToNext()) {
+                list.add(
+                    online.webguruji.gurustudy.data.model.MockTestRecord(
+                        id = it.getStringSafe(COL_MOCK_ID),
+                        title = it.getStringSafe(COL_MOCK_TITLE),
+                        subjectName = it.getStringSafe(COL_MOCK_SUBJ),
+                        scoreObtained = it.getDoubleSafe(COL_MOCK_SCORE),
+                        totalMarks = it.getDoubleSafe(COL_MOCK_TOTAL),
+                        accuracyPercent = it.getIntSafe(COL_MOCK_ACC),
+                        avgSecondsPerQuestion = it.getIntSafe(COL_MOCK_AVG_SEC),
+                        timestampMillis = it.getLongSafe(COL_MOCK_TS),
+                        isFlagged = it.getIntSafe(COL_MOCK_FLAGGED) == 1,
+                        verifiedFairPlay = it.getIntSafe(COL_MOCK_FAIR, 1) == 1
+                    )
+                )
+            }
+        }
+        return list
+    }
+
+    // Offline Sync Queue (Prompt 05)
+    fun enqueueSyncItem(id: String, entityType: String, payloadJson: String) {
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put(COL_SYNC_ID, id)
+            put(COL_SYNC_ENTITY_TYPE, entityType)
+            put(COL_SYNC_PAYLOAD, payloadJson)
+            put(COL_SYNC_CREATED, System.currentTimeMillis())
+            put(COL_SYNC_RETRIES, 0)
+        }
+        db.insertWithOnConflict(TABLE_SYNC_QUEUE, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun getPendingSyncCount(): Int {
+        val db = readableDatabase
+        val cursor = db.rawQuery("SELECT COUNT(*) FROM $TABLE_SYNC_QUEUE", null)
+        return cursor.use { if (it.moveToFirst()) it.getInt(0) else 0 }
+    }
+
+    fun clearSyncQueue() {
+        writableDatabase.delete(TABLE_SYNC_QUEUE, null, null)
     }
 
     fun addFocusSession(session: FocusSessionItem) {

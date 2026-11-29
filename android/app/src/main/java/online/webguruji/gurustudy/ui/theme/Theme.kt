@@ -4,6 +4,10 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
 private val DarkColorScheme = darkColorScheme(
     primary = RoyalBlueLight,
@@ -37,28 +41,115 @@ private val LightColorScheme = lightColorScheme(
     onSurfaceVariant = Slate700
 )
 
+// Prompt 04: Eye-Care Sepia (warm low-blue-light palette for late-night reading)
+private val SepiaColorScheme = lightColorScheme(
+    primary = Color(0xFF92400E),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFFDE68A),
+    onPrimaryContainer = Color(0xFF451A03),
+    secondary = Color(0xFFB45309),
+    onSecondary = Color.White,
+    tertiary = AccentPurple,
+    background = SepiaBackground,
+    surface = SepiaSurface,
+    onBackground = SepiaText,
+    onSurface = SepiaText,
+    surfaceVariant = Color(0xFFEDD9B4),
+    onSurfaceVariant = Color(0xFF78350F)
+)
+
+fun buildGuruTypography(scaleFactor: Float = 1.0f): Typography {
+    return Typography(
+        headlineMedium = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Bold,
+            fontSize = (22f * scaleFactor).sp,
+            lineHeight = (28f * scaleFactor).sp
+        ),
+        titleLarge = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Bold,
+            fontSize = (18f * scaleFactor).sp,
+            lineHeight = (24f * scaleFactor).sp
+        ),
+        titleMedium = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = (15f * scaleFactor).sp,
+            lineHeight = (21f * scaleFactor).sp
+        ),
+        bodyLarge = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Normal,
+            fontSize = (15f * scaleFactor).sp,
+            lineHeight = (23f * scaleFactor).sp
+        ),
+        bodyMedium = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Normal,
+            fontSize = (13.5f * scaleFactor).sp,
+            lineHeight = (20f * scaleFactor).sp
+        ),
+        labelLarge = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = (13f * scaleFactor).sp,
+            lineHeight = (18f * scaleFactor).sp
+        ),
+        labelSmall = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Medium,
+            fontSize = (11f * scaleFactor).sp,
+            lineHeight = (15f * scaleFactor).sp
+        )
+    )
+}
+
 @Composable
 fun GuruStudyTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    themeMode: String = if (darkTheme) "dark" else "light", // "light", "dark", "sepia"
     accent: String = "royal_blue",
+    fontScale: String = "standard", // "small", "standard", "large"
     content: @Composable () -> Unit
 ) {
+    val effectiveMode = when {
+        themeMode == "sepia" -> "sepia"
+        themeMode == "dark" || darkTheme -> "dark"
+        else -> "light"
+    }
+
     val primaryColor = when (accent) {
         "emerald" -> AccentEmerald
         "purple" -> AccentPurpleColor
         "crimson" -> AccentCrimson
-        else -> if (darkTheme) RoyalBlueLight else RoyalBlue
+        else -> when (effectiveMode) {
+            "dark" -> RoyalBlueLight
+            "sepia" -> Color(0xFF92400E)
+            else -> RoyalBlue
+        }
     }
 
-    val baseScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    val baseScheme = when (effectiveMode) {
+        "dark" -> DarkColorScheme
+        "sepia" -> SepiaColorScheme
+        else -> LightColorScheme
+    }
+
     val colorScheme = baseScheme.copy(
         primary = primaryColor,
-        primaryContainer = if (darkTheme) primaryColor.copy(alpha = 0.3f) else primaryColor.copy(alpha = 0.15f)
+        primaryContainer = if (effectiveMode == "dark") primaryColor.copy(alpha = 0.3f) else primaryColor.copy(alpha = 0.15f)
     )
+
+    val scaleFactor = when (fontScale) {
+        "small" -> 0.92f
+        "large" -> 1.14f
+        else -> 1.0f
+    }
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography(),
+        typography = buildGuruTypography(scaleFactor),
         content = content
     )
 }

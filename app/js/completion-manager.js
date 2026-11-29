@@ -20,6 +20,8 @@
     return {
       version: 1,
       completedSlotsByDate: {}, // { 'YYYY-MM-DD': { '0': true, '1': true } }
+      missedSlotsByDate: {},    // { 'YYYY-MM-DD': { '0': true } }
+      rescheduledSlots: [],     // [ { originalDate, slotIndex, targetBufferDay, rescheduledAt } ]
       completedDays: {},        // { '1': true, '2': true, ... }
       chapterMastery: {},       // { [chapterId]: { ncertRead, exercisesDone, pyqDone, revisionDone, bookmarked, notes } }
       lastRead: null            // { subject, chapterId, chapterTitle, updatedAt }
@@ -42,6 +44,8 @@
               ...getDefaultData(),
               ...parsed,
               completedSlotsByDate: parsed.completedSlotsByDate || {},
+              missedSlotsByDate: parsed.missedSlotsByDate || {},
+              rescheduledSlots: parsed.rescheduledSlots || [],
               completedDays: parsed.completedDays || {},
               chapterMastery: parsed.chapterMastery || {}
             };
@@ -106,8 +110,99 @@
       const key = String(slotIndex);
       const nextState = typeof forceState === 'boolean' ? forceState : !this.data.completedSlotsByDate[dateStr][key];
       this.data.completedSlotsByDate[dateStr][key] = nextState;
+      if (nextState && this.data.missedSlotsByDate && this.data.missedSlotsByDate[dateStr]) {
+        delete this.data.missedSlotsByDate[dateStr][key];
+      }
       this.save();
       return nextState;
+    }
+
+    /* =========================================================================
+       1B. MISSED SESSION HANDLING & BUFFER RESCHEDULING (PROMPT 5)
+       ========================================================================= */
+    isSlotMissed(dateStr, slotIndex) {
+      const dayMap = this.data.missedSlotsByDate;
+      return Boolean(dayMap && dayMap[dateStr] && dayMap[dateStr][String(slotIndex)]);
+    }
+
+    markSlotMissed(dateStr, slotIndex, missedState = true) {
+      if (!dateStr) return false;
+      if (!this.data.missedSlotsByDate) this.data.missedSlotsByDate = {};
+      if (!this.data.missedSlotsByDate[dateStr]) this.data.missedSlotsByDate[dateStr] = {};
+      const key = String(slotIndex);
+      this.data.missedSlotsByDate[dateStr][key] = Boolean(missedState);
+      if (missedState && this.data.completedSlotsByDate && this.data.completedSlotsByDate[dateStr]) {
+        delete this.data.completedSlotsByDate[dateStr][key];
+      }
+      this.save();
+      return Boolean(missedState);
+    }
+
+    toggleSlotMissed(dateStr, slotIndex) {
+      const cur = this.isSlotMissed(dateStr, slotIndex);
+      return this.markSlotMissed(dateStr, slotIndex, !cur);
+    }
+
+    getSlotStatus(dateStr, slotIndex, slotEndTime = null) {
+      if (this.isSlotDone(dateStr, slotIndex)) return 'Completed';
+      if (this.isSlotMissed(dateStr, slotIndex)) return 'Missed';
+      if (dateStr && slotEndTime) {
+        try {
+          const todayStr = new Date().toISOString().split('T')[0];
+          if (dateStr < todayStr) return 'Missed';
+          if (dateStr === todayStr) {
+            const now = new Date();
+            const currentMins = now.getHours() * 60 + now.getMinutes();
+            let endMins = null;
+            if (typeof slotEndTime === 'string') {
+              const m = slotEndTime.trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+              if (m) {
+                let h = parseInt(m[1], 10);
+                const min = parseInt(m[2], 10);
+                if (m[3] && m[3].toUpperCase() === 'PM' && h < 12) h += 12;
+                if (m[3] && m[3].toUpperCase() === 'AM' && h === 12) h = 0;
+                endMins = h * 60 + min;
+              }
+            }
+            if (endMins !== null && currentMins > endMins + 30) {
+              return 'Missed';
+            }
+          }
+        } catch (_) {}
+      }
+      return 'Pending';
+    }
+
+    getMissedSlots() {
+      const list = [];
+      const missedMap = this.data.missedSlotsByDate || {};
+      Object.keys(missedMap).forEach((d) => {
+        Object.keys(missedMap[d]).forEach((sIdx) => {
+          if (missedMap[d][sIdx]) {
+            list.push({ date: d, slotIndex: parseInt(sIdx, 10) });
+          }
+        });
+      });
+      return list;
+    }
+
+    rescheduleMissedSlot(dateStr, slotIndex, targetBufferDay = 'Nearest Buffer Day') {
+      if (!this.data.rescheduledSlots) this.data.rescheduledSlots = [];
+      this.data.rescheduledSlots.push({
+        originalDate: dateStr,
+        slotIndex,
+        targetBufferDay,
+        rescheduledAt: new Date().toISOString()
+      });
+      if (this.data.missedSlotsByDate && this.data.missedSlotsByDate[dateStr]) {
+        delete this.data.missedSlotsByDate[dateStr][String(slotIndex)];
+      }
+      this.save();
+      return true;
+    }
+
+    getRescheduledSlots() {
+      return this.data.rescheduledSlots || [];
     }
 
     /* =========================================================================
@@ -208,20 +303,29 @@
       const total = list.length || 0;
       let completed = 0;
       let inProgress = 0;
+      let notesCompleted = 0;
       let pctSum = 0;
 
       for (const ch of list) {
+        const mastery = this.getChapterMastery(ch.id);
         const pct = this.getChapterProgressPct(ch.id);
         pctSum += pct;
         if (pct >= 100) completed++;
         else if (pct > 0) inProgress++;
+        if (mastery.notes || mastery.revisionDone || mastery.ncertRead) notesCompleted++;
       }
+
+      const rawPct = total > 0 ? Math.round(pctSum / total) : 0;
+      // Critical Rule: Do not mark 100% until every applicable topic has been verified
+      const overallPct = (completed === total && total > 0) ? 100 : Math.min(rawPct, 99);
 
       return {
         totalCount: total,
         completedCount: completed,
+        pendingCount: Math.max(0, total - completed),
         inProgressCount: inProgress,
-        overallPct: total > 0 ? Math.round(pctSum / total) : 0
+        notesCompletedCount: notesCompleted,
+        overallPct
       };
     }
 

@@ -42,7 +42,7 @@ fun PracticeScreen(
     mistakes: List<MistakeItem>,
     onAddMistake: (MistakeItem) -> Unit
 ) {
-    var selectedTab by remember { mutableIntStateOf(0) } // 0: Mock Tests, 1: Formula Sheets, 2: Mistakes, 3: PYQs, 4: AI Assistant
+    var selectedTab by remember { mutableIntStateOf(0) } // 0: Mock Tests, 1: 80M CBT, 2: Bot Trials, 3: Analytics & SRS, 4: Formula Sheets, 5: Mistakes, 6: CBSE PYQs, 7: AI Assistant, 8: Community & Duel
     var prefilledAiQuery by remember { mutableStateOf("") }
 
     Scaffold(
@@ -78,45 +78,36 @@ fun PracticeScreen(
                 containerColor = MaterialTheme.colorScheme.surface,
                 edgePadding = 12.dp
             ) {
-                Tab(
-                    selected = selectedTab == 0,
-                    onClick = { selectedTab = 0 },
-                    text = { Text("Mock Tests & MCQs") }
-                )
-                Tab(
-                    selected = selectedTab == 1,
-                    onClick = { selectedTab = 1 },
-                    text = { Text("Formula Sheets") }
-                )
-                Tab(
-                    selected = selectedTab == 2,
-                    onClick = { selectedTab = 2 },
-                    text = { Text("Mistakes (${mistakes.size})") }
-                )
-                Tab(
-                    selected = selectedTab == 3,
-                    onClick = { selectedTab = 3 },
-                    text = { Text("CBSE PYQs") }
-                )
-                Tab(
-                    selected = selectedTab == 4,
-                    onClick = { selectedTab = 4 },
-                    text = { Text("🤖 AI Assistant") }
-                )
+                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Quick MCQs") })
+                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("📝 80M CBT Exam") })
+                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("⚡ Bot Trials") })
+                Tab(selected = selectedTab == 3, onClick = { selectedTab = 3 }, text = { Text("📈 Analytics & SRS") })
+                Tab(selected = selectedTab == 4, onClick = { selectedTab = 4 }, text = { Text("Formula Sheets") })
+                Tab(selected = selectedTab == 5, onClick = { selectedTab = 5 }, text = { Text("Mistakes (${mistakes.size})") })
+                Tab(selected = selectedTab == 6, onClick = { selectedTab = 6 }, text = { Text("CBSE PYQs") })
+                Tab(selected = selectedTab == 7, onClick = { selectedTab = 7 }, text = { Text("🤖 AI Tutor") })
+                Tab(selected = selectedTab == 8, onClick = { selectedTab = 8 }, text = { Text("🏆 Arena & Doubts") })
             }
+
+            val context = LocalContext.current
+            val repository = remember { StudyRepository(context) }
 
             when (selectedTab) {
                 0 -> MockQuizTab(subjects, onAddMistake)
-                1 -> FormulaSheetsTab(subjects)
-                2 -> MistakeNotebookTab(
+                1 -> CbtLauncherTab(subjects)
+                2 -> BotTrialsHub(subjects = subjects, mistakes = mistakes, repository = repository)
+                3 -> AnalyticsAndSpacedVaultPanel(mistakes = mistakes, repository = repository, onMistakeUpdated = {})
+                4 -> FormulaSheetsTab(subjects)
+                5 -> MistakeNotebookTab(
                     mistakes = mistakes,
                     onAskAiAboutMistake = { mistake ->
                         prefilledAiQuery = "Explain this mistake from ${mistake.subjectName} (${mistake.chapterTitle}): Question: '${mistake.questionText}'. I answered '${mistake.selectedWrongAnswer}' but the correct answer is '${mistake.correctAnswer}'."
-                        selectedTab = 4
+                        selectedTab = 7
                     }
                 )
-                3 -> PyqTab()
-                4 -> AiAssistantTab(prefilledQuery = prefilledAiQuery)
+                6 -> PyqTab()
+                7 -> AiAssistantTab(prefilledQuery = prefilledAiQuery)
+                8 -> CommunityAndDuelHub(subjects = subjects, repository = repository)
             }
         }
     }
@@ -128,11 +119,11 @@ fun MockQuizTab(
     onAddMistake: (MistakeItem) -> Unit
 ) {
     var selectedSubjectFilter by remember { mutableStateOf("All") }
-    var testDurationMode by remember { mutableStateOf("Standard 10") } // "Quick 5", "Standard 10", "Timed Mock 20"
+    var testDurationMode by remember { mutableStateOf("Standard 10") } // "Quick 5", "Standard 10", "Timed Mock 20", "Board Mock 180m"
 
     val allMcqs = remember(subjects, selectedSubjectFilter, testDurationMode) {
         val list = mutableListOf<Triple<String, String, McqQuestion>>()
-        val filteredSubjects = if (selectedSubjectFilter == "All") subjects else subjects.filter { it.name.equals(selectedSubjectFilter, ignoreCase = true) }
+        val filteredSubjects = if (selectedSubjectFilter == "All") subjects else subjects.filter { it.name.contains(selectedSubjectFilter, ignoreCase = true) || selectedSubjectFilter.contains(it.name, ignoreCase = true) }
         filteredSubjects.forEach { subj ->
             subj.books.forEach { book ->
                 book.chapters.forEach { ch ->
@@ -145,6 +136,7 @@ fun MockQuizTab(
         val count = when (testDurationMode) {
             "Quick 5" -> 5
             "Timed Mock 20" -> 20
+            "Board Mock 180m" -> 30
             else -> 10
         }
         list.shuffled().take(count)
@@ -158,8 +150,8 @@ fun MockQuizTab(
     // Timed test countdown
     var timerSeconds by remember { mutableIntStateOf(15 * 60) }
     LaunchedEffect(quizFinished, testDurationMode) {
-        if (testDurationMode == "Timed Mock 20" && !quizFinished) {
-            timerSeconds = 20 * 60
+        if ((testDurationMode == "Timed Mock 20" || testDurationMode == "Board Mock 180m") && !quizFinished) {
+            timerSeconds = if (testDurationMode == "Board Mock 180m") 180 * 60 else 20 * 60
             while (timerSeconds > 0 && !quizFinished) {
                 delay(1000L)
                 timerSeconds--
@@ -260,7 +252,7 @@ fun MockQuizTab(
                 modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                listOf("All", "Mathematics", "Science", "Social Science").forEach { subj ->
+                listOf("All", "Mathematics", "Science", "Social Science", "English", "Hindi", "Artificial Intelligence").forEach { subj ->
                     FilterChip(
                         selected = selectedSubjectFilter == subj,
                         onClick = {
@@ -269,12 +261,20 @@ fun MockQuizTab(
                             selectedOption = null
                             score = 0
                         },
-                        label = { Text(if (subj == "Mathematics") "Maths" else subj, fontSize = 11.sp, maxLines = 1, softWrap = false) }
+                        label = {
+                            val labelText = when (subj) {
+                                "Mathematics" -> "Maths"
+                                "Social Science" -> "SST"
+                                "Artificial Intelligence" -> "AI 417"
+                                else -> subj
+                            }
+                            Text(labelText, fontSize = 11.sp, maxLines = 1, softWrap = false)
+                        }
                     )
                 }
             }
 
-            if (testDurationMode == "Timed Mock 20") {
+            if (testDurationMode == "Timed Mock 20" || testDurationMode == "Board Mock 180m") {
                 val m = timerSeconds / 60
                 val s = timerSeconds % 60
                 Spacer(modifier = Modifier.width(6.dp))

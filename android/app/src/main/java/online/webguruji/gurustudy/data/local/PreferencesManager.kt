@@ -61,6 +61,20 @@ class PreferencesManager(context: Context) {
         private const val KEY_DASH_WEAK_CH = "key_dash_weak_ch"
         private const val KEY_DASH_ACHIEVE = "key_dash_achieve"
         private const val KEY_DASH_CONTINUE = "key_dash_continue"
+
+        // Vol 1 Extensions: Stream, XP, Quota & Video Progress
+        private const val KEY_TARGET_PCT = "key_target_percentage"
+        private const val KEY_MATH_STREAM = "key_math_stream"
+        private const val KEY_OPTIONAL_SUBJ = "key_optional_subject"
+        private const val KEY_MORNING_REMINDER = "key_morning_reminder"
+        private const val KEY_EVENING_REMINDER = "key_evening_reminder"
+        private const val KEY_XP_POINTS = "key_xp_points"
+        private const val KEY_STREAK_SHIELDS = "key_streak_shields"
+        private const val KEY_IS_PRO = "key_is_pro"
+        private const val KEY_AI_QUOTA_DATE = "key_ai_quota_date"
+        private const val KEY_AI_QUOTA_COUNT = "key_ai_quota_count"
+        private const val KEY_VIDEO_POS_PREFIX = "key_video_pos_"
+        private const val KEY_VIDEO_PCT_PREFIX = "key_video_pct_"
     }
 
     fun saveProfile(profile: UserProfile) {
@@ -76,6 +90,14 @@ class PreferencesManager(context: Context) {
             putInt(KEY_STREAK, profile.studyStreak)
             putString(KEY_LAST_STUDY_DATE, profile.lastStudyDate)
             putBoolean(KEY_ONBOARDED, profile.isOnboarded)
+            putInt(KEY_TARGET_PCT, profile.targetPercentage)
+            putString(KEY_MATH_STREAM, profile.mathStream)
+            putString(KEY_OPTIONAL_SUBJ, profile.optionalSubject)
+            putString(KEY_MORNING_REMINDER, profile.morningReminderTime)
+            putString(KEY_EVENING_REMINDER, profile.eveningReminderTime)
+            putInt(KEY_XP_POINTS, profile.xpPoints)
+            putInt(KEY_STREAK_SHIELDS, profile.streakShields)
+            putBoolean(KEY_IS_PRO, profile.isPro)
             apply()
         }
     }
@@ -92,7 +114,15 @@ class PreferencesManager(context: Context) {
             hindiCourse = prefs.getString(KEY_HINDI_COURSE, "Course A") ?: "Course A",
             studyStreak = prefs.getInt(KEY_STREAK, 0),
             lastStudyDate = prefs.getString(KEY_LAST_STUDY_DATE, "") ?: "",
-            isOnboarded = prefs.getBoolean(KEY_ONBOARDED, false)
+            isOnboarded = prefs.getBoolean(KEY_ONBOARDED, false),
+            targetPercentage = prefs.getInt(KEY_TARGET_PCT, 95),
+            mathStream = prefs.getString(KEY_MATH_STREAM, "Standard (041)") ?: "Standard (041)",
+            optionalSubject = prefs.getString(KEY_OPTIONAL_SUBJ, "AI (417)") ?: "AI (417)",
+            morningReminderTime = prefs.getString(KEY_MORNING_REMINDER, "06:45") ?: "06:45",
+            eveningReminderTime = prefs.getString(KEY_EVENING_REMINDER, "19:00") ?: "19:00",
+            xpPoints = prefs.getInt(KEY_XP_POINTS, 0),
+            streakShields = prefs.getInt(KEY_STREAK_SHIELDS, 2),
+            isPro = prefs.getBoolean(KEY_IS_PRO, false)
         )
     }
 
@@ -269,6 +299,47 @@ class PreferencesManager(context: Context) {
 
     fun isDashContinueVisible(): Boolean = prefs.getBoolean(KEY_DASH_CONTINUE, true)
     fun setDashContinueVisible(visible: Boolean) { prefs.edit().putBoolean(KEY_DASH_CONTINUE, visible).apply() }
+
+    // XP & Streak Shields (Prompt 36)
+    fun addXp(points: Int): Int {
+        val updated = (prefs.getInt(KEY_XP_POINTS, 0) + points).coerceAtLeast(0)
+        prefs.edit().putInt(KEY_XP_POINTS, updated).apply()
+        return updated
+    }
+    fun getXp(): Int = prefs.getInt(KEY_XP_POINTS, 0)
+    fun getStreakShields(): Int = prefs.getInt(KEY_STREAK_SHIELDS, 2)
+    fun useStreakShield(): Boolean {
+        val current = getStreakShields()
+        return if (current > 0) {
+            prefs.edit().putInt(KEY_STREAK_SHIELDS, current - 1).apply()
+            true
+        } else false
+    }
+    fun setPro(isPro: Boolean) { prefs.edit().putBoolean(KEY_IS_PRO, isPro).apply() }
+    fun isPro(): Boolean = prefs.getBoolean(KEY_IS_PRO, false)
+
+    // Daily AI Quota (Prompt 21)
+    fun getDailyAiUsageCount(): Int {
+        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val savedDate = prefs.getString(KEY_AI_QUOTA_DATE, "")
+        return if (savedDate == today) prefs.getInt(KEY_AI_QUOTA_COUNT, 0) else 0
+    }
+    fun incrementDailyAiUsage(): Int {
+        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val next = getDailyAiUsageCount() + 1
+        prefs.edit().putString(KEY_AI_QUOTA_DATE, today).putInt(KEY_AI_QUOTA_COUNT, next).apply()
+        return next
+    }
+
+    // Video Watch Progress (Prompt 15)
+    fun saveVideoProgress(videoId: String, positionSec: Int, percent: Int) {
+        prefs.edit()
+            .putInt(KEY_VIDEO_POS_PREFIX + videoId, positionSec)
+            .putInt(KEY_VIDEO_PCT_PREFIX + videoId, percent.coerceIn(0, 100))
+            .apply()
+    }
+    fun getVideoPositionSec(videoId: String): Int = prefs.getInt(KEY_VIDEO_POS_PREFIX + videoId, 0)
+    fun getVideoWatchPercent(videoId: String): Int = prefs.getInt(KEY_VIDEO_PCT_PREFIX + videoId, 0)
 
     fun clearAllData() {
         prefs.edit().clear().apply()

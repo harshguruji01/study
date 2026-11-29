@@ -20,6 +20,27 @@
 </head>
 <body class="gurustudy-app-shell">
 
+  <!-- ==================== PROMPT 1: ANIMATED WELCOME SCREEN ==================== -->
+  <div id="welcome-screen">
+    <canvas id="welcome-canvas"></canvas>
+    <div class="welcome-content">
+      <div class="welcome-logo-wrapper">
+        <div class="welcome-logo-glow"></div>
+        <div class="welcome-logo-ring"></div>
+        <img src="../icon-192.png" alt="GuruStudy Logo" class="welcome-logo-img" onerror="this.src='../logo.png'">
+      </div>
+      <h1 class="welcome-brand-title">GuruStudy</h1>
+      <div class="welcome-dev-badge">Developed by HarshGuruJi</div>
+      <div class="welcome-message">Your Board Exam Journey Starts Here.</div>
+      <p class="welcome-subtext">Official CBSE Class 10 Study Companion (Academic Session 2026–2027). Smart timetable alarms, NCERT syllabus mastery &amp; 95%+ Board blueprint.</p>
+      <button class="btn-animated-outline" id="btn-welcome-lets-go">
+        <span>LET'S GO</span>
+        <span style="font-size: 1.25rem;">→</span>
+      </button>
+    </div>
+  </div>
+
+
   <!-- Confetti Canvas for Session Victory -->
   <canvas id="confetti-canvas"></canvas>
 
@@ -44,6 +65,55 @@
 
     <!-- ==================== TAB 1: TODAY (BENTO-GRID DASHBOARD) ==================== -->
     <main class="tab-page active" id="tab-today">
+      <!-- ==================== PREMIUM DASHBOARD HEADER (Prompt 7) ==================== -->
+      <section class="glass-card premium-dashboard-header-card" style="padding: 16px 18px; margin-bottom: 16px; background: linear-gradient(135deg, rgba(30, 27, 75, 0.75), rgba(15, 23, 42, 0.9)); border: 1px solid rgba(99, 102, 241, 0.35);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+          <!-- Left: Profile picture + Greeting + Date -->
+          <div style="display: flex; align-items: center; gap: 14px; min-width: 0;">
+            <div class="student-avatar-wrap" id="dash-student-avatar-btn" style="position: relative; width: 56px; height: 56px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #6366F1, #10B981); flex-shrink: 0; cursor: pointer;" title="Tap to change profile picture or edit profile">
+              <img id="dash-avatar-img" src="../icon-192.png" alt="Profile" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: none;">
+              <div id="dash-avatar-initial" style="width: 100%; height: 100%; border-radius: 50%; background: #0F172A; color: #FFFFFF; font-weight: 800; font-size: 1.35rem; display: flex; align-items: center; justify-content: center;">H</div>
+              <div style="position: absolute; bottom: 0; right: 0; width: 16px; height: 16px; border-radius: 50%; background: #10B981; border: 2px solid #0F172A; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; color: #FFFFFF;" title="Active">✓</div>
+            </div>
+            <div style="min-width: 0;">
+              <div style="font-size: 0.76rem; font-weight: 600; color: #A5B4FC; display: flex; align-items: center; gap: 6px;">
+                <span id="dash-greeting-text">🌅 Good morning</span>
+                <span>•</span>
+                <span id="dash-current-date-text" style="color: #CBD5E1;">Tuesday, 24 Nov 2026</span>
+              </div>
+              <h2 style="font-size: 1.3rem; font-weight: 800; color: #FFFFFF; margin: 2px 0 0 0; line-height: 1.2;" id="dash-student-name">
+                Student
+              </h2>
+              <div style="margin-top: 4px;">
+                <span class="pill-badge" id="dash-days-remaining-badge" style="background: rgba(245, 158, 11, 0.15); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.35); font-size: 0.72rem; font-weight: 700;">
+                  ⏳ 83 Days Remaining for CBSE Boards (15 Feb 2027)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Overall Study Progress Gauge & History Button -->
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 10px; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 8px 14px;">
+              <div style="text-align: right;">
+                <div style="font-size: 0.65rem; color: #94A3B8; text-transform: uppercase; font-weight: 700;">Overall Progress</div>
+                <div style="font-size: 1.25rem; font-weight: 800; color: #34D399;" id="dash-overall-progress-text">0%</div>
+                <div style="font-size: 0.62rem; color: #CBD5E1;">102 Chapters Mastered</div>
+              </div>
+              <div class="progress-ring-box" style="width: 44px; height: 44px; flex-shrink: 0;">
+                <svg viewBox="0 0 100 100" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
+                  <circle id="dash-overall-progress-circle" cx="50" cy="50" r="40" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.32" stroke-dashoffset="251.32" style="transition: stroke-dashoffset 0.5s ease;"/>
+                </svg>
+              </div>
+            </div>
+            <button type="button" class="btn-secondary" id="btn-open-learning-history" style="font-size: 0.76rem; padding: 8px 14px;" title="Audit your complete chronological study & test history">
+              📜 Learning History
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- Prompt 23: Due for Revision Strip -->
       <div class="due-revision-strip" id="due-revision-strip" style="display: none;">
         <div style="display: flex; align-items: center; gap: 10px;">
@@ -127,6 +197,24 @@
         </div>
       </div>
 
+      <!-- ==================== TODAY'S STUDY PLAN & TIMELINE (Prompt 7) ==================== -->
+      <div id="dashboard-today-plan-summary-container">
+        <!-- Rendered by dashboard-engine.js -->
+      </div>
+
+      <!-- ==================== ALL 6 SUBJECT PERFORMANCE CARDS (Prompt 7) ==================== -->
+      <section style="margin-bottom: 20px;">
+        <div class="section-heading-row" style="margin-bottom: 12px;">
+          <div>
+            <h2 class="section-heading-title" style="font-size: 1.05rem;">📚 All 6 Subject Performance Cards</h2>
+            <div style="font-size: 0.72rem; color: #94A3B8;">Real-time chapter completion, notes, videos &amp; test scores</div>
+          </div>
+        </div>
+        <div id="dashboard-subject-cards-container">
+          <!-- Rendered by dashboard-engine.js -->
+        </div>
+      </section>
+
       <!-- Subject Mini Progress Bars -->
       <section class="glass-card" style="padding: 14px 18px; margin-bottom: 16px;">
         <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">
@@ -188,29 +276,80 @@
       </div>
     </main>
 
-    <!-- ==================== TAB 2: 88-DAY PLAN ==================== -->
+    <!-- ==================== TAB 2: STUDY PLANNER ==================== -->
     <main class="tab-page" id="tab-plan">
-      <div class="section-heading-row">
-        <h2 class="section-heading-title">🗺️ Complete 88-Day Blueprint</h2>
-        <span class="pill-badge">20 Nov 2026 – 15 Feb 2027</span>
+      <div class="section-heading-row" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div>
+          <h2 class="section-heading-title" id="plan-heading-title">🗺️ 77-Day Master Study Plan</h2>
+          <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;" id="plan-heading-subtitle">
+            1 Dec 2026 – 15 Feb 2027 • Scientifically structured CBSE Class 10 timetable by HarshGuruJi
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="btn-open-recalculate-modal" style="font-size: 0.76rem; padding: 6px 14px;">
+          ⚡ Recalculate Missed Sessions
+        </button>
+      </div>
+
+      <!-- Plan Mode Switcher Bar -->
+      <div class="plan-mode-switcher-bar" style="display: flex; gap: 8px; margin: 12px 0; overflow-x: auto; padding-bottom: 4px;">
+        <button type="button" class="filter-pill active" id="btn-plan-mode-77" data-plan="77-day">
+          🔥 77-Day Master Plan (1 Dec – 15 Feb)
+        </button>
+        <button type="button" class="filter-pill" id="btn-plan-mode-88" data-plan="88-day">
+          🛡️ 88-Day Full Mission (20 Nov – 15 Feb)
+        </button>
+      </div>
+
+      <!-- Daily Time Budget Info Strip -->
+      <div class="glass-card" id="plan-time-budget-strip" style="padding: 10px 14px; margin-bottom: 12px; border-left: 4px solid var(--color-primary); font-size: 0.76rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+          <div>
+            <strong style="color: #60A5FA;">📅 Weekdays (5h 30m):</strong> Maths 90m • Science 75m • SST 60m • English 40m • Hindi 35m • AI 20m
+          </div>
+          <div>
+            <strong style="color: #F59E0B;">☀️ Sundays (7h 20m):</strong> Maths 120m • Science 100m • SST 90m • English 50m • Hindi 50m • AI 30m
+          </div>
+        </div>
       </div>
 
       <!-- Phase Indicator Filter -->
-      <div class="syllabus-filter-chips" style="margin-bottom: 12px;">
-        <button class="chip-btn active" data-phase="all">All 88 Days</button>
-        <button class="chip-btn" data-phase="1">Phase 1: Concepts (1–50)</button>
-        <button class="chip-btn" data-phase="2">Phase 2: Exemplar (51–75)</button>
-        <button class="chip-btn" data-phase="3">Phase 3: Pre-Board (76–88)</button>
+      <div class="syllabus-filter-chips" id="plan-phase-chips-container" style="margin-bottom: 12px;">
+        <button class="chip-btn active" data-phase="all">All 77 Days</button>
+        <button class="chip-btn" data-phase="1">Phase 1: Concept Mastery (1 Dec – 10 Jan)</button>
+        <button class="chip-btn" data-phase="2">Phase 2: Revision &amp; PYQs (11 Jan – 31 Jan)</button>
+        <button class="chip-btn" data-phase="3">Phase 3: Pre-Board Mocks (1 Feb – 15 Feb)</button>
+        <button class="chip-btn" data-phase="buffer">🛡️ Buffer Days (Catch-Up)</button>
       </div>
 
       <div class="glass-card" style="padding: 12px 16px; margin-bottom: 16px;">
-        <input type="text" id="plan-search-input" class="form-input" placeholder="🔍 Search chapter or topic (e.g. Triangles, Electricity, AI)...">
+        <input type="text" id="plan-search-input" class="form-input" placeholder="🔍 Search date, chapter or topic (e.g. Triangles, Real Numbers, Buffer, Sunday)...">
       </div>
 
       <div id="full-plan-days-container">
-        <!-- Dynamically generated list of all 88 days -->
+        <!-- Dynamically generated list of all days -->
       </div>
     </main>
+
+    <!-- Modal: Recalculate Missed Sessions (Prompt 4 Adaptive Plan) -->
+    <div class="modal-backdrop" id="modal-recalculate-plan" style="padding: 14px;">
+      <div class="modal-card" style="max-width: 520px; max-height: 85vh; overflow-y: auto;">
+        <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--border-glass);">
+          <h3 class="modal-title" style="font-size: 1.05rem; font-weight: 800; color: #FFFFFF;">⚡ Recalculate Missed Sessions</h3>
+          <button type="button" class="btn-icon" id="btn-close-recalculate-plan" style="font-size: 0.9rem;">✕</button>
+        </div>
+        <div class="modal-body" style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; margin-top: 10px;">
+          <p>If you missed study on any date, select the missed days below. GuruStudy's <strong>Adaptive Scheduling Engine</strong> will reallocate unfinished tasks to upcoming buffer days (Days 40, 41, 61, 62, 76, 77) without permanently skipping any chapter.</p>
+          <div style="font-weight: 700; color: #FFFFFF; margin: 12px 0 6px 0;">Select Missed Days:</div>
+          <div id="recalculate-missed-days-selector" style="max-height: 220px; overflow-y: auto; background: rgba(0,0,0,0.25); border: 1px solid var(--border-glass); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px;">
+            <!-- Dynamically populated checkbox list of days -->
+          </div>
+          <div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px;">
+            <button type="button" class="btn-secondary" id="btn-cancel-recalculate-plan">Cancel</button>
+            <button type="button" class="btn-primary" id="btn-apply-recalculate-plan">Apply Adaptive Rescheduling ✓</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- ==================== TAB 3: FOCUS TIMER ==================== -->
     <main class="tab-page" id="tab-focus">
@@ -376,9 +515,76 @@
 
     <!-- ==================== TAB 4: SYLLABUS ==================== -->
     <main class="tab-page" id="tab-syllabus">
-      <div class="section-heading-row">
-        <h2 class="section-heading-title">📚 NCERT Class 10 Syllabus</h2>
-        <span class="pill-badge" id="syllabus-overall-badge">0/78 Done</span>
+      <!-- PROMPT 2: Prescribed Study Period & Official Reference -->
+      <div class="glass-card" style="border-left: 4px solid var(--color-science); margin-bottom: 12px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(99, 102, 241, 0.1));">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <div style="font-size: 0.72rem; font-weight: 800; color: #34D399; text-transform: uppercase; letter-spacing: 0.5px;">
+              📅 Study Period: 1 December 2026 to 15 February 2027 (77-Day Master Sprint)
+            </div>
+            <h2 style="font-size: 1.15rem; font-weight: 800; color: #FFFFFF; margin-top: 2px;">
+              📚 Complete CBSE Class 10 Syllabus Engine
+            </h2>
+            <div style="font-size: 0.72rem; color: #94A3B8; margin-top: 2px;">
+              Official 2026–2027 Verified Curriculum • 
+              <a href="https://cbseacademic.nic.in/curriculum_2027.html" target="_blank" rel="noopener noreferrer" style="color: #60A5FA; text-decoration: underline;">
+                cbseacademic.nic.in/curriculum_2027.html
+              </a>
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button class="btn-primary" id="btn-open-syllabus-audit" style="font-size: 0.75rem; padding: 6px 12px;">🛡️ CBSE Audit</button>
+            <button class="btn-secondary" id="btn-open-syllabus-admin" style="font-size: 0.75rem; padding: 6px 12px;">⚙️ Admin Editor</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 2: Live Metrics Bar (Total, Completed, Pending, Notes, Overall %) -->
+      <div class="glass-card" style="margin-bottom: 12px; padding: 12px 16px;">
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; margin-bottom: 10px;">
+          <div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF;" id="metric-total-chapters">78</div>
+            <div style="font-size: 0.65rem; color: #94A3B8; text-transform: uppercase;">Total Chapters</div>
+          </div>
+          <div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #10B981;" id="metric-completed-chapters">0</div>
+            <div style="font-size: 0.65rem; color: #94A3B8; text-transform: uppercase;">Completed</div>
+          </div>
+          <div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #F59E0B;" id="metric-pending-chapters">78</div>
+            <div style="font-size: 0.65rem; color: #94A3B8; text-transform: uppercase;">Pending</div>
+          </div>
+          <div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #818CF8;" id="metric-notes-completed">0</div>
+            <div style="font-size: 0.65rem; color: #94A3B8; text-transform: uppercase;">Notes Done</div>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.72rem; margin-bottom: 4px;">
+            <span style="color: #CBD5E1; font-weight: 600;">Overall Syllabus Mastery Progress</span>
+            <span style="color: #FBBF24; font-weight: 800;" id="metric-overall-pct">0%</span>
+          </div>
+          <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden;">
+            <div id="metric-progress-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #6366F1, #10B981); transition: width 0.4s ease;"></div>
+          </div>
+          <div style="font-size: 0.65rem; color: #94A3B8; margin-top: 4px; display: flex; justify-content: space-between; align-items: center;">
+            <span class="pill-badge" id="syllabus-overall-badge">0/78 Done</span>
+            <span>⚠️ <em>100% only unlocked when every topic is verified.</em></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 2: Stream & Subject Switches -->
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+        <button class="chip-btn active" id="btn-toggle-maths-stream" data-maths-mode="standard" title="Toggle between Standard 041 and Basic 241" style="font-size: 0.72rem; padding: 4px 10px;">
+          📐 Maths: Standard (041)
+        </button>
+        <button class="chip-btn active" id="btn-toggle-hindi-course" data-hindi-course="Course A" title="Toggle between Course A and Course B" style="font-size: 0.72rem; padding: 4px 10px;">
+          🪔 Hindi: Course A (क्षितिज/कृतिका)
+        </button>
+        <button class="chip-btn active" id="btn-toggle-ai-elective" data-ai-status="on" title="Toggle AI Subject 417" style="font-size: 0.72rem; padding: 4px 10px;">
+          🤖 AI 417: Included
+        </button>
       </div>
 
       <!-- Segmented Vault Selector (Prompt 18) -->
@@ -465,10 +671,27 @@
 
     <!-- ==================== TAB 5: STATS & SUNDAY MOCK ==================== -->
     <main class="tab-page" id="tab-stats">
-      <div class="section-heading-row">
-        <h2 class="section-heading-title">📊 Analytics & Consistency</h2>
-        <span class="pill-badge" id="stats-streak-pill">🔥 0-Day Streak</span>
+      <div class="section-heading-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+        <div>
+          <h2 class="section-heading-title">📊 Performance Analytics & Board Readiness</h2>
+          <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;">
+            Scientific performance metrics, study hours distribution & test score trends by HarshGuruJi
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <span class="pill-badge" id="stats-streak-pill">🔥 0-Day Streak</span>
+          <button type="button" class="btn-primary" id="btn-stats-download-report" style="font-size: 0.74rem; padding: 5px 12px;">
+            📸 Share Report Card
+          </button>
+        </div>
       </div>
+
+      <!-- Improvement Velocity & Study Health Metrics (Prompt 7) -->
+      <section style="margin-bottom: 16px;">
+        <div id="analytics-improvement-velocity-container">
+          <!-- Rendered by dashboard-engine.js -->
+        </div>
+      </section>
 
       <!-- Prompt 19: Board Exam Readiness Meter & Level Card -->
       <section class="glass-card" style="padding: 18px; margin-bottom: 16px; text-align: center;">
@@ -496,6 +719,79 @@
           </div>
         </div>
       </section>
+
+      <!-- 2-Column Analytics Charts Grid (Prompt 7) -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px;">
+        <!-- Chart 1: Daily Study Hours -->
+        <section class="glass-card" style="padding: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div>
+              <div style="font-size: 0.88rem; font-weight: 800; color: #FFFFFF;">📅 Daily Study Hours (Last 7 Days)</div>
+              <div style="font-size: 0.68rem; color: #94A3B8;">Target: 5.5h Weekdays • 7.3h Sundays</div>
+            </div>
+            <span class="pill-badge" style="font-size: 0.65rem; background: rgba(99,102,241,0.15); color: #A5B4FC;">Daily Focus</span>
+          </div>
+          <div id="analytics-daily-hours-chart" style="width: 100%; min-height: 180px;">
+            <!-- SVG rendered by dashboard-engine.js -->
+          </div>
+        </section>
+
+        <!-- Chart 2: Weekly Study Hours -->
+        <section class="glass-card" style="padding: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div>
+              <div style="font-size: 0.88rem; font-weight: 800; color: #FFFFFF;">📈 Weekly Study Hours (Weeks 1–11)</div>
+              <div style="font-size: 0.68rem; color: #94A3B8;">Target: 38.5 Hours / Week</div>
+            </div>
+            <span class="pill-badge" style="font-size: 0.65rem; background: rgba(16,185,129,0.15); color: #34D399;">Weekly Quota</span>
+          </div>
+          <div id="analytics-weekly-hours-chart" style="width: 100%; min-height: 180px;">
+            <!-- SVG rendered by dashboard-engine.js -->
+          </div>
+        </section>
+
+        <!-- Chart 3: Subject-Wise Progress Comparison -->
+        <section class="glass-card" style="padding: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div>
+              <div style="font-size: 0.88rem; font-weight: 800; color: #FFFFFF;">📚 Subject-Wise Progress Comparison</div>
+              <div style="font-size: 0.68rem; color: #94A3B8;">All 6 CBSE Class 10 Subjects</div>
+            </div>
+            <span class="pill-badge" style="font-size: 0.65rem; background: rgba(245,158,11,0.15); color: #FBBF24;">Weighted %</span>
+          </div>
+          <div id="analytics-subject-progress-chart" style="width: 100%; min-height: 180px;">
+            <!-- SVG rendered by dashboard-engine.js -->
+          </div>
+        </section>
+
+        <!-- Chart 4: Chapter Completion Status Distribution -->
+        <section class="glass-card" style="padding: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div>
+              <div style="font-size: 0.88rem; font-weight: 800; color: #FFFFFF;">📖 Chapter Completion Breakdown</div>
+              <div style="font-size: 0.68rem; color: #94A3B8;">Mastered vs In Progress vs Not Started</div>
+            </div>
+            <span class="pill-badge" style="font-size: 0.65rem; background: rgba(59,130,246,0.15); color: #60A5FA;">102 Chapters</span>
+          </div>
+          <div id="analytics-chapter-completion-chart" style="width: 100%; min-height: 120px; display: flex; align-items: center;">
+            <!-- Rendered by dashboard-engine.js -->
+          </div>
+        </section>
+
+        <!-- Chart 5: Test Scores & CBSE Grade Trendline -->
+        <section class="glass-card" style="padding: 16px; grid-column: 1 / -1;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <div style="font-size: 0.88rem; font-weight: 800; color: #FFFFFF;">🎯 Practice Tests & Mock Exam Score Trend</div>
+              <div style="font-size: 0.68rem; color: #94A3B8;">With official CBSE grade bands (A1, A2, B1, etc.)</div>
+            </div>
+            <button class="btn-primary" id="btn-open-mock-logger" style="font-size: 0.72rem; padding: 4px 10px;">+ Log Test Score</button>
+          </div>
+          <div id="analytics-test-scores-chart" style="width: 100%; min-height: 190px;">
+            <!-- SVG rendered by dashboard-engine.js -->
+          </div>
+        </section>
+      </div>
 
       <!-- 88-Day Heatmap Card -->
       <section class="glass-card">
@@ -542,8 +838,22 @@
         </div>
       </section>
 
-      <!-- Milestone Badges Grid -->
-      <section class="glass-card">
+      <!-- Achievement System Grid (Prompt 7) -->
+      <section class="glass-card" style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <div style="font-size: 0.88rem; font-weight: 800; color: #FFFFFF;">🏆 Achievement & Habit Badges</div>
+            <div style="font-size: 0.72rem; color: #94A3B8;">Encouraging consistent daily learning and balanced study habits</div>
+          </div>
+          <span class="pill-badge" style="background: rgba(245,158,11,0.15); color: #FBBF24; font-size: 0.72rem; font-weight: 700;">Healthy Habits ✓</span>
+        </div>
+        <div id="dashboard-achievements-container">
+          <!-- Rendered by dashboard-engine.js -->
+        </div>
+      </section>
+
+      <!-- Milestone Badges Grid (Compatibility Wrapper) -->
+      <section class="glass-card" style="display: none;">
         <div style="font-size: 0.84rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">
           🏆 CBSE Board Milestones & Badges
         </div>
@@ -564,26 +874,488 @@
     </main>
 
     <!-- ==================== BOTTOM NAVIGATION (5 TABS) ==================== -->
+    
+    <!-- ==================== TAB 4: NOTES & FORMULA SHEETS ==================== -->
+    <main class="tab-page" id="tab-notes">
+      <div class="notes-container">
+        <!-- Header Strip with Offline Status, Text Sizing & Progress -->
+        <div class="glass-card" style="border-left: 4px solid var(--color-lang);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <h2 style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary);">📝 CBSE Class 10 Notes &amp; Revision System</h2>
+                <span class="pill-badge" style="background: rgba(16, 185, 129, 0.15); color: #34D399; font-size: 0.68rem; font-weight: 700;">🟢 Offline Ready (Cached)</span>
+                <span class="pill-badge" id="notes-metrics-read-count" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; font-size: 0.68rem; font-weight: 700;">0 of 39 Read (0%)</span>
+              </div>
+              <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;">
+                Curated by <strong>HarshGuruJi</strong> • Factually verified against official NCERT textbooks &amp; cbseacademic.nic.in
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <!-- Font Size Controls (A-, A, A+) -->
+              <div style="display: flex; gap: 3px; align-items: center; background: rgba(255,255,255,0.05); padding: 3px 6px; border-radius: 8px; border: 1px solid var(--border-glass);">
+                <span style="font-size: 0.7rem; color: var(--text-muted); margin-right: 2px;">Font:</span>
+                <button type="button" class="btn-secondary" id="btn-notes-font-minus" style="padding: 2px 7px; font-size: 0.7rem;" title="Decrease font size">A-</button>
+                <button type="button" class="btn-secondary" id="btn-notes-font-reset" style="padding: 2px 7px; font-size: 0.7rem;" title="Reset font size">A</button>
+                <button type="button" class="btn-secondary" id="btn-notes-font-plus" style="padding: 2px 7px; font-size: 0.7rem;" title="Increase font size">A+</button>
+              </div>
+              <button class="btn-primary" id="btn-add-custom-note" style="font-size: 0.78rem; padding: 6px 14px;">+ My Notebook</button>
+            </div>
+          </div>
+
+          <!-- Real-Time Search Bar -->
+          <div style="margin-top: 12px;">
+            <input type="text" id="notes-search-input" class="form-input" placeholder="🔍 Search chapter notes, topics, formulas, chemical equations, dates, literary devices..." style="font-size: 0.84rem; padding: 8px 14px; border-radius: 8px;">
+          </div>
+
+          <!-- 4 Distinct Notes Modes Toggle -->
+          <div style="margin-top: 10px;">
+            <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px;">STUDY MODE:</div>
+            <div class="notes-mode-pills">
+              <button type="button" class="notes-mode-btn active" data-mode="short">⚡ Short Notes</button>
+              <button type="button" class="notes-mode-btn" data-mode="detailed">📖 Detailed Notes</button>
+              <button type="button" class="notes-mode-btn" data-mode="revision">⏱️ Last-Minute Revision</button>
+              <button type="button" class="notes-mode-btn" data-mode="questions">🎯 Important Questions</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subject Filter Pills -->
+        <div class="notes-filter-pills" id="notes-filter-pills">
+          <button class="filter-pill active" data-notes-filter="all">All Subjects</button>
+          <button class="filter-pill" data-notes-filter="maths">📐 Mathematics</button>
+          <button class="filter-pill" data-notes-filter="science">🔬 Science</button>
+          <button class="filter-pill" data-notes-filter="sst">🌍 Social Science</button>
+          <button class="filter-pill" data-notes-filter="english">📚 English</button>
+          <button class="filter-pill" data-notes-filter="hindi">🇮🇳 Hindi</button>
+          <button class="filter-pill" data-notes-filter="ai">🤖 AI Code 417</button>
+          <button class="filter-pill" data-notes-filter="bookmarked">⭐ Bookmarked</button>
+          <button class="filter-pill" data-notes-filter="custom">✍️ My Notebook</button>
+        </div>
+
+        <!-- Custom Student Note Input Card -->
+        <div class="glass-card" id="card-new-custom-note" style="display: none; border-color: rgba(99, 102, 241, 0.4);">
+          <div style="font-size: 0.95rem; font-weight: 700; color: #FFFFFF; margin-bottom: 8px;">✍️ Write Personal Study Note</div>
+          <div class="form-group">
+            <input type="text" id="custom-note-title" class="form-input" placeholder="Topic Title (e.g. Real Numbers Euclid Lemma &amp; FTA)">
+          </div>
+          <div class="form-group">
+            <select class="form-select" id="custom-note-subject">
+              <option value="maths">Mathematics</option>
+              <option value="science">Science</option>
+              <option value="sst">Social Science</option>
+              <option value="english">English</option>
+              <option value="custom">General Strategy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea id="custom-note-body" class="form-input" rows="4" placeholder="Write your formula summary, tricky questions or reminders here..."></textarea>
+          </div>
+          <div style="display: flex; gap: 8px; justify-content: flex-end;">
+            <button class="btn-secondary" id="btn-cancel-custom-note">Cancel</button>
+            <button class="btn-primary" id="btn-save-custom-note">Save to Notebook ✓</button>
+          </div>
+        </div>
+
+        <!-- Notes Cards List Container -->
+        <div id="notes-cards-list" style="display: flex; flex-direction: column; gap: 12px;">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 5: TESTS & MOCK EXAMS ==================== -->
+    <main class="tab-page" id="tab-tests">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <!-- Header Banner Card -->
+        <div class="glass-card" style="border-left: 4px solid var(--color-success);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <div class="pill-badge" style="background: rgba(16, 185, 129, 0.2); color: #34D399; margin-bottom: 4px;">CBSE Academic Session 2026–2027 Blueprint</div>
+              <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--text-primary);">🎯 CBSE Examination &amp; Revision Engine</h2>
+              <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;">Chapter MCQs, VSA, SA, LA, Case-Studies, 3-Hour Board Simulations &amp; 7-Pillar Revision</div>
+            </div>
+            <button class="btn-primary" id="btn-launch-main-exam" style="font-size: 0.8rem; padding: 8px 16px;">🚀 Launch Board Mock (3 Hr)</button>
+          </div>
+        </div>
+
+        <!-- In-Progress Exam Resume Banner (Save & Resume) -->
+        <div id="exam-resume-banner" class="exam-resume-banner" style="display: none;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 1.2rem;">⏱️</span>
+            <div>
+              <div style="font-size: 0.84rem; font-weight: 700; color: #FFFFFF;" id="exam-resume-info">In-progress exam detected</div>
+              <div style="font-size: 0.7rem; color: #FDE68A;">Your timer and recorded answers have been safely preserved in local storage.</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-primary" id="btn-resume-saved-exam" style="font-size: 0.78rem; padding: 6px 14px;">▶️ Resume Exam</button>
+            <button class="btn-secondary" id="btn-discard-saved-exam" style="font-size: 0.78rem; padding: 6px 12px;">✕ Discard</button>
+          </div>
+        </div>
+
+        <!-- 7-Pillar Revision & Examination Sub-Tabs Bar -->
+        <div class="exam-nav-tabs-bar">
+          <button class="exam-sub-tab-btn active" data-exam-subtab="mock-tests">🎯 Mock Exams &amp; Quizzes</button>
+          <button class="exam-sub-tab-btn" data-exam-subtab="weakness-hub">
+            🧠 Weakness Remediation <span id="weakness-count-badge" class="pill-badge" style="font-size:0.65rem; background:#EF4444; color:#FFF; padding:1px 6px; margin-left: 4px;">2</span>
+          </button>
+          <button class="exam-sub-tab-btn" data-exam-subtab="daily-revision">⚡ Daily &amp; Weekly Revision</button>
+          <button class="exam-sub-tab-btn" data-exam-subtab="formula-vault">📐 Formulas Vault</button>
+          <button class="exam-sub-tab-btn" data-exam-subtab="definitions-glossary">📖 Important Definitions</button>
+          <button class="exam-sub-tab-btn" data-exam-subtab="cheat-sheets">🔥 Last-Minute Cheat Sheets</button>
+        </div>
+
+        <!-- ==================== SUB-VIEW 1: MOCK EXAMS & TESTS ==================== -->
+        <div class="exam-subview-panel" id="subview-mock-tests" style="display: flex; flex-direction: column; gap: 14px;">
+          <!-- Exam Configurator Card -->
+          <div class="glass-card">
+            <div style="font-size: 0.92rem; font-weight: 700; color: #FFFFFF; margin-bottom: 10px;">⚙️ Configure Examination Mode</div>
+            
+            <!-- Subject Selector Chips -->
+            <div style="font-size: 0.74rem; color: #94A3B8; margin-bottom: 6px;">Select Subject:</div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;">
+              <button class="exam-sub-tab-btn exam-subj-chip active" data-subject="all">All Subjects</button>
+              <button class="exam-sub-tab-btn exam-subj-chip" data-subject="maths">Mathematics</button>
+              <button class="exam-sub-tab-btn exam-subj-chip" data-subject="science">Science</button>
+              <button class="exam-sub-tab-btn exam-subj-chip" data-subject="sst">Social Science</button>
+              <button class="exam-sub-tab-btn exam-subj-chip" data-subject="english">English</button>
+              <button class="exam-sub-tab-btn exam-subj-chip" data-subject="hindi">Hindi</button>
+              <button class="exam-sub-tab-btn exam-subj-chip" data-subject="ai417">AI Code 417</button>
+            </div>
+
+            <!-- Duration Mode Selector Chips -->
+            <div style="font-size: 0.74rem; color: #94A3B8; margin-bottom: 6px;">Select Exam Duration &amp; Blueprint:</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+              <button class="exam-sub-tab-btn exam-mode-chip" data-mode="board_180">🏆 3-Hour Board Mock (180 min • 80M)</button>
+              <button class="exam-sub-tab-btn exam-mode-chip" data-mode="term_90">⏱️ Pre-Board Term (90 min • 40M)</button>
+              <button class="exam-sub-tab-btn exam-mode-chip active" data-mode="sprint_45">⚡ Mastery Sprint (45 min • 20M)</button>
+              <button class="exam-sub-tab-btn exam-mode-chip" data-mode="quick_15">🚀 Diagnostic Quick Test (15 min • 10M)</button>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end;">
+              <button class="btn-primary" id="btn-launch-instant-quiz" style="font-size: 0.82rem; padding: 8px 18px;">⚡ Start Examination Paper</button>
+            </div>
+          </div>
+
+          <!-- Quick Subject Quizzes Grid -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;">
+            <div class="test-suite-card" data-quiz-subject="maths" style="cursor: pointer;">
+              <div style="font-size: 1.7rem; margin-bottom: 4px;">📐</div>
+              <div style="font-weight: 700; font-size: 0.88rem; color: #60A5FA;">Maths Mock</div>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">Standard &amp; Basic (041)</div>
+            </div>
+            <div class="test-suite-card" data-quiz-subject="science" style="cursor: pointer;">
+              <div style="font-size: 1.7rem; margin-bottom: 4px;">🔬</div>
+              <div style="font-weight: 700; font-size: 0.88rem; color: #34D399;">Science Mock</div>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">Physics, Chem, Bio (086)</div>
+            </div>
+            <div class="test-suite-card" data-quiz-subject="sst" style="cursor: pointer;">
+              <div style="font-size: 1.7rem; margin-bottom: 4px;">🌍</div>
+              <div style="font-weight: 700; font-size: 0.88rem; color: #FBBF24;">Social Science</div>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">Hist, Geo, Civ, Eco (087)</div>
+            </div>
+            <div class="test-suite-card" data-quiz-subject="english" style="cursor: pointer;">
+              <div style="font-size: 1.7rem; margin-bottom: 4px;">📖</div>
+              <div style="font-weight: 700; font-size: 0.88rem; color: #F472B6;">English Mock</div>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">Lang &amp; Literature (184)</div>
+            </div>
+            <div class="test-suite-card" data-quiz-subject="hindi" style="cursor: pointer;">
+              <div style="font-size: 1.7rem; margin-bottom: 4px;">✍️</div>
+              <div style="font-weight: 700; font-size: 0.88rem; color: #FB923C;">Hindi Mock</div>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">Course A &amp; Course B</div>
+            </div>
+            <div class="test-suite-card" data-quiz-subject="ai417" style="cursor: pointer;">
+              <div style="font-size: 1.7rem; margin-bottom: 4px;">🤖</div>
+              <div style="font-weight: 700; font-size: 0.88rem; color: #A78BFA;">AI Code 417</div>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">Skill Unit (Subject 417)</div>
+            </div>
+          </div>
+
+          <!-- Interactive Quiz Container (Legacy compatibility) -->
+          <div class="glass-card" id="active-quiz-panel" style="display: none; border-color: rgba(99, 102, 241, 0.4);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span class="pill-badge" id="quiz-question-counter">Question 1/5</span>
+              <span style="font-size: 0.8rem; font-weight: 700; color: #FBBF24;" id="quiz-timer-display">⏱️ 00:45</span>
+            </div>
+            <div style="font-size: 0.96rem; font-weight: 700; color: #FFFFFF; line-height: 1.45; margin-bottom: 14px;" id="quiz-question-text">
+              Sample question text...
+            </div>
+            <div id="quiz-options-container" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
+              <!-- Quiz Options -->
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <button class="btn-secondary" id="btn-quit-quiz" style="font-size: 0.78rem;">Exit Test</button>
+              <button class="btn-primary" id="btn-next-quiz-question" style="font-size: 0.82rem;">Next Question →</button>
+            </div>
+          </div>
+
+          <!-- Test History List -->
+          <div class="glass-card">
+            <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px;">📋 Recent Examination &amp; Test Records</div>
+            <div id="recent-tests-history" style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.5;">
+              No recent test records. Select a subject and mode above to start your practice session!
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SUB-VIEW 2: WEAKNESS REMEDIATION HUB ==================== -->
+        <div class="exam-subview-panel" id="subview-weakness-hub" style="display: none; flex-direction: column; gap: 14px;">
+          <div class="glass-card" style="border-left: 4px solid #EF4444;">
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: #FFFFFF; margin-bottom: 4px;">🧠 Intelligent Weakness Detection &amp; Remediation</h3>
+            <p style="font-size: 0.76rem; color: #CBD5E1; line-height: 1.5;">
+              The engine automatically detects any chapter or concept where your test score was &lt; 70% or where questions were answered incorrectly.
+              Follow the verified 3-step cycle: <strong>Read Notes → Watch Teacher Lecture → Take 5-Question Remedial Drill</strong>.
+            </p>
+          </div>
+
+          <div id="weakness-cards-list" style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- Rendered dynamically by exam-ui.js -->
+          </div>
+        </div>
+
+        <!-- ==================== SUB-VIEW 3: DAILY & WEEKLY REVISION ==================== -->
+        <div class="exam-subview-panel" id="subview-daily-revision" style="display: none; flex-direction: column; gap: 14px;">
+          <!-- Daily 15-Min Flashcards -->
+          <div class="glass-card" style="border-left: 4px solid #6366F1;">
+            <div style="font-size: 0.95rem; font-weight: 800; color: #FFFFFF; margin-bottom: 4px;">⚡ Today's 15-Minute Daily Recap</div>
+            <div style="font-size: 0.74rem; color: #94A3B8; margin-bottom: 10px;">Rapid concept checks based on your active 77-day timetable schedule:</div>
+            <div id="daily-revision-list" style="display: flex; flex-direction: column; gap: 8px;">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Weekly Spaced Repetition Queue -->
+          <div class="glass-card" style="border-left: 4px solid #10B981;">
+            <div style="font-size: 0.95rem; font-weight: 800; color: #FFFFFF; margin-bottom: 4px;">📅 Sunday Weekly Spaced Revision Queue</div>
+            <div style="font-size: 0.74rem; color: #94A3B8; margin-bottom: 10px;">Scientific Ebbinghaus checkpoints (R1, R2, R3, R4) scheduled up to 15 February 2027:</div>
+            <div id="weekly-revision-list" style="display: flex; flex-direction: column; gap: 8px;">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SUB-VIEW 4: FORMULAS VAULT ==================== -->
+        <div class="exam-subview-panel" id="subview-formula-vault" style="display: none; flex-direction: column; gap: 14px;">
+          <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+              <div>
+                <h3 style="font-size: 1.05rem; font-weight: 800; color: #FFFFFF;">📐 Mathematics &amp; Science Formulas Vault</h3>
+                <div style="font-size: 0.74rem; color: #94A3B8;">Copy to clipboard or listen to high-accuracy audio pronunciation</div>
+              </div>
+              <input type="text" id="formula-search-input" class="form-input" placeholder="Search formulas (e.g., trigonometry, ohm, lens)..." style="max-width: 280px; font-size: 0.78rem;">
+            </div>
+
+            <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
+              <button class="exam-sub-tab-btn formula-filter-chip active" data-filter="all">All Formulas</button>
+              <button class="exam-sub-tab-btn formula-filter-chip" data-filter="mathematics">Mathematics (041)</button>
+              <button class="exam-sub-tab-btn formula-filter-chip" data-filter="science">Science (086)</button>
+            </div>
+
+            <div id="formula-cards-list" style="display: flex; flex-direction: column; gap: 10px;">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SUB-VIEW 5: IMPORTANT DEFINITIONS ==================== -->
+        <div class="exam-subview-panel" id="subview-definitions-glossary" style="display: none; flex-direction: column; gap: 14px;">
+          <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+              <div>
+                <h3 style="font-size: 1.05rem; font-weight: 800; color: #FFFFFF;">📖 Important Definitions &amp; Laws Glossary</h3>
+                <div style="font-size: 0.74rem; color: #94A3B8;">Prescribed scientific laws, economic terms, constitutional definitions and literary devices</div>
+              </div>
+              <input type="text" id="def-search-input" class="form-input" placeholder="Search definitions (e.g., snell, federalism, gdp)..." style="max-width: 280px; font-size: 0.78rem;">
+            </div>
+
+            <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
+              <button class="exam-sub-tab-btn def-filter-chip active" data-filter="all">All Terms</button>
+              <button class="exam-sub-tab-btn def-filter-chip" data-filter="physics">Physics</button>
+              <button class="exam-sub-tab-btn def-filter-chip" data-filter="chemistry">Chemistry</button>
+              <button class="exam-sub-tab-btn def-filter-chip" data-filter="biology">Biology</button>
+              <button class="exam-sub-tab-btn def-filter-chip" data-filter="civics">Civics</button>
+              <button class="exam-sub-tab-btn def-filter-chip" data-filter="economics">Economics</button>
+              <button class="exam-sub-tab-btn def-filter-chip" data-filter="history">History</button>
+              <button class="exam-sub-tab-btn def-filter-chip" data-filter="ai">AI 417</button>
+            </div>
+
+            <div id="definitions-cards-list" style="display: flex; flex-direction: column; gap: 8px;">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SUB-VIEW 6: LAST-MINUTE CHEAT SHEETS ==================== -->
+        <div class="exam-subview-panel" id="subview-cheat-sheets" style="display: none; flex-direction: column; gap: 14px;">
+          <div class="glass-card" style="border-left: 4px solid #F59E0B;">
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: #FFFFFF; margin-bottom: 4px;">🔥 Rapid Last-Minute Revision Cheat Sheets</h3>
+            <div style="font-size: 0.74rem; color: #94A3B8;">Quick recap lists designed for rapid review 24 hours before the examination</div>
+          </div>
+
+          <div id="cheat-sheets-list" style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 7: AI STUDY ASSISTANT ==================== -->
+    <main class="tab-page" id="tab-ai-assistant">
+      <div class="ai-assistant-container">
+        <!-- Header -->
+        <div class="glass-card" style="margin-bottom: 8px; border-left: 4px solid var(--color-primary);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="font-size: 1.8rem;">🤖</div>
+              <div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #FFFFFF;">GuruAI Study Assistant</div>
+                <div style="font-size: 0.72rem; color: #94A3B8;">24/7 CBSE Class 10 Doubt Solver • Trained by HarshGuruJi</div>
+              </div>
+            </div>
+            <span class="pill-badge" style="background: rgba(16, 185, 129, 0.2); color: #34D399;">● Ready</span>
+          </div>
+        </div>
+
+        <!-- Prompt Suggestions Chips -->
+        <div class="ai-prompt-chips">
+          <div class="ai-prompt-chip" data-ai-prompt="Explain Snell's Law with ray diagram concept">🔬 Snell's Law</div>
+          <div class="ai-prompt-chip" data-ai-prompt="How to prove √5 is irrational step-by-step">📐 Prove √5 Irrational</div>
+          <div class="ai-prompt-chip" data-ai-prompt="List 5 most repeated 5-mark questions for Science Board 2027">⭐ Top Science PYQs</div>
+          <div class="ai-prompt-chip" data-ai-prompt="Explain Power Sharing in Belgium vs Sri Lanka">🌍 Belgium vs Sri Lanka</div>
+          <div class="ai-prompt-chip" data-ai-prompt="Give me a 30-minute revision strategy for today">⚡ Revision Strategy</div>
+        </div>
+
+        <!-- Chat Conversation Messages -->
+        <div class="ai-chat-messages" id="ai-chat-thread">
+          <div class="ai-msg ai-msg-guru">
+            Namaste! I am <strong>GuruAI</strong>, your personalized CBSE Class 10 study mentor developed by HarshGuruJi.<br><br>
+            Ask me anything: difficult theorems, formula derivations, chemical equations, historical timelines, or exam tips!
+          </div>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="ai-input-bar">
+          <input type="text" id="ai-user-input" class="form-input" placeholder="Ask GuruAI any question or doubt..." style="flex: 1;">
+          <button class="btn-primary" id="btn-send-ai-query" style="padding: 0 16px;">Ask</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 8: SETTINGS & ACCOUNT CONTROL ==================== -->
+    <main class="tab-page" id="tab-settings">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <!-- Profile Banner -->
+        <div class="glass-card" style="border-left: 4px solid var(--color-primary);">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="font-size: 2.2rem; width: 54px; height: 54px; border-radius: 50%; background: rgba(99, 102, 241, 0.2); display: flex; align-items: center; justify-content: center;" id="settings-avatar-badge">🎓</div>
+              <div>
+                <h2 style="font-size: 1.15rem; font-weight: 800; color: #FFFFFF;" id="settings-display-name">Class 10 Student</h2>
+                <div style="font-size: 0.76rem; color: #94A3B8;">CBSE Class 10 • Academic Year 2026–2027</div>
+              </div>
+            </div>
+            <button class="btn-primary" id="btn-settings-edit-profile" style="font-size: 0.78rem; padding: 6px 12px;">Edit Profile ✎</button>
+          </div>
+        </div>
+
+        <!-- Account System Card (Prompt 1 requirement) -->
+        <div class="glass-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary);">🔐 Account &amp; Cloud Synchronization</div>
+            <span class="pill-badge" id="settings-account-badge">Guest Mode</span>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 12px;">
+            GuruStudy is offline-first. Create an account anytime to securely sync your study progress, completed chapters, bookmarks, and test scores across multiple devices.
+          </p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-primary" id="btn-settings-sync-now">☁️ Save My Progress Now</button>
+            <button class="btn-secondary" id="btn-settings-open-auth">Manage Account / Sign In</button>
+          </div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="glass-card">
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 12px;">⚙️ App Preferences</div>
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-glass);">
+            <div>
+              <div style="font-size: 0.86rem; font-weight: 600; color: var(--text-primary);">Interface Theme</div>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">Switch between Dark Mode and Light Mode</div>
+            </div>
+            <button class="btn-secondary" id="btn-settings-theme-toggle" style="font-size: 0.8rem; padding: 6px 14px;">🌙 Dark Mode</button>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-glass);">
+            <div>
+              <div style="font-size: 0.86rem; font-weight: 600; color: var(--text-primary);">Voice TTS Alarms</div>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">Rings aloud calling your name for each subject</div>
+            </div>
+            <button class="btn-secondary" id="btn-settings-alarm-setup" style="font-size: 0.8rem; padding: 6px 14px;">Calibrate 🔔</button>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+            <div>
+              <div style="font-size: 0.86rem; font-weight: 600; color: var(--text-primary);">Welcome Intro</div>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">Replay the animated opening screen</div>
+            </div>
+            <button class="btn-secondary" id="btn-settings-replay-welcome" style="font-size: 0.8rem; padding: 6px 14px;">Replay 🚀</button>
+          </div>
+        </div>
+
+        <!-- Backup & Developer Info -->
+        <div class="glass-card">
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px;">💾 Backup &amp; Portability</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+            <button class="btn-secondary" id="btn-export-json-backup">⬇️ Export JSON Backup</button>
+            <label class="btn-secondary" style="cursor: pointer;">
+              ⬆️ Restore Backup
+              <input type="file" id="btn-restore-json-backup" accept=".json" style="display: none;">
+            </label>
+          </div>
+
+          <div style="background: rgba(255, 255, 255, 0.03); border-radius: 12px; padding: 12px; font-size: 0.76rem; color: var(--text-muted); line-height: 1.6;">
+            <strong>GuruStudy v2.2.0</strong> • Official CBSE Class 10 Board Blueprint<br>
+            Architect &amp; Developer: <strong>HarshGuruJi</strong><br>
+            Contact: <a href="mailto:contact@webguruji.online" style="color: var(--color-primary); text-decoration: none;">contact@webguruji.online</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+        <!-- ==================== BOTTOM NAVIGATION (8 SECTIONS) ==================== -->
     <nav class="bottom-nav">
-      <button class="nav-item active" data-tab="tab-today">
+      <button class="nav-item active" data-tab="tab-today" title="Home">
         <span class="nav-item-icon">🏠</span>
-        <span>Today</span>
+        <span>Home</span>
       </button>
-      <button class="nav-item" data-tab="tab-plan">
-        <span class="nav-item-icon">🗺️</span>
-        <span>88-Day Plan</span>
-      </button>
-      <button class="nav-item" data-tab="tab-focus">
-        <span class="nav-item-icon">⚡</span>
-        <span>Focus</span>
-      </button>
-      <button class="nav-item" data-tab="tab-syllabus">
+      <button class="nav-item" data-tab="tab-syllabus" title="My Subjects">
         <span class="nav-item-icon">📚</span>
-        <span>Syllabus</span>
+        <span>Subjects</span>
       </button>
-      <button class="nav-item" data-tab="tab-stats">
+      <button class="nav-item" data-tab="tab-plan" title="Study Planner">
+        <span class="nav-item-icon">🗺️</span>
+        <span>Planner</span>
+      </button>
+      <button class="nav-item" data-tab="tab-notes" title="Notes &amp; Formulas">
+        <span class="nav-item-icon">📝</span>
+        <span>Notes</span>
+      </button>
+      <button class="nav-item" data-tab="tab-tests" title="Tests &amp; Quizzes">
+        <span class="nav-item-icon">🎯</span>
+        <span>Tests</span>
+      </button>
+      <button class="nav-item" data-tab="tab-stats" title="Performance">
         <span class="nav-item-icon">📊</span>
-        <span>Stats</span>
+        <span>Performance</span>
+      </button>
+      <button class="nav-item" data-tab="tab-ai-assistant" title="AI Study Assistant">
+        <span class="nav-item-icon">🤖</span>
+        <span>GuruAI</span>
+      </button>
+      <button class="nav-item" data-tab="tab-settings" title="Settings">
+        <span class="nav-item-icon">⚙️</span>
+        <span>Settings</span>
       </button>
     </nav>
 
@@ -715,40 +1487,120 @@
     </div>
   </div>
 
-  <!-- ==================== ONBOARDING WIZARD MODAL ==================== -->
+    <!-- ==================== ENHANCED ONBOARDING WIZARD MODAL ==================== -->
   <div class="modal-backdrop" id="modal-onboarding">
     <div class="modal-box">
+      <!-- Step 1: Student Profile -->
       <div id="onboarding-step-1">
         <div style="text-align: center; margin-bottom: 16px;">
-          <div style="font-size: 2.8rem;">🚀</div>
-          <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--text-primary);">Welcome to GuruStudy</h2>
-          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 6px;">
-            The 88-Day NCERT Blueprint (20 Nov 2026 – 15 Feb 2027) built for 95%+ in Class 10 CBSE Boards.
+          <div style="font-size: 2.5rem; margin-bottom: 4px;">🎓</div>
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--text-primary);">Setup Student Profile</h2>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">
+            Personalize your Class 10 CBSE Board Exam dashboard (Session 2026–2027)
           </p>
         </div>
+
         <div class="form-group">
-          <label class="form-label">Your Name</label>
+          <label class="form-label">Student Name</label>
           <input type="text" id="onboard-student-name" class="form-input" placeholder="Enter student name" value="Student">
         </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label class="form-label">Class</label>
+            <input type="text" id="onboard-class" class="form-input" value="Class 10" readonly style="opacity: 0.85;">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Board</label>
+            <input type="text" id="onboard-board" class="form-input" value="CBSE" readonly style="opacity: 0.85;">
+          </div>
+        </div>
+
         <div class="form-group">
-          <label class="form-label">Language Subject Medium</label>
+          <label class="form-label">Preferred Language</label>
           <select class="form-select" id="onboard-language">
+            <option value="English">English</option>
             <option value="Hindi Course A">Hindi Course A + English</option>
             <option value="Hindi Course B">Hindi Course B + English</option>
-            <option value="English Only">English Focus Only</option>
+            <option value="Hinglish">Hinglish Focus</option>
           </select>
         </div>
-        <button class="btn-primary" id="btn-onboard-next-1" style="width: 100%; justify-content: center; padding: 12px; margin-top: 10px;">Next: Set Daily Start Time →</button>
+
+        <div class="form-group">
+          <label class="form-label">Choose Avatar</label>
+          <div class="avatar-grid" id="onboard-avatar-grid">
+            <button type="button" class="avatar-choice-btn selected" data-avatar="🎓">🎓</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="⚡">⚡</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🚀">🚀</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🦁">🦁</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🦉">🦉</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🌟">🌟</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Board Exam Target</label>
+          <select class="form-select" id="onboard-study-target">
+            <option value="95%+ Board Topper">95%+ Board Topper (Recommended)</option>
+            <option value="90%+ Distinction">90%+ Distinction</option>
+            <option value="85%+ First Class">85%+ First Class</option>
+            <option value="4.0 Hours Daily">4.0 Hours Daily Discipline</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" id="btn-onboard-next-1" style="width: 100%; justify-content: center; padding: 12px; margin-top: 8px;">
+          Next: Account Setup (Optional) →
+        </button>
       </div>
 
+      <!-- Step 2: Optional Account System -->
       <div id="onboarding-step-2" style="display: none;">
-        <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 8px;">Daily Study Calibration</h3>
-        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 16px;">
-          Choose your daily study start time. We will calibrate all alarms, breaks, and subject intervals automatically!
+        <div style="text-align: center; margin-bottom: 14px;">
+          <div style="font-size: 2.2rem; margin-bottom: 4px;">🔐</div>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-primary);">Account &amp; Progress Sync</h3>
+          <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px;">
+            Account creation is completely optional. Guests can use all core study features!
+          </p>
+        </div>
+
+        <div class="account-mode-cards">
+          <div class="account-mode-card active" id="card-mode-guest">
+            <div class="account-card-title">👤 Continue as Guest</div>
+            <div class="account-card-desc">1-Click instant access. 100% offline, private on this device.</div>
+          </div>
+          <div class="account-mode-card" id="card-mode-account">
+            <div class="account-card-title">☁️ Create Account</div>
+            <div class="account-card-desc">Sync study progress, notes &amp; test results across devices.</div>
+          </div>
+        </div>
+
+        <!-- Optional Auth Inputs (toggled if user selects Create Account) -->
+        <div id="onboard-auth-fields" style="display: none; margin-bottom: 12px;">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="onboard-auth-email" class="form-input" placeholder="student@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="onboard-auth-password" class="form-input" placeholder="Minimum 6 characters">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
+          <button class="btn-secondary" id="btn-onboard-back-2" style="flex: 1; justify-content: center;">← Back</button>
+          <button class="btn-primary" id="btn-onboard-next-2" style="flex: 2; justify-content: center;">Next: Timetable Calibration →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Timetable Calibration -->
+      <div id="onboarding-step-3" style="display: none;">
+        <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;">Daily Study Calibration</h3>
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 14px;">
+          Calibrate your daily study start time and voice timetable alarms.
         </p>
         <div class="form-group">
-          <label class="form-label">Start Time</label>
-          <input type="time" id="onboard-start-time" class="form-input" value="17:00">
+          <label class="form-label">Daily Study Start Time</label>
+          <input type="time" id="onboard-start-time" class="form-input" value="16:00">
         </div>
         <div class="form-group">
           <label class="form-label">Alarm Tone</label>
@@ -759,7 +1611,71 @@
             <option value="soft_piano">Soft Piano (Gentle Acoustic)</option>
           </select>
         </div>
-        <button class="btn-primary" id="btn-onboard-finish" style="width: 100%; justify-content: center; padding: 12px; margin-top: 10px;">Launch My 88-Day Blueprint 🎯</button>
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
+          <button class="btn-secondary" id="btn-onboard-back-3" style="flex: 1; justify-content: center;">← Back</button>
+          <button class="btn-primary" id="btn-onboard-finish" style="flex: 2; justify-content: center;">Launch Dashboard 🎯</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  
+  <!-- ==================== STANDALONE AUTH & SYNC MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-auth-sync">
+    <div class="modal-box" style="max-width: 420px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 1.15rem; font-weight: 800; color: #FFFFFF;">🔐 Account &amp; Cloud Sync</h3>
+        <button class="btn-icon" id="btn-close-auth-sync" style="width: 32px; height: 32px;">✕</button>
+      </div>
+
+      <div class="auth-mode-toggle">
+        <button class="auth-mode-btn active" id="btn-auth-tab-sync">Save Progress</button>
+        <button class="auth-mode-btn" id="btn-auth-tab-login">Login</button>
+        <button class="auth-mode-btn" id="btn-auth-tab-signup">Register</button>
+      </div>
+
+      <!-- Sync Panel -->
+      <div id="auth-panel-sync">
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 14px;">
+          Synchronize your current study progress, chapter completions, bookmarks, and test scores to secure cloud storage.
+        </p>
+        <div id="auth-status-info" style="background: rgba(255, 255, 255, 0.04); border-radius: 10px; padding: 12px; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px;">
+          Status: Guest Mode Active • Offline-First
+        </div>
+        <button class="btn-primary" id="btn-auth-action-sync" style="width: 100%; justify-content: center; padding: 12px;">
+          ☁️ Sync All 6 Dimensions to Cloud
+        </button>
+      </div>
+
+      <!-- Login Panel -->
+      <div id="auth-panel-login" style="display: none;">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="auth-login-email" class="form-input" placeholder="student@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="auth-login-password" class="form-input" placeholder="Your password">
+        </div>
+        <button class="btn-primary" id="btn-auth-action-login" style="width: 100%; justify-content: center; padding: 12px; margin-top: 10px;">
+          Sign In
+        </button>
+      </div>
+
+      <!-- Register Panel -->
+      <div id="auth-panel-signup" style="display: none;">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="auth-signup-email" class="form-input" placeholder="student@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="auth-signup-password" class="form-input" placeholder="Choose a password (min 6 chars)">
+        </div>
+        <button class="btn-primary" id="btn-auth-action-signup" style="width: 100%; justify-content: center; padding: 12px; margin-top: 10px;">
+          Create Free Account
+        </button>
       </div>
     </div>
   </div>
@@ -950,6 +1866,9 @@
         <button class="btn-secondary" id="btn-player-open-external" style="font-size: 0.8rem; padding: 8px 12px; margin-left: auto;">
           Open in YouTube ↗
         </button>
+        <button class="btn-secondary" id="btn-player-edit-admin" style="font-size: 0.8rem; padding: 8px 12px;" title="Edit this video link in Admin Dashboard">
+          ✏️ Edit Link (Admin)
+        </button>
       </div>
 
       <!-- Quick Notes & Formulas Pad (Prompt 13) -->
@@ -984,11 +1903,103 @@
     </div>
   </div>
 
+  <!-- ==================== ADMIN VIDEO DASHBOARD MODAL (Prompt 6) ==================== -->
+  <div class="modal-backdrop" id="modal-video-admin">
+    <div class="video-admin-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <div>
+          <h3 style="font-size: 1.05rem; font-weight: 800; color: #FFFFFF;">🎬 Admin Video Resources Dashboard</h3>
+          <div style="font-size: 0.72rem; color: #94A3B8;">Manage, edit & replace chapter video links across all 5 prescribed categories</div>
+        </div>
+        <button type="button" class="btn-icon" id="btn-close-video-admin" title="Close" style="width: 32px; height: 32px;">✕</button>
+      </div>
+      <div id="video-admin-body">
+        <!-- Rendered by video-admin.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STUDENT LEARNING HISTORY & AUDIT MODAL (Prompt 7) ==================== -->
+  <div class="modal-backdrop" id="modal-learning-history" style="padding: 14px;">
+    <div class="learning-history-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+        <div>
+          <h3 style="font-size: 1.05rem; font-weight: 800; color: #FFFFFF; margin: 0;">📜 Complete Learning History & Audit Log</h3>
+          <div style="font-size: 0.72rem; color: #94A3B8;">Verified chronological record of all completed chapters, study sessions, notes & tests</div>
+        </div>
+        <button type="button" class="btn-icon" id="btn-close-learning-history" title="Close" style="width: 32px; height: 32px;">✕</button>
+      </div>
+      <div id="learning-history-list" style="overflow-y: auto; max-height: 65vh;">
+        <!-- Rendered by dashboard-engine.js -->
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== FULL-SCREEN NCERT CHAPTER READER MODAL (Android Parity) ==================== -->
   <div class="modal-backdrop" id="modal-chapter-reader" style="padding: 12px;">
     <div class="reader-shell" id="chapter-reader-shell" data-reader-theme="dark">
       <!-- Rendered by chapter-reader.js -->
     </div>
+  </div>
+
+  <!-- ==================== EXAMINATION SIMULATOR MODAL (Prompt 8) ==================== -->
+  <div class="modal-backdrop" id="modal-exam-simulator" style="padding: 10px;">
+    <div class="modal-box" style="max-width: 820px; width: 100%; max-height: 94vh; display: flex; flex-direction: column; padding: 18px; border: 1px solid rgba(99, 102, 241, 0.4); border-radius: 18px; background: #0B132B; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);">
+      <!-- Top Action Bar -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+        <div>
+          <div style="font-size: 0.72rem; color: #94A3B8; text-transform: uppercase; font-weight: 700;" id="exam-sim-section">Section A (MCQs) • 1 Mark</div>
+          <h3 style="font-size: 1.05rem; font-weight: 800; color: #FFFFFF;" id="exam-sim-title">CBSE Examination Paper</h3>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span class="exam-timer-display" id="exam-sim-timer">⏱️ 45:00</span>
+          <button class="btn-secondary" id="btn-exam-toggle-palette" style="font-size: 0.78rem; padding: 5px 10px;">🗺️ Palette</button>
+          <button class="btn-secondary" id="btn-exam-sim-pause" style="font-size: 0.78rem; padding: 5px 10px;">💾 Save &amp; Pause</button>
+          <button class="btn-primary" id="btn-exam-sim-submit" style="font-size: 0.78rem; padding: 5px 14px; background: #10B981; border-color: #10B981;">🏁 Submit Paper</button>
+        </div>
+      </div>
+
+      <!-- Question Palette Drawer (Collapsible) -->
+      <div id="exam-palette-drawer" style="display: none; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 12px; padding: 12px; margin-bottom: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <div style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0;">Question Navigation Palette</div>
+          <div style="display: flex; gap: 10px; font-size: 0.68rem; color: #94A3B8;">
+            <span><span style="color: #10B981;">●</span> Answered</span>
+            <span><span style="color: #F59E0B;">●</span> Unanswered</span>
+            <span><span style="color: #8B5CF6;">●</span> Review</span>
+            <span><span style="color: #94A3B8;">○</span> Unvisited</span>
+          </div>
+        </div>
+        <div class="exam-palette-grid" id="exam-palette-grid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Question Body Area (Scrollable) -->
+      <div style="flex: 1; overflow-y: auto; padding: 6px 0; margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span class="pill-badge" id="exam-sim-qnum" style="background: rgba(99, 102, 241, 0.2); color: #A5B4FC; font-weight: 700;">Question 1</span>
+        </div>
+        <div style="font-size: 0.96rem; font-weight: 600; color: #FFFFFF; line-height: 1.5; margin-bottom: 12px;" id="exam-sim-qtext">
+          Question text loading...
+        </div>
+        <div id="exam-sim-answer-area">
+          <!-- Rendered dynamically (MCQ options or Subjective text input) -->
+        </div>
+      </div>
+
+      <!-- Navigation & Action Footer -->
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 12px;">
+        <button class="btn-secondary" id="btn-exam-prev-q" style="font-size: 0.78rem;">← Previous</button>
+        <button class="btn-secondary" id="btn-exam-mark-review" style="font-size: 0.78rem; color: #C084FC;">☆ Mark for Review</button>
+        <button class="btn-primary" id="btn-exam-next-q" style="font-size: 0.8rem;">Next Question →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXAMINATION RESULTS & SOLUTIONS MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-exam-results" style="padding: 10px;">
+    <!-- Rendered dynamically by exam-ui.js -->
   </div>
 
   <!-- Core Script Dependencies -->
@@ -1010,12 +2021,18 @@
   <script src="js/social-share.js"></script>
   <script src="js/ncert-data.js"></script>
   <script src="js/chapter_teachers_db.js"></script>
+  <script src="js/video-admin.js"></script>
+  <script src="js/dashboard-engine.js"></script>
   <script src="js/youtube-launcher.js"></script>
   <script src="js/store.js"></script>
   <script src="js/cloud-sync.js"></script>
   <script src="js/completion-manager.js"></script>
   <script src="js/alarm-center-ui.js"></script>
+  <script src="js/cbse-notes-engine.js"></script>
   <script src="js/chapter-reader.js"></script>
+  <script src="js/gurustudy-core.js"></script>
+  <script src="js/exam-engine.js"></script>
+  <script src="js/exam-ui.js"></script>
 
   <!-- App Main Orchestrator -->
   <script>
@@ -1047,10 +2064,17 @@
               const missionStreak = GuruTimetable.calculateMissionStreak(new Date());
               streakPill.textContent = missionStreak.statsPillText;
             }
+            if (typeof window.GuruDashboard !== 'undefined') {
+              window.GuruDashboard.updateAll();
+            }
             GuruAnalytics.renderHeatmapSVG('heatmap-container');
             GuruAnalytics.renderSubjectDonutSVG('donut-chart-container');
             GuruAnalytics.renderMockTrendlineSVG('mock-trendline-container');
             renderMilestonesUI();
+          } else if (targetId === 'tab-today') {
+            if (typeof window.GuruDashboard !== 'undefined') {
+              window.GuruDashboard.updateAll();
+            }
           } else if (targetId === 'tab-syllabus') {
             renderSyllabusUI('all');
           } else if (targetId === 'tab-plan') {
@@ -1987,21 +3011,35 @@
 
       activeDayObj.schedule.forEach((slot, index) => {
         const isDone = window.GuruCompletion ? window.GuruCompletion.isSlotDone(activeDateKey, index) : false;
+        const isMissed = window.GuruCompletion ? window.GuruCompletion.isSlotMissed(activeDateKey, index) : false;
         const itemWrap = document.createElement('div');
-        itemWrap.className = `timeline-item ${isDone ? 'completed' : (index === 0 ? 'active' : '')}`;
+        itemWrap.className = `timeline-item ${isDone ? 'completed' : (isMissed ? 'missed' : (index === 0 ? 'active' : ''))}`;
 
         const dot = document.createElement('div');
         dot.className = 'timeline-dot';
-        dot.innerHTML = isDone ? '✓' : (index === 0 ? '▶' : `${index + 1}`);
+        dot.innerHTML = isDone ? '✓' : (isMissed ? '!' : (index === 0 ? '▶' : `${index + 1}`));
         if (isDone) {
           dot.style.background = '#10B981';
+          dot.style.color = '#FFFFFF';
+        } else if (isMissed) {
+          dot.style.background = '#EF4444';
           dot.style.color = '#FFFFFF';
         }
         itemWrap.appendChild(dot);
 
         const card = document.createElement('div');
         const subjSlug = getSubjectSlug(slot.subject);
-        card.className = `glass-card schedule-card ${subjSlug}${isDone ? ' is-slot-done' : ''}`;
+        card.className = `glass-card schedule-card ${subjSlug}${isDone ? ' is-slot-done' : ''}${isMissed ? ' is-slot-missed' : ''}`;
+
+        const topicText = slot.topic || slot.focusGoal || slot.chapter;
+        const totalDurationText = slot.totalDuration || `${slot.durationMinutes} mins`;
+        const instructionsText = slot.studyInstructions || (window.GuruTimetable && window.GuruTimetable.getDefaultStudyInstructions ? window.GuruTimetable.getDefaultStudyInstructions(slot.subject, slot.durationMinutes, activeDayObj.isSunday) : '');
+
+        const statusBadgeHtml = isDone
+          ? '<span class="status-pill status-done" style="background: rgba(16, 185, 129, 0.15); border: 1px solid #10B981; color: #34D399; font-size: 0.68rem; padding: 2px 8px; border-radius: 999px; font-weight: 700;">✓ Completed</span>'
+          : (isMissed
+              ? '<span class="status-pill status-missed" style="background: rgba(239, 68, 68, 0.15); border: 1px solid #EF4444; color: #FCA5A5; font-size: 0.68rem; padding: 2px 8px; border-radius: 999px; font-weight: 700;">⚠️ Missed</span>'
+              : '<span class="status-pill status-pending" style="background: rgba(245, 158, 11, 0.15); border: 1px solid #F59E0B; color: #FBBF24; font-size: 0.68rem; padding: 2px 8px; border-radius: 999px; font-weight: 600;">⏳ Pending</span>');
 
         const teacherVids = window.getChapterTeacherVideos ? window.getChapterTeacherVideos(slot.chapter || slot.subject) : [];
         const topTeacher = teacherVids[0] || null;
@@ -2015,24 +3053,35 @@
         ` : '';
 
         card.innerHTML = `
-          <div class="schedule-top">
+          <div class="schedule-top" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
             <div style="min-width: 0; flex: 1;">
-              <div class="schedule-subject-name">${slot.subject} ${isDone ? '<span style="color:#34D399; font-size:0.72rem;">✓ Done</span>' : ''}</div>
-              <div class="schedule-chapter-text">${slot.chapter}</div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="schedule-subject-name" style="font-weight: 800; font-size: 1.05rem; color: #FFFFFF;">${slot.subject}</span>
+                ${statusBadgeHtml}
+              </div>
+              <div class="schedule-chapter-text" style="font-weight: 700; color: #E2E8F0; margin-top: 2px;">📖 ${slot.chapter}</div>
+              <div style="font-size: 0.74rem; color: #94A3B8; margin-top: 2px;">🎯 <strong>Topic:</strong> ${topicText}</div>
             </div>
-            <div class="schedule-time-badge">
-              <span style="white-space: nowrap;">${slot.startTime} – ${slot.endTime}</span>
-              <span class="badge duration-pill" style="margin-left: 4px; white-space: nowrap;">${formatDurationBadge(slot.durationMinutes)}</span>
+            <div class="schedule-time-badge" style="text-align: right; flex-shrink: 0;">
+              <div style="font-size: 0.78rem; font-weight: 700; color: #F8FAFC; white-space: nowrap;">⏰ ${slot.startTime} – ${slot.endTime}</div>
+              <span class="badge duration-pill" style="margin-top: 4px; display: inline-block; white-space: nowrap;">${totalDurationText}</span>
             </div>
           </div>
-          <div class="schedule-desc-text">${slot.description}</div>
+
+          <!-- Study Instructions Callout (Prompt 5) -->
+          <div class="session-instructions-box" style="margin: 8px 0; padding: 8px 10px; background: rgba(15, 23, 42, 0.6); border-left: 3px solid #6366F1; border-radius: 6px;">
+            <div style="font-size: 0.7rem; font-weight: 700; color: #A5B4FC; margin-bottom: 2px;">📋 Study Instructions:</div>
+            <div style="font-size: 0.72rem; color: #CBD5E1; line-height: 1.4; white-space: pre-line;">${instructionsText}</div>
+          </div>
+
           <div class="active-chapter-banner">
             <span class="active-chapter-title-text">📌 Active Chapter: ${slot.chapter}</span>
             ${teacherBtnHtml}
           </div>
-          <div class="schedule-bottom" style="margin-top: 10px;">
-            <span style="font-size: 0.76rem; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0;">Target: ${formatDurationBadge(slot.durationMinutes)} (${slot.durationMinutes}m)</span>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+
+          <div class="schedule-bottom" style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.74rem; color: var(--text-secondary); white-space: nowrap;">Total Duration: ${totalDurationText}</span>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
               <button class="btn-primary btn-start-card-study" data-subject="${slot.subject}" data-duration="${slot.durationMinutes}" data-chapter="${slot.chapter}">
                 ⚡ Start Focus
               </button>
@@ -2045,11 +3094,48 @@
               <button class="btn-secondary btn-mark-done-slot" data-slot-index="${index}" data-subject="${slot.subject}" data-duration="${slot.durationMinutes}" data-chapter="${slot.chapter}" style="${isDone ? 'background:#10B981; border-color:#10B981; color:#FFFFFF;' : 'border-color: rgba(16, 185, 129, 0.4); color: #34D399;'}">
                 ${isDone ? '✓ Completed' : '✓ Mark Done'}
               </button>
+              <button class="btn-secondary btn-toggle-missed-slot" data-slot-index="${index}" data-subject="${slot.subject}" title="Toggle Missed Status" style="${isMissed ? 'background: #EF4444; border-color: #EF4444; color: #FFFFFF;' : 'border-color: rgba(239, 68, 68, 0.4); color: #FCA5A5;'}">
+                ${isMissed ? '⚠️ Missed' : 'Mark Missed'}
+              </button>
+              ${isMissed ? `
+                <button class="btn-secondary btn-reschedule-card-slot" data-slot-index="${index}" data-subject="${slot.subject}" style="background: #6366F1; border-color: #6366F1; color: #FFFFFF; font-size: 0.72rem; padding: 4px 8px;">
+                  🔄 Buffer Reschedule
+                </button>
+              ` : ''}
             </div>
           </div>
         `;
         itemWrap.appendChild(card);
         listEl.appendChild(itemWrap);
+      });
+
+      // Bind Toggle Missed Slot buttons
+      document.querySelectorAll('.btn-toggle-missed-slot').forEach(b => {
+        b.addEventListener('click', async () => {
+          const idx = parseInt(b.getAttribute('data-slot-index'), 10);
+          if (window.GuruCompletion) {
+            const nextMissed = window.GuruCompletion.toggleSlotMissed(activeDateKey, idx);
+            if (window.showGuruToast) {
+              window.showGuruToast(nextMissed ? '⚠️ Slot marked as missed. You can reschedule to buffer days.' : '↺ Slot restored from missed status');
+            }
+            await renderDashboard();
+          }
+        });
+      });
+
+      // Bind Buffer Reschedule buttons
+      document.querySelectorAll('.btn-reschedule-card-slot').forEach(b => {
+        b.addEventListener('click', async () => {
+          const idx = parseInt(b.getAttribute('data-slot-index'), 10);
+          const subj = b.getAttribute('data-subject');
+          if (window.GuruCompletion) {
+            window.GuruCompletion.rescheduleMissedSlot(activeDateKey, idx, 'Upcoming Phase Buffer Day');
+            if (window.showGuruToast) {
+              window.showGuruToast(`✓ ${subj} session reallocated to next buffer day!`);
+            }
+            await renderDashboard();
+          }
+        });
       });
 
       // Bind Read NCERT buttons on Home Cards
@@ -2144,6 +3230,9 @@
       }
 
       await updateDailyProgressRing();
+      if (typeof window.GuruDashboard !== 'undefined') {
+        window.GuruDashboard.updateAll();
+      }
     }
 
     async function updateDailyProgressRing() {
@@ -2423,7 +3512,12 @@
       refreshSyllabusOverallBadge();
       renderContinueReadingCard();
 
-      const all = GURU_SYLLABUS.getAllChapters();
+      const syllabusOpts = (window.SyllabusEngine) ? {
+        secondLanguageType: window.SyllabusEngine.hindiCourse,
+        includeAI: window.SyllabusEngine.aiElective,
+        mathsMode: window.SyllabusEngine.mathsMode
+      } : {};
+      const all = GURU_SYLLABUS.getAllChapters(syllabusOpts);
       let items = all;
 
       if (currentSyllabusSubjectFilter === 'maths') items = all.filter(c => c.subject === 'Maths');
@@ -2446,6 +3540,7 @@
         items = items.filter(ch =>
           (ch.chapterName || '').toLowerCase().includes(q) ||
           (ch.subject || '').toLowerCase().includes(q) ||
+          (Array.isArray(ch.topics) && ch.topics.some(t => t.toLowerCase().includes(q))) ||
           (Array.isArray(ch.keyTopics) && ch.keyTopics.some(t => t.toLowerCase().includes(q)))
         );
       }
@@ -2467,30 +3562,64 @@
         const notesText = mastery.notes || GuruVideoManager.getChapterNotes(ch.id);
         const videos = GURUSTUDY_LECTURES.resolveChapterVideos(ch.subject, ch.id);
 
+        const durationStr = ch.estimatedStudyDuration || (ch.estimatedMinutes ? `${ch.estimatedMinutes} min` : '180 min');
+        const practiceCount = (ch.practiceQuestions && ch.practiceQuestions.totalCount) || 30;
+
         let videoCardsHtml = '';
+        const catIconMap = {
+          complete_chapter: '📺',
+          topic_wise: '📑',
+          one_shot: '⚡',
+          important_questions: '❓',
+          quick_revision: '⏱️'
+        };
+
         videos.forEach(v => {
           const isWatched = GuruVideoManager.isWatched(v.id || v.videoId);
           const isBookmarked = GuruVideoManager.isBookmarked(v.id || v.videoId);
-          const thumb = v.thumbnailUrl || 'https://img.youtube.com/vi/zU9p0Y0Z5nU/hqdefault.jpg';
+          const vVidId = v.directVideoId || v.videoId || '';
+          const thumb = v.thumbnailUrl || (vVidId ? `https://img.youtube.com/vi/${vVidId}/hqdefault.jpg` : 'https://img.youtube.com/vi/zU9p0Y0Z5nU/hqdefault.jpg');
+          const catIcon = catIconMap[v.category] || '🎥';
+          const catLabel = v.categoryLabel || v.badgeLabel || v.teacherTag || 'Lecture';
+          const videoTitle = v.videoTitle || v.title || `${ch.chapterName} Lecture`;
+          const ytUrl = v.youtubeUrl || v.searchFallbackUrl || `https://www.youtube.com/results?search_query=${encodeURIComponent(videoTitle)}`;
 
           videoCardsHtml += `
-            <div class="video-card">
+            <div class="video-card" style="flex: 0 0 270px;">
               <div class="video-thumb-wrap">
-                <img src="${thumb}" alt="${v.title}" class="video-thumb-img" onerror="this.src='/icon-192.png'">
+                <img src="${thumb}" alt="${videoTitle}" class="video-thumb-img" onerror="this.src='/icon-192.png'">
                 <div class="video-play-overlay">▶</div>
-                <div class="video-tag-badge">${v.teacherTag}</div>
-                <div class="video-duration-badge">${v.duration}</div>
+                <div class="video-tag-badge">${catIcon} ${catLabel}</div>
+                <div class="video-duration-badge">⏱️ ${v.duration || '45m'}</div>
               </div>
               <div class="video-card-body">
-                <div class="video-card-title">${v.title}</div>
-                <div class="video-card-actions">
-                  <button class="btn-primary btn-play-lecture" data-vid="${v.id || v.videoId}" data-ch="${ch.id}" data-chname="${ch.chapterName}" data-subj="${ch.subject}" style="font-size: 0.72rem; padding: 4px 10px;">
-                    ▶ Watch
+                <div class="video-card-title" title="${videoTitle}">${videoTitle}</div>
+                <div style="font-size: 0.7rem; color: #CBD5E1; margin-bottom: 4px; display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow: hidden;">
+                  <span style="font-weight: 700; color: #A5B4FC; white-space: nowrap;">👨‍🏫 ${v.teacherName || 'Educator'}</span>
+                  <span style="color: #64748B;">•</span>
+                  <span style="color: #94A3B8; font-size: 0.65rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${v.channelName || 'CBSE 10'}</span>
+                </div>
+                <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 8px; flex-wrap: wrap;">
+                  <span class="pill-badge" style="font-size: 0.62rem; padding: 2px 6px; background: rgba(99, 102, 241, 0.15); color: #C7D2FE;">🗣️ ${v.language || 'Hinglish'}</span>
+                  ${v.isVerified 
+                    ? `<span class="pill-badge" style="font-size: 0.62rem; padding: 2px 6px; background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3);">✓ Verified</span>`
+                    : `<span class="pill-badge" style="font-size: 0.62rem; padding: 2px 6px; background: rgba(245, 158, 11, 0.15); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.3);">🔍 Search Fallback</span>`
+                  }
+                </div>
+                <div class="video-card-actions" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                  <button type="button" class="btn-primary" data-yt-url="${ytUrl}" data-chapter-id="${ch.id}" style="font-size: 0.72rem; padding: 5px 9px;" title="Open in native YouTube app on mobile, or web on desktop (No Autoplay)">
+                    ▶ Watch (App/Web)
                   </button>
-                  <button class="btn-secondary btn-bookmark-lecture" data-vid="${v.id || v.videoId}" data-ch="${ch.id}" style="font-size: 0.72rem; padding: 4px 8px;" title="Bookmark for Sunday Revision">
+                  <button type="button" class="btn-secondary btn-play-lecture" data-vid="${v.id || vVidId}" data-ch="${ch.id}" data-chname="${ch.chapterName}" data-subj="${ch.subject}" style="font-size: 0.72rem; padding: 5px 9px;" title="Distraction-free In-App Player">
+                    📺 In-App
+                  </button>
+                  <button type="button" class="btn-secondary btn-bookmark-lecture" data-vid="${v.id || vVidId}" data-ch="${ch.id}" style="font-size: 0.72rem; padding: 5px 7px;" title="Bookmark for Sunday Revision">
                     ${isBookmarked ? '⭐' : '☆'}
                   </button>
-                  ${isWatched ? '<span style="font-size: 0.65rem; color: #10B981; font-weight: 700;">✓ Watched</span>' : ''}
+                  <button type="button" class="btn-secondary btn-edit-video-admin" data-subj="${ch.subject}" data-ch="${ch.id}" data-vid="${v.id || vVidId}" style="font-size: 0.72rem; padding: 5px 7px;" title="Edit or replace this video link in Admin Dashboard">
+                    ✏️
+                  </button>
+                  ${isWatched ? '<span style="font-size: 0.65rem; color: #10B981; font-weight: 700; margin-left: auto;">✓ Watched</span>' : ''}
                 </div>
               </div>
             </div>
@@ -2524,12 +3653,27 @@
             <input type="checkbox" class="chapter-checkbox" data-id="${ch.id}" ${isChecked ? 'checked' : ''} title="Mark Chapter 100% Completed">
             <div class="chapter-content-col" style="flex: 1; min-width: 0;">
               <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
-                <div class="chapter-title" style="${isChecked ? 'text-decoration: line-through; opacity: 0.75;' : ''}">${ch.chapterName} ${mastery.bookmarked ? '⭐' : ''}</div>
-                <button type="button" class="btn-primary btn-open-chapter-reader" data-ch-id="${ch.id}" style="font-size: 0.72rem; padding: 5px 10px;">
-                  📖 Read NCERT
-                </button>
+                <div>
+                  <div class="chapter-title" style="${isChecked ? 'text-decoration: line-through; opacity: 0.75;' : ''}">${ch.chapterName} ${mastery.bookmarked ? '⭐' : ''}</div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;">
+                    ${ch.bookName ? `<span class="pill-badge" style="background: rgba(99, 102, 241, 0.15); color: #A5B4FC; border: 1px solid rgba(99, 102, 241, 0.3); font-size: 0.65rem; font-weight: 600;">📖 ${ch.bookName}${ch.chapterNumber ? ' • Ch ' + ch.chapterNumber : ''}</span>` : ''}
+                    <span class="pill-badge" style="background: rgba(16, 185, 129, 0.12); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.65rem;">⏱️ ${durationStr}</span>
+                    <span class="pill-badge" style="background: rgba(245, 158, 11, 0.12); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.65rem;">📝 Notes: ${notesText ? 'Completed' : (ch.notesStatus || 'Ready')}</span>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                  <button type="button" class="btn-primary btn-open-chapter-reader" data-ch-id="${ch.id}" style="font-size: 0.72rem; padding: 5px 10px;">
+                    📖 Read NCERT
+                  </button>
+                  <button type="button" class="btn-secondary btn-goto-practice" data-ch-id="${ch.id}" data-ch-name="${ch.chapterName}" data-subj="${ch.subject}" style="font-size: 0.72rem; padding: 5px 10px;">
+                    🎯 Practice (${practiceCount} Qs)
+                  </button>
+                  <button type="button" class="btn-secondary btn-toggle-chapter-bookmark" data-ch-id="${ch.id}" style="font-size: 0.72rem; padding: 5px 8px;" title="Bookmark Chapter">
+                    ${mastery.bookmarked ? '⭐' : '☆'}
+                  </button>
+                </div>
               </div>
-              <div class="chapter-meta">
+              <div class="chapter-meta" style="margin-top: 6px;">
                 <span style="color: ${ch.color}; font-weight: 600;">${ch.icon} ${ch.subject}</span>
                 <span class="revision-badge" style="color: ${statusColor}; border-color: ${statusColor};">${masteryStatus} • ${masteryPct}%</span>
                 <span class="pill-badge" style="font-size: 0.62rem; padding: 2px 6px;">${videos.length} Lectures</span>
@@ -2537,19 +3681,89 @@
             </div>
           </div>
 
+          <!-- 4-Step NCERT Mastery Toggle Buttons -->
+          <div class="chapter-mastery-steps-row">
+            <button type="button" class="btn-step-toggle ${mastery.ncertRead ? 'active' : ''}" data-ch-id="${ch.id}" data-step="ncertRead" title="Mark NCERT Reading completed">
+              ${mastery.ncertRead ? '✓' : '○'} 1. NCERT Read
+            </button>
+            <button type="button" class="btn-step-toggle ${mastery.exercisesDone ? 'active' : ''}" data-ch-id="${ch.id}" data-step="exercisesDone" title="Mark In-text exercises completed">
+              ${mastery.exercisesDone ? '✓' : '○'} 2. Exercises
+            </button>
+            <button type="button" class="btn-step-toggle ${mastery.pyqDone ? 'active' : ''}" data-ch-id="${ch.id}" data-step="pyqDone" title="Mark Board PYQs completed">
+              ${mastery.pyqDone ? '✓' : '○'} 3. Board PYQs
+            </button>
+            <button type="button" class="btn-step-toggle ${mastery.revisionDone ? 'active' : ''}" data-ch-id="${ch.id}" data-step="revisionDone" title="Mark Final Revision completed">
+              ${mastery.revisionDone ? '✓' : '○'} 4. Final Revision
+            </button>
+          </div>
+
+          <!-- Official CBSE 2026-27 Prescribed Syllabus Breakdown -->
+          <details class="syllabus-curriculum-box">
+            <summary>
+              <span>📋 CBSE 2026–27 Prescribed Syllabus & Learning Objectives</span>
+              <span style="font-size: 0.65rem; color: #94A3B8;">Click to expand ▾</span>
+            </summary>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px;">
+              <div>
+                <div style="color: #F8FAFC; font-weight: 600; margin-bottom: 2px;">Official Prescribed Topics:</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                  ${((ch.topics || ch.keyTopics || [])).map(t => `<span class="pill-badge" style="font-size: 0.68rem; margin: 2px 0;">${t}</span>`).join('')}
+                </div>
+              </div>
+              ${(ch.subtopics && ch.subtopics.length > 0) ? `
+                <div>
+                  <div style="color: #F8FAFC; font-weight: 600; margin-bottom: 2px;">Prescribed Subtopics:</div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                    ${ch.subtopics.map(st => `<span class="pill-badge" style="background: rgba(255,255,255,0.04); font-size: 0.68rem; margin: 2px 0;">${st}</span>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+              ${(ch.learningObjectives && ch.learningObjectives.length > 0) ? `
+                <div>
+                  <div style="color: #F8FAFC; font-weight: 600; margin-bottom: 2px;">Key Learning Objectives:</div>
+                  <ul style="margin: 0; padding-left: 18px; color: #CBD5E1; font-size: 0.72rem; line-height: 1.5;">
+                    ${ch.learningObjectives.map(lo => `<li>${lo}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+              ${(ch.practicals && ch.practicals.length > 0) ? `
+                <div>
+                  <div style="color: #34D399; font-weight: 600; margin-bottom: 2px;">🧪 Prescribed Lab Practicals:</div>
+                  <ul style="margin: 0; padding-left: 18px; color: #A7F3D0; font-size: 0.72rem; line-height: 1.5;">
+                    ${ch.practicals.map(pr => `<li>${pr}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+            </div>
+          </details>
+
           <!-- Top Teacher Video Buttons (Android Prompts 1, 2, 5, 6, 7, 8) -->
           ${teacherBtnsHtml}
 
-          <!-- Video Shelf -->
+          <!-- 5-Category Video Shelf (Prompt 6: Chapter-Wise YouTube Video Integration) -->
           <div class="chapter-video-shelf" id="shelf-${ch.id}" style="width: 100%;">
-            <div class="video-shelf-header">
-              <span class="video-shelf-title">📺 Recommended Teacher Lectures</span>
-              <span style="font-size: 0.68rem; color: #94A3B8;">One-Shot • NCERT • PYQs</span>
+            <div class="video-shelf-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <div>
+                <span class="video-shelf-title">🎬 Chapter Video Lectures (5 Dedicated Categories)</span>
+                <div style="font-size: 0.68rem; color: #94A3B8;">Complete Chapter • Topic-Wise • One-Shot • Important Questions • Quick Revision</div>
+              </div>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <button type="button" class="btn-secondary btn-open-ch-video-admin" data-subj="${ch.subject}" data-ch="${ch.id}" style="font-size: 0.68rem; padding: 4px 10px; border-color: rgba(99, 102, 241, 0.4); color: #A5B4FC;" title="Open Admin Video Dashboard to edit or replace links">
+                  ⚙️ Manage Links (Admin)
+                </button>
+              </div>
             </div>
             <div class="video-carousel-row">
               ${videoCardsHtml}
             </div>
-            ${notesText ? `<div style="font-size: 0.72rem; color: #A5B4FC; margin-top: 6px; padding: 4px 8px; background: rgba(99, 102, 241, 0.1); border-radius: 6px;">📝 Saved Notes: ${notesText.substring(0, 80)}...</div>` : ''}
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; flex-wrap: wrap; gap: 6px;">
+              <div style="font-size: 0.72rem; color: #A5B4FC; padding: 4px 8px; background: rgba(99, 102, 241, 0.1); border-radius: 6px; flex: 1; min-width: 180px;">
+                📝 Notes: ${notesText ? notesText.substring(0, 90) + (notesText.length > 90 ? '...' : '') : '<span style="color: #94A3B8;">No notes added yet</span>'}
+              </div>
+              <button type="button" class="btn-secondary btn-edit-chapter-notes" data-ch-id="${ch.id}" style="font-size: 0.68rem; padding: 4px 8px;">
+                ✏️ ${notesText ? 'Edit Notes' : 'Add Notes'}
+              </button>
+            </div>
           </div>
         `;
         container.appendChild(itemEl);
@@ -2564,6 +3778,21 @@
             if (chk.checked && window.showGuruToast) {
               window.showGuruToast('✓ Chapter marked 100% mastered!');
             }
+            if (window.SyllabusEngine) window.SyllabusEngine.refreshMetrics();
+            renderSyllabusUI(currentSyllabusSubjectFilter);
+          }
+        });
+      });
+
+      // Bind 4-Step Mastery Toggle Buttons
+      container.querySelectorAll('.btn-step-toggle').forEach(b => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const chId = b.getAttribute('data-ch-id');
+          const step = b.getAttribute('data-step');
+          if (window.GuruCompletion) {
+            window.GuruCompletion.toggleChapterStep(chId, step);
+            if (window.SyllabusEngine) window.SyllabusEngine.refreshMetrics();
             renderSyllabusUI(currentSyllabusSubjectFilter);
           }
         });
@@ -2576,6 +3805,54 @@
           const found = all.find(c => c.id === chId);
           if (found && window.GuruChapterReader) {
             window.GuruChapterReader.open(found);
+          }
+        });
+      });
+
+      // Bind Practice Questions Navigation
+      container.querySelectorAll('.btn-goto-practice').forEach(b => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const chName = b.getAttribute('data-ch-name');
+          const subj = b.getAttribute('data-subj');
+          const tabTests = document.getElementById('tab-tests');
+          if (tabTests) {
+            tabTests.click();
+            if (window.showGuruToast) {
+              window.showGuruToast(`Switched to Tests & Practice for ${chName} (${subj})`);
+            }
+          }
+        });
+      });
+
+      // Bind Chapter Bookmark Toggle
+      container.querySelectorAll('.btn-toggle-chapter-bookmark').forEach(b => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const chId = b.getAttribute('data-ch-id');
+          if (window.GuruCompletion) {
+            const isBookmarked = window.GuruCompletion.toggleBookmark(chId);
+            b.textContent = isBookmarked ? '⭐' : '☆';
+            if (window.showGuruToast) {
+              window.showGuruToast(isBookmarked ? '⭐ Chapter bookmarked for revision' : 'Bookmark removed');
+            }
+          }
+        });
+      });
+
+      // Bind Chapter Notes Editor
+      container.querySelectorAll('.btn-edit-chapter-notes').forEach(b => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const chId = b.getAttribute('data-ch-id');
+          if (!window.GuruCompletion) return;
+          const currentNotes = window.GuruCompletion.getChapterMastery(chId).notes || '';
+          const userNote = prompt('Enter your study notes / summary for this chapter:', currentNotes);
+          if (userNote !== null) {
+            window.GuruCompletion.saveChapterNotes(chId, userNote.trim());
+            if (window.SyllabusEngine) window.SyllabusEngine.refreshMetrics();
+            renderSyllabusUI(currentSyllabusSubjectFilter);
+            if (window.showGuruToast) window.showGuruToast('✓ Chapter notes saved!');
           }
         });
       });
@@ -2593,7 +3870,7 @@
         });
       });
 
-      // Bind Bookmark buttons
+      // Bind Bookmark Lecture buttons
       container.querySelectorAll('.btn-bookmark-lecture').forEach(b => {
         b.addEventListener('click', () => {
           const vId = b.getAttribute('data-vid');
@@ -2602,6 +3879,18 @@
           const found = videos.find(v => (v.id || v.videoId) === vId) || { id: vId, videoId: vId };
           const bookmarked = GuruVideoManager.toggleBookmark(found, chId);
           b.textContent = bookmarked ? '⭐' : '☆';
+        });
+      });
+
+      // Bind Admin Dashboard Button from Shelf Header & Video Cards (Prompt 6)
+      container.querySelectorAll('.btn-open-ch-video-admin, .btn-edit-video-admin').forEach(b => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const subj = b.getAttribute('data-subj') || '';
+          const chId = b.getAttribute('data-ch') || '';
+          if (window.GuruVideoAdmin) {
+            window.GuruVideoAdmin.openAdmin(subj, chId);
+          }
         });
       });
     }
@@ -2637,6 +3926,26 @@
         window.open(url, '_blank');
       }
     });
+
+    const btnPlayerEditAdmin = document.getElementById('btn-player-edit-admin');
+    if (btnPlayerEditAdmin) {
+      btnPlayerEditAdmin.addEventListener('click', () => {
+        if (window.GuruVideoAdmin) {
+          const subj = (GuruVideoManager.currentPlayingVideo && GuruVideoManager.currentPlayingVideo.subject) || GuruVideoManager.currentSubject || '';
+          const chId = GuruVideoManager.currentChapterId || '';
+          window.GuruVideoAdmin.openAdmin(subj, chId);
+        }
+      });
+    }
+
+    const btnCloseVideoAdmin = document.getElementById('btn-close-video-admin');
+    if (btnCloseVideoAdmin) {
+      btnCloseVideoAdmin.addEventListener('click', () => {
+        if (window.GuruVideoAdmin) {
+          window.GuruVideoAdmin.closeAdmin();
+        }
+      });
+    }
 
     // Quick Notes shortcuts & autosave
     document.querySelectorAll('.notes-btn-snippet').forEach(btn => {
@@ -2700,6 +4009,10 @@
       });
     });
 
+    let currentPlanMode = '77-day';
+    let currentPlanPhaseFilter = 'all';
+    let currentPlanSearchQuery = '';
+
     const planSearchEl = document.getElementById('plan-search-input');
     if (planSearchEl) {
       planSearchEl.addEventListener('input', (e) => {
@@ -2708,16 +4021,149 @@
       });
     }
 
+    // Plan Mode Switcher (77-Day Sprint vs 88-Day Full Mission)
+    const btnPlan77 = document.getElementById('btn-plan-mode-77');
+    const btnPlan88 = document.getElementById('btn-plan-mode-88');
+    const planTitleEl = document.getElementById('plan-heading-title');
+    const planSubtitleEl = document.getElementById('plan-heading-subtitle');
+    const planTimeBudgetEl = document.getElementById('plan-time-budget-strip');
+    const planPhaseChipsContainer = document.getElementById('plan-phase-chips-container');
+
+    if (btnPlan77 && btnPlan88) {
+      btnPlan77.addEventListener('click', () => {
+        currentPlanMode = '77-day';
+        btnPlan77.classList.add('active');
+        btnPlan88.classList.remove('active');
+        if (planTitleEl) planTitleEl.textContent = '🗺️ 77-Day Master Study Plan';
+        if (planSubtitleEl) planSubtitleEl.textContent = '1 Dec 2026 – 15 Feb 2027 • Scientifically structured CBSE Class 10 timetable by HarshGuruJi';
+        if (planTimeBudgetEl) planTimeBudgetEl.style.display = 'block';
+
+        if (planPhaseChipsContainer) {
+          planPhaseChipsContainer.innerHTML = `
+            <button class="chip-btn active" data-phase="all">All 77 Days</button>
+            <button class="chip-btn" data-phase="1">Phase 1: Concept Mastery (1 Dec – 10 Jan)</button>
+            <button class="chip-btn" data-phase="2">Phase 2: Revision &amp; PYQs (11 Jan – 31 Jan)</button>
+            <button class="chip-btn" data-phase="3">Phase 3: Pre-Board Mocks (1 Feb – 15 Feb)</button>
+            <button class="chip-btn" data-phase="buffer">🛡️ Buffer Days (Catch-Up)</button>
+          `;
+          wirePhaseChips();
+        }
+        currentPlanPhaseFilter = 'all';
+        renderFullPlanUI('all');
+      });
+
+      btnPlan88.addEventListener('click', () => {
+        currentPlanMode = '88-day';
+        btnPlan88.classList.add('active');
+        btnPlan77.classList.remove('active');
+        if (planTitleEl) planTitleEl.textContent = '🗺️ Complete 88-Day Blueprint';
+        if (planSubtitleEl) planSubtitleEl.textContent = '20 Nov 2026 – 15 Feb 2027 • Full Mission Plan with 75 Weekdays + 13 Sundays';
+        if (planTimeBudgetEl) planTimeBudgetEl.style.display = 'none';
+
+        if (planPhaseChipsContainer) {
+          planPhaseChipsContainer.innerHTML = `
+            <button class="chip-btn active" data-phase="all">All 88 Days</button>
+            <button class="chip-btn" data-phase="1">Phase 1: Concepts (Days 1–50)</button>
+            <button class="chip-btn" data-phase="2">Phase 2: Exemplar (Days 51–75)</button>
+            <button class="chip-btn" data-phase="3">Phase 3: Pre-Board (Days 76–88)</button>
+          `;
+          wirePhaseChips();
+        }
+        currentPlanPhaseFilter = 'all';
+        renderFullPlanUI('all');
+      });
+    }
+
+    function wirePhaseChips() {
+      document.querySelectorAll('#plan-phase-chips-container .chip-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#plan-phase-chips-container .chip-btn').forEach(btn => btn.classList.remove('active'));
+          b.classList.add('active');
+          const ph = b.getAttribute('data-phase');
+          renderFullPlanUI(ph);
+        });
+      });
+    }
+    wirePhaseChips();
+
+    // Recalculate Missed Sessions Modal Logic
+    const btnOpenRecalc = document.getElementById('btn-open-recalculate-modal');
+    const modalRecalc = document.getElementById('modal-recalculate-plan');
+    const btnCloseRecalc = document.getElementById('btn-close-recalculate-plan');
+    const btnCancelRecalc = document.getElementById('btn-cancel-recalculate-plan');
+    const btnApplyRecalc = document.getElementById('btn-apply-recalculate-plan');
+    const recalcDaysSelector = document.getElementById('recalculate-missed-days-selector');
+
+    if (btnOpenRecalc && modalRecalc && recalcDaysSelector) {
+      btnOpenRecalc.addEventListener('click', () => {
+        const days = (currentPlanMode === '77-day' && GuruTimetable.get77DayPlan)
+          ? GuruTimetable.get77DayPlan()
+          : GuruTimetable.getAllDays();
+
+        recalcDaysSelector.innerHTML = days.map(d => {
+          const isDone = window.GuruCompletion ? window.GuruCompletion.isDayDone(d.dayNumber) : false;
+          return `
+            <label style="display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.76rem; color: #E2E8F0; padding: 4px 6px; border-radius: 6px; background: rgba(255,255,255,0.02); cursor: pointer;">
+              <span style="display: flex; align-items: center; gap: 6px;">
+                <input type="checkbox" class="recalc-missed-chk" data-day="${d.dayNumber}" ${!isDone && d.dayNumber < 15 ? 'checked' : ''}>
+                <span><strong>Day ${d.dayNumber}:</strong> ${d.formattedDate}</span>
+              </span>
+              <span class="pill-badge" style="font-size: 0.62rem;">${d.totalHours}</span>
+            </label>
+          `;
+        }).join('');
+        modalRecalc.classList.add('active');
+      });
+    }
+
+    if (btnCloseRecalc && modalRecalc) {
+      btnCloseRecalc.addEventListener('click', () => modalRecalc.classList.remove('active'));
+    }
+    if (btnCancelRecalc && modalRecalc) {
+      btnCancelRecalc.addEventListener('click', () => modalRecalc.classList.remove('active'));
+    }
+
+    if (btnApplyRecalc && modalRecalc) {
+      btnApplyRecalc.addEventListener('click', () => {
+        const checkedBoxes = modalRecalc.querySelectorAll('.recalc-missed-chk:checked');
+        const missedDays = Array.from(checkedBoxes).map(cb => parseInt(cb.getAttribute('data-day'), 10));
+
+        if (missedDays.length === 0) {
+          alert('Please select at least one missed day to recalculate.');
+          return;
+        }
+
+        if (GuruTimetable.recalculate77DayPlan) {
+          GuruTimetable.recalculate77DayPlan(missedDays);
+        }
+
+        modalRecalc.classList.remove('active');
+        if (window.showGuruToast) {
+          window.showGuruToast(`✓ Schedule recalculated! ${missedDays.length} missed sessions rescheduled into upcoming buffer days.`);
+        }
+        renderFullPlanUI(currentPlanPhaseFilter);
+      });
+    }
+
     function renderFullPlanUI(phaseFilter) {
       if (typeof phaseFilter === 'string') currentPlanPhaseFilter = phaseFilter;
       const container = document.getElementById('full-plan-days-container');
+      if (!container) return;
       container.innerHTML = '';
-      const allDays = GuruTimetable.getAllDays();
+
+      const allDays = (currentPlanMode === '77-day' && GuruTimetable.get77DayPlan)
+        ? GuruTimetable.get77DayPlan()
+        : GuruTimetable.getAllDays();
 
       const matched = allDays.filter(day => {
-        if (currentPlanPhaseFilter !== 'all' && String(day.phaseNumber) !== currentPlanPhaseFilter) return false;
+        if (currentPlanPhaseFilter === 'buffer') {
+          if (!day.isBufferDay) return false;
+        } else if (currentPlanPhaseFilter !== 'all' && String(day.phaseNumber) !== currentPlanPhaseFilter) {
+          return false;
+        }
+
         if (currentPlanSearchQuery) {
-          const hay = `day ${day.dayNumber} ${day.formattedDate} ${day.schedule.map(s => `${s.subject} ${s.chapter}`).join(' ')}`.toLowerCase();
+          const hay = `day ${day.dayNumber} ${day.formattedDate} ${day.isBufferDay ? 'buffer' : ''} ${day.schedule.map(s => `${s.subject} ${s.chapter}`).join(' ')}`.toLowerCase();
           if (!hay.includes(currentPlanSearchQuery)) return false;
         }
         return true;
@@ -2733,27 +4179,74 @@
         const card = document.createElement('div');
         card.className = 'glass-card';
         card.style.padding = '14px';
-        card.style.marginBottom = '10px';
+        card.style.marginBottom = '12px';
         if (isDone) {
           card.style.borderColor = 'rgba(16, 185, 129, 0.5)';
           card.style.background = 'rgba(16, 185, 129, 0.06)';
+        } else if (day.isBufferDay) {
+          card.style.borderColor = 'rgba(245, 158, 11, 0.4)';
+          card.style.background = 'rgba(245, 158, 11, 0.04)';
         }
 
-        card.innerHTML = `
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
-            <span style="font-weight: 700; color: ${isDone ? '#34D399' : (day.isSunday ? '#F59E0B' : '#60A5FA')}; font-size: 0.9rem; white-space: nowrap;">
-              ${isDone ? '✓ ' : ''}Day ${day.dayNumber} • ${day.formattedDate}
+        const sundayFocusHtml = day.sundayFocus ? `
+          <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 0.74rem;">
+            <div style="font-weight: 700; color: #FBBF24; margin-bottom: 4px;">⚡ Sunday Master Mission Focus:</div>
+            <ul style="margin: 0; padding-left: 16px; color: #FDE68A; line-height: 1.4;">
+              <li><strong>Weekly Revision:</strong> ${day.sundayFocus.weeklyRevision}</li>
+              <li><strong>Chapter Tests:</strong> ${day.sundayFocus.chapterTest}</li>
+              <li><strong>Notes Completion:</strong> ${day.sundayFocus.pendingNotes}</li>
+              <li><strong>Weak Topic Drill:</strong> ${day.sundayFocus.weakTopicDrill}</li>
+            </ul>
+          </div>
+        ` : '';
+
+        const bufferBannerHtml = day.isBufferDay ? `
+          <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+            <span class="pill-badge" style="background: rgba(245, 158, 11, 0.2); color: #FBBF24; font-size: 0.68rem; font-weight: 700;">
+              🛡️ Buffer Day: Backlog Clearance &amp; Consolidation
             </span>
-            <span class="pill-badge ${day.isSunday ? 'sunday-pill' : ''}" style="white-space: nowrap; flex-shrink: 0;">${day.isSunday ? '6.5h + AI' : day.totalHours + ' Hours'}</span>
+            ${day.isRescheduledCatchUp ? `<span class="pill-badge" style="background: rgba(99, 102, 241, 0.2); color: #818CF8; font-size: 0.68rem;">Catch-Up Assigned</span>` : ''}
           </div>
-          <div style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; word-break: normal; overflow-wrap: break-word; margin-bottom: 10px;">
-            ${day.schedule.map(s => `<strong style="white-space: nowrap;">${s.subject}:</strong> ${s.chapter} (${s.durationMinutes}m)`).join('<br>')}
+        ` : '';
+
+        card.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                <span style="font-weight: 700; color: ${isDone ? '#34D399' : (day.isSunday ? '#F59E0B' : '#60A5FA')}; font-size: 0.92rem; white-space: nowrap;">
+                  ${isDone ? '✓ ' : ''}Day ${day.dayNumber} • ${day.formattedDate}
+                </span>
+                ${day.phaseBadge ? `<span class="pill-badge" style="font-size: 0.65rem; background: rgba(99, 102, 241, 0.12); color: #A5B4FC;">${day.phaseBadge}</span>` : ''}
+              </div>
+              ${bufferBannerHtml}
+            </div>
+            <span class="pill-badge ${day.isSunday ? 'sunday-pill' : ''}" style="white-space: nowrap; flex-shrink: 0; font-weight: 700;">
+              ${day.isSunday ? '☀️ 7h 20m Focused' : '📅 ' + day.totalHours + ' Focused'}
+            </span>
           </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-            <button type="button" class="btn-secondary btn-plan-toggle-done" data-day-num="${day.dayNumber}" style="font-size: 0.72rem; padding: 5px 10px; ${isDone ? 'background:#10B981; border-color:#10B981; color:#FFFFFF;' : 'border-color: rgba(16,185,129,0.4); color:#34D399;'}">
+
+          <!-- Subject Slots Breakdown -->
+          <div style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; margin: 8px 0;">
+            ${day.schedule.map((s, idx) => `
+              <div style="display: flex; align-items: flex-start; gap: 6px; margin-bottom: 3px;">
+                <span style="color: ${s.color || '#818CF8'}; flex-shrink: 0;">${s.icon || '✦'}</span>
+                <div>
+                  <strong style="color: var(--text-primary);">${s.subject} (${s.durationMinutes}m):</strong>
+                  <span>${s.chapter}</span>
+                  ${s.focusGoal ? `<span style="color: var(--text-muted); font-size: 0.72rem;"> — ${s.focusGoal}</span>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${sundayFocusHtml}
+
+          <!-- Action Buttons -->
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--border-glass);">
+            <button type="button" class="btn-secondary btn-plan-toggle-done" data-day-num="${day.dayNumber}" style="font-size: 0.72rem; padding: 5px 12px; ${isDone ? 'background:#10B981; border-color:#10B981; color:#FFFFFF;' : 'border-color: rgba(16,185,129,0.4); color:#34D399;'}">
               ${isDone ? '✓ Completed' : '✓ Mark Day Done'}
             </button>
-            <button type="button" class="btn-secondary btn-plan-open-day" data-day-num="${day.dayNumber}" style="font-size: 0.72rem; padding: 5px 10px;">
+            <button type="button" class="btn-secondary btn-plan-open-day" data-day-num="${day.dayNumber}" style="font-size: 0.72rem; padding: 5px 12px;">
               ▶ Open Day ${day.dayNumber}
             </button>
           </div>
@@ -2778,6 +4271,15 @@
         b.addEventListener('click', async () => {
           const dayNum = parseInt(b.getAttribute('data-day-num'), 10);
           window.selectedHomeDayNumber = dayNum;
+          document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+          document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+          const todayNav = document.querySelector('[data-tab="tab-today"]');
+          if (todayNav) todayNav.classList.add('active');
+          document.getElementById('tab-today')?.classList.add('active');
+          await renderDashboard();
+        });
+      });
+    }
           document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
           document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
           const todayNav = document.querySelector('[data-tab="tab-today"]');

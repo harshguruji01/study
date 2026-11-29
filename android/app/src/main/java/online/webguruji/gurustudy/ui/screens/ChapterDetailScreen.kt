@@ -55,6 +55,7 @@ fun ChapterDetailScreen(
     var fontSizeDelta by remember { mutableFloatStateOf(0f) } // -2f, 0f, 3f
     var isFullScreen by remember { mutableStateOf(false) }
     var isBookmarked by remember { mutableStateOf(chapter.isBookmarked) }
+    var showExamNightCram by remember { mutableStateOf(false) }
     var personalNotes by remember {
         mutableStateOf(
             context.getSharedPreferences("gurustudy_notes", android.content.Context.MODE_PRIVATE)
@@ -222,20 +223,40 @@ fun ChapterDetailScreen(
                         ) {
                             Text("⏱️ Focus", fontSize = 11.sp, color = Color.White, maxLines = 1, softWrap = false)
                         }
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Button(
+                            onClick = { showExamNightCram = true },
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7C3AED)),
+                            shape = RoundedCornerShape(8.dp),
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                            modifier = Modifier.height(32.dp)
+                        ) {
+                            Text("🌙 Cram", fontSize = 11.sp, color = Color.White, maxLines = 1, softWrap = false)
+                        }
                     }
                 }
             }
 
-            // Tab Navigation
-            TabRow(
+            if (showExamNightCram) {
+                online.webguruji.gurustudy.ui.components.ExamNightCramDialog(
+                    subject = subject,
+                    mistakes = remember { repository.getAllMistakes() },
+                    onDismiss = { showExamNightCram = false }
+                )
+            }
+
+            // Tab Navigation (ScrollableTabRow prevents text wrapping/overlap on narrow screens)
+            ScrollableTabRow(
                 selectedTabIndex = selectedTab,
-                containerColor = themeSurface
+                containerColor = themeSurface,
+                edgePadding = 12.dp
             ) {
-                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Summary", fontSize = 12.sp) })
-                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Formulas", fontSize = 12.sp) })
-                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Questions", fontSize = 12.sp) })
-                Tab(selected = selectedTab == 3, onClick = { selectedTab = 3 }, text = { Text("MCQs", fontSize = 12.sp) })
-                Tab(selected = selectedTab == 4, onClick = { selectedTab = 4 }, text = { Text("Notes", fontSize = 12.sp) })
+                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Summary", fontSize = 12.sp, maxLines = 1) })
+                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Formulas", fontSize = 12.sp, maxLines = 1) })
+                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Questions", fontSize = 12.sp, maxLines = 1) })
+                Tab(selected = selectedTab == 3, onClick = { selectedTab = 3 }, text = { Text("MCQs", fontSize = 12.sp, maxLines = 1) })
+                Tab(selected = selectedTab == 4, onClick = { selectedTab = 4 }, text = { Text("Notes", fontSize = 12.sp, maxLines = 1) })
+                Tab(selected = selectedTab == 5, onClick = { selectedTab = 5 }, text = { Text("🃏 Flashcards", fontSize = 12.sp, maxLines = 1) })
             }
 
             // Tab Content
@@ -278,26 +299,67 @@ fun ChapterDetailScreen(
                             }
                         }
 
+                        online.webguruji.gurustudy.ui.components.RichNotesViewer(
+                            chapter = chapter,
+                            surfaceColor = themeSurface,
+                            textColor = themeText,
+                            borderColor = themeBorder,
+                            fontSizeSp = 14f + fontSizeDelta
+                        )
+
                         Spacer(modifier = Modifier.height(14.dp))
+                        val curatedLectures = remember(subject.id, chapter.number) {
+                            online.webguruji.gurustudy.data.repository.VideoLectureRepository
+                                .getLecturesForChapter(subject.id, chapter.number, chapter.title)
+                        }
                         Text(
-                            text = "🎥 Top Teacher Video Lectures",
+                            text = "🎥 In-App Distraction-Free Video Lectures",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFFEF4444)
                         )
                         Spacer(modifier = Modifier.height(8.dp))
-                        val (t1, t2) = when (subject.id.lowercase()) {
-                            "maths" -> Pair("Shobhit Nirwan • One-Shot", "Ritik Sir (PW) • NCERT")
-                            "science" -> Pair("Prashant Kirad • One-Shot", "Alakh Pandey • NCERT Concept")
-                            "sst", "social_science" -> Pair("Digraj Sir • Full Chapter", "Digraj Sir • Map & PYQs")
-                            "english" -> Pair("Dear Sir • Summary", "Magnet Brains • Line-by-Line")
-                            "hindi" -> Pair("Hindi Adhyapak • Full Explanation", "Magnet Brains • Revision")
-                            else -> Pair("CBSE Infotech • One-Shot", "Magnet Brains • AI Lecture")
+                        curatedLectures.forEach { lec ->
+                            Button(
+                                onClick = {
+                                    val intent = android.content.Intent(context, online.webguruji.gurustudy.video.VideoLectureActivity::class.java).apply {
+                                        putExtra("VIDEO_ID", lec.videoId)
+                                        putExtra("TITLE", lec.title)
+                                        putExtra("TEACHER", lec.teacherName)
+                                        putExtra("CHAPTER_KEY", "${subject.id}_${chapter.number}")
+                                        putExtra("DURATION_SEC", lec.durationSeconds)
+                                        putExtra("SUMMARY_TEXT", chapter.summary)
+                                    }
+                                    context.startActivity(intent)
+                                },
+                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF4444)),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(bottom = 8.dp)
+                            ) {
+                                Text(
+                                    text = "▶ ${lec.title} (${lec.teacherName} • ${lec.durationLabel})",
+                                    color = Color.White,
+                                    fontSize = 12.5.sp,
+                                    maxLines = 1,
+                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                                )
+                            }
                         }
+
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
+                            val (t1, t2) = when (subject.id.lowercase()) {
+                                "maths" -> Pair("Shobhit Nirwan • One-Shot", "Ritik Sir (PW) • NCERT")
+                                "science" -> Pair("Prashant Kirad • One-Shot", "Alakh Pandey • NCERT Concept")
+                                "sst", "social_science" -> Pair("Digraj Sir • Full Chapter", "Digraj Sir • Map & PYQs")
+                                "english" -> Pair("Dear Sir • Summary", "Magnet Brains • Line-by-Line")
+                                "hindi" -> Pair("Hindi Adhyapak • Full Explanation", "Magnet Brains • Revision")
+                                else -> Pair("CBSE Infotech • One-Shot", "Magnet Brains • AI Lecture")
+                            }
                             Button(
                                 onClick = {
                                     val q = "Class 10 CBSE ${subject.name} ${chapter.title} $t1"
@@ -307,7 +369,7 @@ fun ChapterDetailScreen(
                                         context.startActivity(intent)
                                     } catch (_: Exception) {}
                                 },
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF4444)),
+                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B)),
                                 shape = RoundedCornerShape(8.dp),
                                 modifier = Modifier.weight(1f)
                             ) {
@@ -610,6 +672,49 @@ fun ChapterDetailScreen(
                         ) {
                             Text("💾 Save Notes", color = Color.White, fontWeight = FontWeight.Bold)
                         }
+                    }
+
+                    5 -> {
+                        // Prompt 08: Interactive Formula & Concept Flip Flashcards
+                        val cards = remember(chapter) {
+                            val list = mutableListOf<online.webguruji.gurustudy.data.model.FlashcardItem>()
+                            chapter.formulas.forEachIndexed { idx, f ->
+                                val parts = f.split(":", limit = 2)
+                                list.add(
+                                    online.webguruji.gurustudy.data.model.FlashcardItem(
+                                        id = "fc_f_${chapter.number}_$idx",
+                                        frontTitle = "Formula / Equation #${idx + 1}",
+                                        frontPrompt = if (parts.size == 2) parts[0].trim() else "Recall NCERT Formula #${idx + 1} from ${chapter.title}",
+                                        backAnswer = if (parts.size == 2) parts[1].trim() else f,
+                                        subjectName = subject.name,
+                                        chapterTitle = chapter.title
+                                    )
+                                )
+                            }
+                            chapter.importantQuestions.take(5).forEachIndexed { idx, q ->
+                                list.add(
+                                    online.webguruji.gurustudy.data.model.FlashcardItem(
+                                        id = "fc_q_${chapter.number}_$idx",
+                                        frontTitle = "Board Question (${q.marks}M)",
+                                        frontPrompt = q.question,
+                                        backAnswer = q.solution,
+                                        subjectName = subject.name,
+                                        chapterTitle = chapter.title
+                                    )
+                                )
+                            }
+                            list
+                        }
+                        online.webguruji.gurustudy.ui.components.FlipFlashcardDeck(
+                            flashcards = cards,
+                            onMarkMastered = {
+                                repository.addXp(10)
+                                Toast.makeText(context, "Mastered! +10 XP", Toast.LENGTH_SHORT).show()
+                            },
+                            onMarkRevise = {
+                                Toast.makeText(context, "Added to revision queue", Toast.LENGTH_SHORT).show()
+                            }
+                        )
                     }
                 }
 

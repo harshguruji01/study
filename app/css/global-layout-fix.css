@@ -732,3 +732,256 @@ body.gurustudy-app-shell .bpFab {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* 13. Admin Video Resources Dashboard Modal (Prompt 6) */
+.video-admin-modal-box {
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #0B132B;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  overflow-wrap: break-word;
+}
+
+.admin-cat-pill.active {
+  background: #6366F1 !important;
+  border-color: #818CF8 !important;
+  color: #FFFFFF !important;
+}
+
+.chapter-video-category-section {
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+}
+
+/* 14. Premium Dashboard & Performance Analytics (Prompt 7) */
+.premium-dashboard-header-card {
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.student-avatar-wrap {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-avatar-wrap:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+}
+
+.subject-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.premium-subject-card {
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  overflow-wrap: break-word;
+}
+
+.premium-subject-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+.learning-history-modal-box {
+  width: 100%;
+  max-width: 660px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #0B132B;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  overflow-wrap: break-word;
+}
+
+/* =========================================================================
+   GURUSTUDY PROMPT 8: EXAMINATION & REVISION ENGINE STYLES
+   ========================================================================= */
+
+.exam-nav-tabs-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.exam-sub-tab-btn {
+  white-space: nowrap !important;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exam-sub-tab-btn:hover {
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--text-primary);
+}
+
+.exam-sub-tab-btn.active {
+  background: linear-gradient(135deg, #4F46E5, #6366F1);
+  color: #FFFFFF;
+  border-color: #6366F1;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.exam-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 8px;
+  padding: 10px 0;
+}
+
+.palette-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.palette-badge:hover {
+  transform: scale(1.12);
+}
+
+.palette-unvisited {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94A3B8;
+}
+
+.palette-answered {
+  background: #10B981;
+  color: #FFFFFF;
+  border: none;
+}
+
+.palette-unanswered {
+  background: #F59E0B;
+  color: #FFFFFF;
+  border: none;
+}
+
+.palette-review {
+  background: #8B5CF6;
+  color: #FFFFFF;
+  border: none;
+}
+
+.palette-answered-review {
+  background: #8B5CF6;
+  color: #FFFFFF;
+  border: 2px solid #10B981;
+}
+
+.palette-current {
+  box-shadow: 0 0 0 2px #60A5FA, 0 0 10px rgba(96, 165, 250, 0.6);
+  font-weight: 800;
+}
+
+.exam-timer-display {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #A5B4FC;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exam-timer-warning {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #EF4444 !important;
+  border-color: #EF4444 !important;
+  animation: pulseTimer 1s infinite alternate;
+}
+
+@keyframes pulseTimer {
+  0% { transform: scale(1); box-shadow: 0 0 0 rgba(239, 68, 68, 0); }
+  100% { transform: scale(1.04); box-shadow: 0 0 12px rgba(239, 68, 68, 0.5); }
+}
+
+.weakness-card {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-left: 4px solid #EF4444;
+  border-radius: 14px;
+  padding: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  overflow-wrap: break-word;
+}
+
+.weakness-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+.exam-result-modal-box {
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #0B132B;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+  overflow-wrap: break-word;
+}
+
+.marking-scheme-accordion {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  overflow-wrap: break-word;
+}
+
+.exam-resume-banner {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.15));
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-left: 4px solid #F59E0B;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+

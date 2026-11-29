@@ -168,6 +168,52 @@ fun AlarmScreenContent(
     onSnooze: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    var showBrainWakeChallenge by remember { mutableStateOf(false) }
+    var challengeSolved by remember { mutableStateOf(false) }
+    val brainQuestion = remember {
+        Triple(
+            "What is the SI unit of electrical resistance?",
+            listOf("Volt (V)", "Ampere (A)", "Ohm (Ω)", "Watt (W)"),
+            2
+        )
+    }
+    var wrongAttempt by remember { mutableStateOf(false) }
+
+    if (showBrainWakeChallenge && !challengeSolved) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("🧠 Brain-Wake Challenge", fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(brainQuestion.first, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    brainQuestion.second.forEachIndexed { idx, opt ->
+                        OutlinedButton(
+                            onClick = {
+                                if (idx == brainQuestion.third) {
+                                    challengeSolved = true
+                                    showBrainWakeChallenge = false
+                                    onDismiss()
+                                } else {
+                                    wrongAttempt = true
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text(opt, modifier = Modifier.fillMaxWidth()) }
+                    }
+                    if (wrongAttempt) {
+                        Text("❌ Incorrect! Try again to wake up your brain.", color = Color(0xFFDC2626), fontSize = 12.sp)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showBrainWakeChallenge = false
+                    onDismiss()
+                }) { Text("Emergency Skip") }
+            }
+        )
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -195,7 +241,53 @@ fun AlarmScreenContent(
                 modifier = Modifier.size(96.dp),
                 shadowElevation = 8.dp
             ) {
-                Box(contentAlignment = Alignment.Center) {
+                var showBrainWakeChallenge by remember { mutableStateOf(false) }
+    var challengeSolved by remember { mutableStateOf(false) }
+    val brainQuestion = remember {
+        Triple(
+            "What is the SI unit of electrical resistance?",
+            listOf("Volt (V)", "Ampere (A)", "Ohm (Ω)", "Watt (W)"),
+            2
+        )
+    }
+    var wrongAttempt by remember { mutableStateOf(false) }
+
+    if (showBrainWakeChallenge && !challengeSolved) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("🧠 Brain-Wake Challenge", fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(brainQuestion.first, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    brainQuestion.second.forEachIndexed { idx, opt ->
+                        OutlinedButton(
+                            onClick = {
+                                if (idx == brainQuestion.third) {
+                                    challengeSolved = true
+                                    showBrainWakeChallenge = false
+                                    onDismiss()
+                                } else {
+                                    wrongAttempt = true
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text(opt, modifier = Modifier.fillMaxWidth()) }
+                    }
+                    if (wrongAttempt) {
+                        Text("❌ Incorrect! Try again to wake up your brain.", color = Color(0xFFDC2626), fontSize = 12.sp)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showBrainWakeChallenge = false
+                    onDismiss()
+                }) { Text("Emergency Skip") }
+            }
+        )
+    }
+
+    Box(contentAlignment = Alignment.Center) {
                     Text(
                         text = "⏰",
                         fontSize = 44.sp
@@ -299,14 +391,14 @@ fun AlarmScreenContent(
                 }
 
                 Button(
-                    onClick = onDismiss,
+                    onClick = { showBrainWakeChallenge = true },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0x33EF4444)),
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier
                         .weight(1f)
                         .height(50.dp)
                 ) {
-                    Text("Dismiss", color = Color(0xFFFCA5A5), fontSize = 14.sp)
+                    Text("Dismiss", color = Color(0xFFFCA5A5), fontSize = 14.sp, maxLines = 1)
                 }
             }
 

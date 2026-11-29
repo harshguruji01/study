@@ -17,14 +17,14 @@
 const GURUSTUDY_LECTURES = {
   version: '2026-27',
 
-  // Base nocookie embed URL builder
+  // Base nocookie embed URL builder (Prompt 6: No automatic autoplay)
   buildEmbedUrl(videoId, searchQuery = '') {
     if (videoId && videoId.length === 11) {
-      return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1`;
+      return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&rel=0&modestbranding=1&enablejsapi=1`;
     }
     // Search query fallback embed via YouTube search
     const query = encodeURIComponent(searchQuery || 'Class 10 CBSE NCERT Full Chapter');
-    return `https://www.youtube-nocookie.com/embed?listType=search&list=${query}&autoplay=1&rel=0&modestbranding=1`;
+    return `https://www.youtube-nocookie.com/embed?listType=search&list=${query}&autoplay=0&rel=0&modestbranding=1`;
   },
 
   getThumbnailUrl(videoId) {
@@ -1279,6 +1279,24 @@ const GURUSTUDY_LECTURES = {
    * Falls back gracefully to synthesized educational search entries if not explicitly mapped
    */
   resolveChapterVideos(subject, chapterId, userMedium = 'Hinglish') {
+    // 1. Check verified chapter teachers database first (Prompt 6)
+    const getTeacherFn = (typeof getChapterTeacherVideos === 'function')
+      ? getChapterTeacherVideos
+      : (typeof window !== 'undefined' && typeof window.getChapterTeacherVideos === 'function' ? window.getChapterTeacherVideos : null);
+
+    if (getTeacherFn) {
+      const tvids = getTeacherFn(chapterId);
+      if (tvids && tvids.length >= 3) {
+        return tvids.map(v => ({
+          ...v,
+          title: v.videoTitle || v.title,
+          videoId: v.directVideoId || v.videoId || '',
+          embedUrl: v.embedUrl || this.buildEmbedUrl(v.directVideoId || v.videoId, v.searchFallbackUrl || v.searchQuery),
+          thumbnailUrl: v.thumbnailUrl || (v.directVideoId || v.videoId ? this.getThumbnailUrl(v.directVideoId || v.videoId) : '')
+        }));
+      }
+    }
+
     const entry = this.chapters[chapterId];
     if (entry && entry.videos && entry.videos.length > 0) {
       return entry.videos.map(v => ({

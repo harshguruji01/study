@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import online.webguruji.gurustudy.data.model.NcertSubject
@@ -65,6 +66,18 @@ fun DashboardScreen(
     val progressPct = (completedCount.toFloat() / totalCount.toFloat() * 100).toInt()
 
     val currentDateStr = SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.getDefault()).format(Date())
+    val currentHour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+    val timeGreeting = when {
+        currentHour < 12 -> "Good morning"
+        currentHour < 17 -> "Good afternoon"
+        currentHour < 21 -> "Good evening"
+        else -> "Good night"
+    }
+    val targetCal = java.util.Calendar.getInstance().apply {
+        set(2027, java.util.Calendar.FEBRUARY, 15, 23, 59, 59)
+    }
+    val diffMs = targetCal.timeInMillis - System.currentTimeMillis()
+    val daysRemainingUntil15Feb = if (diffMs > 0) (diffMs / (1000 * 60 * 60 * 24)).toInt() else 0
     val schedule = currentSchedule ?: allSchedules.firstOrNull()
 
     val lastReadSubj = repository.getLastReadSubject()
@@ -133,14 +146,14 @@ fun DashboardScreen(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text(
-                                    text = "Namaste, ${userProfile.fullName.ifBlank { "Student" }}! 🙏",
+                                    text = "$timeGreeting, ${userProfile.fullName.ifBlank { "Student" }}! 🙏",
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.White,
                                     softWrap = true
                                 )
                                 Text(
-                                    text = currentDateStr,
+                                    text = "$currentDateStr • $daysRemainingUntil15Feb days to 15 Feb 2027",
                                     fontSize = 11.sp,
                                     color = Color(0xFFBAE6FD)
                                 )
@@ -205,6 +218,111 @@ fun DashboardScreen(
                             modifier = Modifier.size(28.dp)
                         ) {
                             Text("⚙️", fontSize = 14.sp)
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        // 1B. Prompt 03, 28, 36: Daily Goal Progress Ring + XP/Rank + Smart Reschedule Banner
+        val xpPoints = remember(userProfile.xpPoints) { repository.getXp().coerceAtLeast(userProfile.xpPoints) }
+        val streakShields = remember { repository.getStreakShields() }
+        val todayFocusMins = remember {
+            val calStart = java.util.Calendar.getInstance().apply {
+                set(java.util.Calendar.HOUR_OF_DAY, 0)
+                set(java.util.Calendar.MINUTE, 0)
+                set(java.util.Calendar.SECOND, 0)
+            }.timeInMillis
+            repository.getAllFocusSessions().filter { it.timestamp >= calStart && it.completed }.sumOf { it.durationMinutes }
+        }
+        val goalMins = userProfile.dailyStudyGoalMinutes.coerceAtLeast(60)
+        val dailyGoalProgress = (todayFocusMins.toFloat() / goalMins.toFloat()).coerceIn(0f, 1f)
+        val overdueSlotsCount = remember(allSchedules) { repository.getPendingOverdueSlots().size }
+
+        Card(
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // Circular Daily Goal Ring
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.size(64.dp)
+                ) {
+                    CircularProgressIndicator(
+                        progress = { dailyGoalProgress },
+                        modifier = Modifier.fillMaxSize(),
+                        color = EmeraldGreen,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                        strokeWidth = 6.dp
+                    )
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = "${(dailyGoalProgress * 100).toInt()}%",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1
+                        )
+                        Text(
+                            text = "${todayFocusMins}m",
+                            fontSize = 10.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.width(14.dp))
+
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Daily Target: $todayFocusMins / $goalMins min",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        online.webguruji.gurustudy.ui.components.SafeSingleLineBadge(
+                            text = "⭐ $xpPoints XP • ${userProfile.academicRank}",
+                            containerColor = Color(0xFFEDE9FE),
+                            contentColor = Color(0xFF5B21B6)
+                        )
+                        online.webguruji.gurustudy.ui.components.SafeSingleLineBadge(
+                            text = "🛡️ $streakShields Shields",
+                            containerColor = Color(0xFFDBEAFE),
+                            contentColor = Color(0xFF1E40AF)
+                        )
+                    }
+                    if (overdueSlotsCount > 0 && onAcceptAdaptiveReschedule != null) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        OutlinedButton(
+                            onClick = { onAcceptAdaptiveReschedule() },
+                            shape = RoundedCornerShape(10.dp),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                            modifier = Modifier.defaultMinSize(minHeight = 36.dp)
+                        ) {
+                            Text(
+                                text = "🔄 Smart Reschedule ($overdueSlotsCount missed)",
+                                fontSize = 12.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
                 }

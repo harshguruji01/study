@@ -1,15 +1,18 @@
 package online.webguruji.gurustudy.ui.screens
 
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -28,6 +31,27 @@ import online.webguruji.gurustudy.ui.theme.Slate900
 fun WelcomeScreen(
     onLetsGoClicked: () -> Unit
 ) {
+    val infiniteTransition = rememberInfiniteTransition(label = "WelcomeLogoPulse")
+    val logoScale by infiniteTransition.animateFloat(
+        initialValue = 0.95f,
+        targetValue = 1.05f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(2200, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "LogoScale"
+    )
+
+    val buttonGlowAlpha by infiniteTransition.animateFloat(
+        initialValue = 0.5f,
+        targetValue = 1.0f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1800, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "ButtonGlow"
+    )
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -49,24 +73,37 @@ fun WelcomeScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Logo Badge
-            Surface(
-                shape = CircleShape,
-                color = Color.Transparent,
-                modifier = Modifier.size(110.dp),
-                shadowElevation = 12.dp
+            // Animated Logo Badge with Pulse & Ring
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(130.dp)
             ) {
-                Image(
-                    painter = painterResource(id = R.drawable.app_logo),
-                    contentDescription = "GuruStudy Logo",
+                Surface(
+                    shape = CircleShape,
+                    color = Color(0x336366F1),
                     modifier = Modifier
-                        .fillMaxSize()
-                        .clip(CircleShape),
-                    contentScale = ContentScale.Crop
-                )
+                        .size(126.dp)
+                        .scale(logoScale)
+                ) {}
+
+                Surface(
+                    shape = CircleShape,
+                    color = Color.Transparent,
+                    modifier = Modifier.size(105.dp),
+                    shadowElevation = 14.dp
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.app_logo),
+                        contentDescription = "GuruStudy Logo",
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clip(CircleShape),
+                        contentScale = ContentScale.Crop
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             Text(
                 text = "GuruStudy",
@@ -76,17 +113,17 @@ fun WelcomeScreen(
                 letterSpacing = 1.sp
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(6.dp))
 
             Text(
                 text = "NCERT-Based Smart Study Companion",
-                fontSize = 17.sp,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFFBAE6FD),
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             Surface(
                 shape = RoundedCornerShape(20.dp),
@@ -102,35 +139,71 @@ fun WelcomeScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Welcome message required by Prompt 1
+            Text(
+                text = "Your Board Exam Journey Starts Here.",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFFFBBF24), // Amber Gold
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = "Your journey towards better learning and academic success starts here. Master your Class 10 NCERT syllabus with our 88-day exam roadmap (20 Nov 2026 – 15 Feb 2027) and personalized study alarms.",
-                fontSize = 15.sp,
-                lineHeight = 22.sp,
+                text = "Master your Class 10 NCERT syllabus with our comprehensive board exam roadmap, intelligent background voice alarms, formula sheets and personalized daily discipline.",
+                fontSize = 14.sp,
+                lineHeight = 21.sp,
                 fontWeight = FontWeight.Normal,
                 color = Color(0xFFE2E8F0),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(horizontal = 12.dp)
             )
 
-            Spacer(modifier = Modifier.height(44.dp))
+            Spacer(modifier = Modifier.height(36.dp))
 
-            Button(
+            // Large Animated Outlined Button: "LET'S GO"
+            OutlinedButton(
                 onClick = onLetsGoClicked,
                 shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF59E0B)), // Amber Gold
-                elevation = ButtonDefaults.buttonElevation(defaultElevation = 6.dp),
+                border = BorderStroke(
+                    width = 2.5.dp,
+                    brush = Brush.horizontalGradient(
+                        listOf(
+                            Color(0xFF6366F1),
+                            Color(0xFFF59E0B).copy(alpha = buttonGlowAlpha),
+                            Color(0xFF10B981)
+                        )
+                    )
+                ),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = Color(0xCC0F172A)
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp)
+                    .height(58.dp)
             ) {
-                Text(
-                    text = "Let’s Go →",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0F172A)
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = "LET'S GO",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 2.sp,
+                        color = Color.White
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "→",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFF59E0B)
+                    )
+                }
             }
         }
 

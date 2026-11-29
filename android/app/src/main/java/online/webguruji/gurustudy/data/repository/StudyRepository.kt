@@ -297,6 +297,129 @@ class StudyRepository(private val context: Context) {
     fun getInterSubjectBreakMins(): Int = prefs.getInterSubjectBreakMins()
     fun setInterSubjectBreakMins(mins: Int) = prefs.setInterSubjectBreakMins(mins)
 
+    // Vol 1 Prompt 26 & 27: Spaced Repetition (1d, 3d, 7d, 15d) & Mistake Reason Tags
+    fun updateMistakeReasonTag(id: String, reasonTag: String) = dbHelper.updateMistakeReasonTag(id, reasonTag)
+
+    fun getDueMistakesForReview(): List<MistakeItem> {
+        val now = System.currentTimeMillis()
+        return dbHelper.getAllMistakes().filter { !it.isConquered && it.nextReviewAtMillis <= now }
+    }
+
+    fun recordMistakeReviewResult(mistake: MistakeItem, answeredCorrectly: Boolean) {
+        if (answeredCorrectly) {
+            val nextRep = mistake.repetitionCount + 1
+            val nextInterval = when (nextRep) {
+                1 -> 3
+                2 -> 7
+                3 -> 15
+                else -> 15
+            }
+            val conquered = nextRep >= 3
+            val nextReview = System.currentTimeMillis() + nextInterval * 86_400_000L
+            dbHelper.updateMistakeReview(mistake.id, nextRep, nextInterval, nextReview, conquered)
+            if (conquered) {
+                prefs.addXp(50)
+            } else {
+                prefs.addXp(15)
+            }
+        } else {
+            // Reset interval to 1 day on miss
+            val nextReview = System.currentTimeMillis() + 86_400_000L
+            dbHelper.updateMistakeReview(mistake.id, 0, 1, nextReview, false)
+        }
+    }
+
+    // Vol 1 Prompt 13 & 15: Video Timestamp Notes & Watch Progress
+    fun addTimestampNote(note: online.webguruji.gurustudy.data.model.TimestampNote) = dbHelper.addTimestampNote(note)
+    fun getTimestampNotesForVideo(videoId: String): List<online.webguruji.gurustudy.data.model.TimestampNote> =
+        dbHelper.getTimestampNotesForVideo(videoId)
+    fun saveVideoProgress(videoId: String, positionSec: Int, percent: Int) =
+        prefs.saveVideoProgress(videoId, positionSec, percent)
+    fun getVideoPositionSec(videoId: String): Int = prefs.getVideoPositionSec(videoId)
+    fun getVideoWatchPercent(videoId: String): Int = prefs.getVideoWatchPercent(videoId)
+
+    // Vol 1 Prompt 20 & 30: Mock Test Records & Projected Board Score
+    fun addMockTestRecord(record: online.webguruji.gurustudy.data.model.MockTestRecord) {
+        dbHelper.addMockTestRecord(record)
+        val bonusXp = if (record.accuracyPercent >= 80) 100 else 40
+        prefs.addXp(bonusXp)
+        enqueueSync("mock_result", gson.toJson(record))
+    }
+
+    fun getAllMockTestRecords(): List<online.webguruji.gurustudy.data.model.MockTestRecord> =
+        dbHelper.getAllMockTestRecords()
+
+    fun calculateProjectedBoardScore(): Int {
+        val schedules = getAllSchedules()
+        val completedDays = schedules.count { it.status == "Completed" }
+        val completionRatio = (completedDays.toFloat() / schedules.size.coerceAtLeast(1)).coerceIn(0f, 1f)
+
+        val mocks = getAllMockTestRecords()
+        val mockAvg = if (mocks.isNotEmpty()) {
+            mocks.map { (it.scoreObtained / it.totalMarks.coerceAtLeast(1.0)) * 100.0 }.average().toFloat()
+        } else {
+            65f
+        }
+
+        val mistakes = dbHelper.getAllMistakes()
+        val conqueredRatio = if (mistakes.isNotEmpty()) {
+            mistakes.count { it.isConquered }.toFloat() / mistakes.size
+        } else 0.8f
+
+        val projected = (completionRatio * 25f) + (mockAvg * 0.60f) + (conqueredRatio * 15f)
+        return projected.toInt().coerceIn(45, 99)
+    }
+
+    // Vol 1 Prompt 28: Smart Reschedule overdue slots into upcoming days
+    fun smartRescheduleOverdueSlots(): Int {
+        val planStat = getPlanStatus()
+        val all = getAllSchedules().toMutableList()
+        val overdueDays = all.filter { it.dayIndex < planStat.dayIndex && it.status != "Completed" }
+        if (overdueDays.isEmpty()) return 0
+
+        val upcomingDays = all.filter { it.dayIndex >= planStat.dayIndex && it.status != "Completed" }
+        if (upcomingDays.isEmpty()) return 0
+
+        var movedCount = 0
+        val slotsToDistribute = mutableListOf<StudySlotItem>()
+        overdueDays.forEach { day ->
+            val pending = day.slots.filter { !it.completed }
+            slotsToDistribute.addAll(pending)
+            if (pending.isNotEmpty()) {
+                val updatedOld = day.copy(status = "Rescheduled")
+                dbHelper.insertOrUpdateSchedule(updatedOld)
+            }
+        }
+
+        slotsToDistribute.forEachIndexed { idx, slot ->
+            val targetDay = upcomingDays[idx % upcomingDays.size]
+            val mergedSlots = targetDay.slots.toMutableList()
+            if (mergedSlots.none { it.subject == slot.subject && it.chapter == slot.chapter }) {
+                mergedSlots.add(slot.copy(topic = "[Rescheduled] ${slot.topic}"))
+                dbHelper.insertOrUpdateSchedule(targetDay.copy(slots = mergedSlots))
+                movedCount++
+            }
+        }
+        return movedCount
+    }
+
+    // Vol 1 Prompt 36 & 21: XP, Streak Shields & AI Quota
+    fun addXp(points: Int): Int = prefs.addXp(points)
+    fun getXp(): Int = prefs.getXp()
+    fun getStreakShields(): Int = prefs.getStreakShields()
+    fun useStreakShield(): Boolean = prefs.useStreakShield()
+    fun isPro(): Boolean = prefs.isPro()
+    fun setPro(enabled: Boolean) = prefs.setPro(enabled)
+    fun getDailyAiUsageCount(): Int = prefs.getDailyAiUsageCount()
+    fun incrementDailyAiUsage(): Int = prefs.incrementDailyAiUsage()
+
+    // Vol 1 Prompt 05: Offline Sync Queue
+    fun enqueueSync(entityType: String, payloadJson: String) {
+        dbHelper.enqueueSyncItem(java.util.UUID.randomUUID().toString(), entityType, payloadJson)
+    }
+    fun getPendingSyncCount(): Int = dbHelper.getPendingSyncCount()
+    fun clearSyncQueue() = dbHelper.clearSyncQueue()
+
     fun resetAllData() {
         prefs.clearAllData()
         dbHelper.clearAllData()

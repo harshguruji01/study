@@ -154,13 +154,38 @@
       }
     );
 
-    // 6. Launch YouTube URL
+    // 6. Launch YouTube URL (Prompt 6: Prefer YouTube app on mobile, otherwise browser, no autoplay)
+    // Extract 11-char video ID if present
+    let extractedVideoId = '';
+    const match = targetUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|(?:embed|v)\/))([a-zA-Z0-9_-]{11})/);
+    if (match) extractedVideoId = match[1];
+
+    // Check Native Android Bridge first
+    if (typeof window !== 'undefined' && window.AndroidBridge && typeof window.AndroidBridge.launchYouTubeUrl === 'function') {
+      window.AndroidBridge.launchYouTubeUrl(targetUrl);
+      return;
+    }
+
+    const isAndroid = /Android/i.test(navigator.userAgent);
     const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-    if (isMobile) {
-      // Direct navigation allows Android Intent system to intercept and launch YouTube native app
+
+    if (isAndroid && extractedVideoId) {
+      // Intent scheme explicitly targets com.google.android.youtube app; Android OS automatically falls back to browser if app is not installed
+      const appIntentUrl = `intent://www.youtube.com/watch?v=${extractedVideoId}#Intent;package=com.google.android.youtube;scheme=https;end`;
+      try {
+        window.location.href = appIntentUrl;
+        setTimeout(() => {
+          // Fallback if intent protocol didn't transition
+          window.location.href = targetUrl;
+        }, 600);
+      } catch (_) {
+        window.location.href = targetUrl;
+      }
+    } else if (isMobile) {
+      // Mobile Safari / Other mobile: direct navigation opens deep-link or mobile web
       window.location.href = targetUrl;
     } else {
-      // Desktop: Open clean popout tab
+      // Desktop: Open clean popout tab without autoplay
       window.open(targetUrl, '_blank', 'noopener,noreferrer');
     }
   }

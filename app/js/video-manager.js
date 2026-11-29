@@ -128,8 +128,10 @@ class GuruVideoManagerEngine {
     const badgeEl = document.getElementById('video-player-badge');
     const notesInput = document.getElementById('video-quick-notes');
 
-    titleEl.textContent = video.title;
-    badgeEl.textContent = `${subject} • ${chapterName}`;
+    titleEl.textContent = video.videoTitle || video.title;
+    const catLabel = video.categoryLabel || video.badgeLabel || video.teacherTag || 'Video Lecture';
+    const teacherInfo = (video.teacherName ? `${video.teacherName}` : '') + (video.channelName ? ` • ${video.channelName}` : '');
+    badgeEl.textContent = `${subject} • ${chapterName} (${catLabel}${teacherInfo ? ' | ' + teacherInfo : ''})`;
     notesInput.value = this.getChapterNotes(chapterId);
 
     // Network check
@@ -139,7 +141,9 @@ class GuruVideoManagerEngine {
     } else {
       offlineNotice.style.display = 'none';
       iframe.style.display = 'block';
-      const embedUrl = video.embedUrl || GURUSTUDY_LECTURES.buildEmbedUrl(video.videoId, video.searchQuery);
+      let embedUrl = video.embedUrl || (typeof GURUSTUDY_LECTURES !== 'undefined' ? GURUSTUDY_LECTURES.buildEmbedUrl(video.videoId || video.directVideoId, video.searchQuery) : '');
+      // Strict Prompt 6 requirement: Do not play videos automatically
+      if (embedUrl) embedUrl = embedUrl.replace('autoplay=1', 'autoplay=0');
       iframe.src = embedUrl;
     }
 

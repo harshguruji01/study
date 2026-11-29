@@ -59,6 +59,8 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             var isDarkMode by remember { mutableStateOf<Boolean>(try { repository.isDarkMode() } catch (e: Exception) { false }) }
+            var themeMode by remember { mutableStateOf<String>(try { repository.getThemeMode() } catch (e: Exception) { "light" }) }
+            var fontScale by remember { mutableStateOf<String>(try { repository.getFontSizeScale() } catch (e: Exception) { "standard" }) }
             var accentColor by remember { mutableStateOf<String>(try { repository.getAccentColor() } catch (e: Exception) { "royal_blue" }) }
             var userProfile by remember { mutableStateOf(try { repository.getUserProfile() } catch (e: Exception) { UserProfile() }) }
             var isOnboarded by remember { mutableStateOf(try { repository.isOnboarded() } catch (e: Exception) { false }) }
@@ -95,7 +97,7 @@ class MainActivity : ComponentActivity() {
                 )
             }
 
-            GuruStudyTheme(darkTheme = isDarkMode, accent = accentColor) {
+            GuruStudyTheme(darkTheme = isDarkMode, themeMode = themeMode, accent = accentColor, fontScale = fontScale) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -323,7 +325,16 @@ class MainActivity : ComponentActivity() {
                                                         Toast.LENGTH_LONG
                                                     ).show()
                                                 },
-                                                onNavigateToAlarmCenter = { showAlarmCenter = true }
+                                                onNavigateToAlarmCenter = { showAlarmCenter = true },
+                                                onAcceptAdaptiveReschedule = {
+                                                    val moved = repository.smartRescheduleOverdueSlots()
+                                                    schedules = repository.getAllSchedules()
+                                                    Toast.makeText(
+                                                        this@MainActivity,
+                                                        if (moved > 0) "🔄 Rescheduled $moved missed study blocks!" else "✅ All caught up!",
+                                                        Toast.LENGTH_SHORT
+                                                    ).show()
+                                                }
                                             )
                                         }
                                         1 -> BooksScreen(
