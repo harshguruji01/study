@@ -715,7 +715,7 @@ fun ProfileScreen(
                                     shape = RoundedCornerShape(10.dp),
                                     modifier = Modifier.weight(1f).height(46.dp)
                                 ) {
-                                    Text("📥 Export Backup", fontSize = 12.sp, color = Color.White)
+                                    Text("📥 Export Backup", fontSize = 12.sp, color = Color.White, maxLines = 1, softWrap = false)
                                 }
 
                                 OutlinedButton(
@@ -727,7 +727,7 @@ fun ProfileScreen(
                                     shape = RoundedCornerShape(10.dp),
                                     modifier = Modifier.weight(1f).height(46.dp)
                                 ) {
-                                    Text("📤 Restore Backup", fontSize = 12.sp)
+                                    Text("📤 Restore Backup", fontSize = 12.sp, maxLines = 1, softWrap = false)
                                 }
                             }
 

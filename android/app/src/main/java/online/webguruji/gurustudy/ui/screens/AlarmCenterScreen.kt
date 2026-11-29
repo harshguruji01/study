@@ -393,22 +393,19 @@ fun AlarmCenterScreen(
 
                     HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("Speech Language", fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp))
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        Text("Speech Language", fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                        Spacer(modifier = Modifier.height(6.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FilterChip(
                                 selected = userProfile.preferredLanguage == "en",
                                 onClick = { onLanguageChanged("en") },
-                                label = { Text("English", fontSize = 12.sp) }
+                                label = { Text("English", fontSize = 12.sp, maxLines = 1, softWrap = false) }
                             )
                             FilterChip(
                                 selected = userProfile.preferredLanguage == "hi",
                                 onClick = { onLanguageChanged("hi") },
-                                label = { Text("हिन्दी (Hindi)", fontSize = 12.sp) }
+                                label = { Text("हिन्दी (Hindi)", fontSize = 12.sp, maxLines = 1, softWrap = false) }
                             )
                         }
                     }

@@ -166,7 +166,14 @@ fun BooksScreen(
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text("Search any chapter, formula, or concept...", fontSize = 13.sp) },
+            placeholder = {
+                Text(
+                    text = "Search chapters, formulas, concepts...",
+                    fontSize = 13.sp,
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                )
+            },
             leadingIcon = { Text("🔍", fontSize = 14.sp) },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {

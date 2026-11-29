@@ -873,22 +873,22 @@ fun AiAssistantTab(prefilledQuery: String = "") {
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // Language Toggle
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text("Explanation Language:", fontSize = 12.sp, color = Color(0xFF64748B), modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Text("Explanation Language:", fontSize = 12.sp, color = Color(0xFF64748B))
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.horizontalScroll(rememberScrollState())
+                    ) {
                         FilterChip(
                             selected = selectedLanguage == "en",
                             onClick = { selectedLanguage = "en" },
-                            label = { Text("English", fontSize = 11.sp) }
+                            label = { Text("English", fontSize = 11.sp, maxLines = 1, softWrap = false) }
                         )
                         FilterChip(
                             selected = selectedLanguage == "hi",
                             onClick = { selectedLanguage = "hi" },
-                            label = { Text("हिन्दी (Hindi)", fontSize = 11.sp) }
+                            label = { Text("हिन्दी (Hindi)", fontSize = 11.sp, maxLines = 1, softWrap = false) }
                         )
                     }
                 }
