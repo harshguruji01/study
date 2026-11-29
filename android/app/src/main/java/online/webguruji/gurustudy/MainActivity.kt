@@ -96,12 +96,24 @@ class MainActivity : ComponentActivity() {
                     isOnboarded && welcomePassed && repository.getLastDailyAlarmPromptDate() != todayDateStr
                 )
             }
+            var pendingAppUpdate by remember { mutableStateOf<online.webguruji.gurustudy.update.AppUpdateInfo?>(null) }
+            LaunchedEffect(Unit) {
+                pendingAppUpdate = online.webguruji.gurustudy.update.AutoUpdateManager.checkForUpdate(this@MainActivity)
+            }
 
             GuruStudyTheme(darkTheme = isDarkMode, themeMode = themeMode, accent = accentColor, fontScale = fontScale) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
+                    if (pendingAppUpdate != null) {
+                        online.webguruji.gurustudy.update.AutoUpdatePopupDialog(
+                            context = this@MainActivity,
+                            updateInfo = pendingAppUpdate!!,
+                            onDismiss = { pendingAppUpdate = null }
+                        )
+                    }
+
                     // Daily Study Alarm Prompt Dialog on App Open
                     if (showDailyAlarmPrompt && welcomePassed && isOnboarded) {
                         val currentDay = schedules.find { it.dayIndex == selectedDayIndex } ?: schedules.firstOrNull()

@@ -37,9 +37,16 @@ const STATIC_ASSETS = [
   '/app/js/alarm-center-ui.js',
   '/app/js/chapter-reader.js',
   '/app/js/doodle-crew-footer.js',
+  '/app/js/auto-updater.js',
   '/icon-192.png',
   '/icon-512.png'
 ];
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
