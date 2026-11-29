@@ -1,6 +1,7 @@
 /**
  * GuruStudy Cross-Platform Auto-Updater (Linux, Windows, macOS, Android Web/PWA)
- * Polls /data/manifest.json on load and periodically, showing a small popup when a new repo version is live.
+ * Polls /data/manifest.json on load and periodically.
+ * Two-step OTA flow: Update Now -> Update Installed -> Use Now (instant app restart).
  */
 (function () {
   const STORAGE_KEY = 'gurustudy_installed_version_code';
@@ -45,12 +46,19 @@
     actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
 
     const updateBtn = document.createElement('button');
-    updateBtn.textContent = 'Download & Update Now';
-    updateBtn.style.cssText = 'flex:1;background:#10B981;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:12px;';
+    updateBtn.textContent = 'Update Now';
+    updateBtn.style.cssText = 'flex:1;background:#2563EB;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:12px;';
+
+    let updateReady = false;
     updateBtn.onclick = async () => {
-      updateBtn.textContent = 'Updating...';
+      if (updateReady) {
+        const cleanPath = window.location.pathname;
+        window.location.replace(`${cleanPath}?ota=${manifest.versionCode}&t=${Date.now()}`);
+        return;
+      }
+
+      updateBtn.textContent = 'Installing Update...';
       updateBtn.disabled = true;
-      localStorage.setItem(STORAGE_KEY, String(manifest.versionCode));
       try {
         if ('caches' in window) {
           const keys = await caches.keys();
@@ -63,8 +71,16 @@
             await reg.update();
           }
         }
+        localStorage.setItem(STORAGE_KEY, String(manifest.versionCode));
       } catch (_) {}
-      window.location.reload(true);
+
+      updateReady = true;
+      title.textContent = `✅ v${manifest.versionName || manifest.versionCode} Installed!`;
+      title.style.color = '#34D399';
+      desc.textContent = 'New version installed. Tap "Use Now" to restart the app immediately.';
+      updateBtn.textContent = 'Use Now (Restart App)';
+      updateBtn.style.background = '#10B981';
+      updateBtn.disabled = false;
     };
 
     actions.appendChild(updateBtn);
@@ -73,7 +89,7 @@
       const apkBtn = document.createElement('a');
       apkBtn.href = manifest.apkUrl;
       apkBtn.textContent = 'APK';
-      apkBtn.style.cssText = 'background:#2563EB;color:#fff;text-decoration:none;border-radius:8px;padding:8px 10px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;';
+      apkBtn.style.cssText = 'background:#1E293B;border:1px solid #3B82F6;color:#93C5FD;text-decoration:none;border-radius:8px;padding:8px 10px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;';
       actions.appendChild(apkBtn);
     }
 

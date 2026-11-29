@@ -163,6 +163,14 @@ object AutoUpdateManager {
         }
         context.startActivity(installIntent)
     }
+    fun restartApplication(context: Context) {
+        val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        }
+        if (launchIntent != null) {
+            context.startActivity(launchIntent)
+        }
+    }
 }
 
 @Composable
@@ -173,6 +181,7 @@ fun AutoUpdatePopupDialog(
 ) {
     val scope = rememberCoroutineScope()
     var isDownloading by remember { mutableStateOf(false) }
+    var installLaunched by remember { mutableStateOf(false) }
     var progress by remember { mutableFloatStateOf(0f) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
 
@@ -181,7 +190,7 @@ fun AutoUpdatePopupDialog(
         shape = RoundedCornerShape(18.dp),
         title = {
             Text(
-                text = "🚀 New Update Available (v${updateInfo.versionName})",
+                text = if (installLaunched) "✅ Update Ready (v${updateInfo.versionName})" else "🚀 New Update Available (v${updateInfo.versionName})",
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 maxLines = 2,
@@ -191,7 +200,7 @@ fun AutoUpdatePopupDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = updateInfo.releaseNotes,
+                    text = if (installLaunched) "Update downloaded & installer launched. Tap 'Use Now' once installation finishes to restart into the new version." else updateInfo.releaseNotes,
                     fontSize = 13.5.sp
                 )
                 if (isDownloading) {
@@ -218,30 +227,43 @@ fun AutoUpdatePopupDialog(
             }
         },
         confirmButton = {
-            Button(
-                onClick = {
-                    if (!isDownloading) {
-                        isDownloading = true
-                        errorMsg = null
-                        scope.launch {
-                            val res = AutoUpdateManager.downloadAndInstallApk(context, updateInfo) { p ->
-                                progress = p
-                            }
-                            isDownloading = false
-                            res.onFailure { err ->
-                                errorMsg = "Update failed: ${err.localizedMessage ?: "Network error"}"
+            if (installLaunched) {
+                Button(
+                    onClick = {
+                        AutoUpdateManager.restartApplication(context)
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = EmeraldGreen)
+                ) {
+                    Text("Use Now (Restart)", color = Color.White, maxLines = 1)
+                }
+            } else {
+                Button(
+                    onClick = {
+                        if (!isDownloading) {
+                            isDownloading = true
+                            errorMsg = null
+                            scope.launch {
+                                val res = AutoUpdateManager.downloadAndInstallApk(context, updateInfo) { p ->
+                                    progress = p
+                                }
+                                isDownloading = false
+                                res.onSuccess {
+                                    installLaunched = true
+                                }.onFailure { err ->
+                                    errorMsg = "Update failed: ${err.localizedMessage ?: "Network error"}"
+                                }
                             }
                         }
-                    }
-                },
-                enabled = !isDownloading,
-                colors = ButtonDefaults.buttonColors(containerColor = EmeraldGreen)
-            ) {
-                Text(
-                    text = if (isDownloading) "Updating..." else "Download Now",
-                    color = Color.White,
-                    maxLines = 1
-                )
+                    },
+                    enabled = !isDownloading,
+                    colors = ButtonDefaults.buttonColors(containerColor = EmeraldGreen)
+                ) {
+                    Text(
+                        text = if (isDownloading) "Updating..." else "Update Now",
+                        color = Color.White,
+                        maxLines = 1
+                    )
+                }
             }
         },
         dismissButton = {
