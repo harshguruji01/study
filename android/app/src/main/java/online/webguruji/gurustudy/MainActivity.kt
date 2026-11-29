@@ -13,9 +13,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import kotlinx.coroutines.launch
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import online.webguruji.gurustudy.alarm.AlarmScheduler
 import online.webguruji.gurustudy.data.model.NcertChapter
@@ -100,6 +104,13 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(Unit) {
                 pendingAppUpdate = online.webguruji.gurustudy.update.AutoUpdateManager.checkForUpdate(this@MainActivity)
             }
+            val authPrefs = remember { getSharedPreferences("gurustudy_auth", MODE_PRIVATE) }
+            var googleAccountEmail by remember { mutableStateOf(authPrefs.getString("google_email", null)) }
+            var showGoogleLaunchPrompt by remember {
+                mutableStateOf(!authPrefs.getBoolean("google_prompt_seen", false) && googleAccountEmail == null)
+            }
+            val sidebarDrawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+            val mainScope = rememberCoroutineScope()
 
             GuruStudyTheme(darkTheme = isDarkMode, themeMode = themeMode, accent = accentColor, fontScale = fontScale) {
                 Surface(
@@ -111,6 +122,27 @@ class MainActivity : ComponentActivity() {
                             context = this@MainActivity,
                             updateInfo = pendingAppUpdate!!,
                             onDismiss = { pendingAppUpdate = null }
+                        )
+                    }
+
+                    if (showGoogleLaunchPrompt && welcomePassed && !showDailyAlarmPrompt) {
+                        online.webguruji.gurustudy.ui.components.OptionalGoogleAuthLaunchDialog(
+                            onGoogleSignIn = {
+                                authPrefs.edit().putBoolean("google_prompt_seen", true).apply()
+                                showGoogleLaunchPrompt = false
+                                try {
+                                    startActivity(
+                                        android.content.Intent(
+                                            android.content.Intent.ACTION_VIEW,
+                                            android.net.Uri.parse("https://study.webguruji.online/app/?auth=google")
+                                        )
+                                    )
+                                } catch (_: Exception) {}
+                            },
+                            onContinueAsNewStudent = {
+                                authPrefs.edit().putBoolean("google_prompt_seen", true).apply()
+                                showGoogleLaunchPrompt = false
+                            }
                         )
                     }
 
@@ -240,8 +272,43 @@ class MainActivity : ComponentActivity() {
                             )
                         }
 
-                        // Flow 5: Main Dashboard with Navigation
+                        // Flow 5: Main Dashboard with Navigation & Three-Dot Sidebar
                         else -> {
+                            ModalNavigationDrawer(
+                                drawerState = sidebarDrawerState,
+                                drawerContent = {
+                                    online.webguruji.gurustudy.ui.components.ThreeDotSidebarContent(
+                                        userProfile = userProfile,
+                                        googleAccountEmail = googleAccountEmail,
+                                        onGoogleSignIn = {
+                                            try {
+                                                startActivity(
+                                                    android.content.Intent(
+                                                        android.content.Intent.ACTION_VIEW,
+                                                        android.net.Uri.parse("https://study.webguruji.online/app/?auth=google")
+                                                    )
+                                                )
+                                            } catch (_: Exception) {}
+                                        },
+                                        onGoogleSignOut = {
+                                            authPrefs.edit().remove("google_email").apply()
+                                            googleAccountEmail = null
+                                        },
+                                        onCheckForUpdates = {
+                                            kotlinx.coroutines.MainScope().launch {
+                                                val upd = online.webguruji.gurustudy.update.AutoUpdateManager.checkForUpdate(this@MainActivity)
+                                                if (upd != null) {
+                                                    pendingAppUpdate = upd
+                                                } else {
+                                                    Toast.makeText(this@MainActivity, "✅ You are on the latest version!", Toast.LENGTH_SHORT).show()
+                                                }
+                                            }
+                                        },
+                                        onCloseDrawer = { mainScope.launch { sidebarDrawerState.close() } }
+                                    )
+                                }
+                            ) {
+                            Box(modifier = Modifier.fillMaxSize()) {
                             Scaffold(
                                 bottomBar = {
                                     Surface(
@@ -413,6 +480,19 @@ class MainActivity : ComponentActivity() {
                                         )
                                     }
                                 }
+                            }
+                            // Top-right Three-Dot Menu Button
+                            FilledTonalIconButton(
+                                onClick = { mainScope.launch { sidebarDrawerState.open() } },
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .statusBarsPadding()
+                                    .padding(top = 6.dp, end = 8.dp)
+                                    .size(38.dp)
+                            ) {
+                                Text("⋮", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                            }
+                            }
                             }
                         }
                     }

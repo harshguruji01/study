@@ -38,6 +38,7 @@ const STATIC_ASSETS = [
   '/app/js/chapter-reader.js',
   '/app/js/doodle-crew-footer.js',
   '/app/js/auto-updater.js',
+  '/app/js/sidebar-auth.js',
   '/icon-192.png',
   '/icon-512.png'
 ];

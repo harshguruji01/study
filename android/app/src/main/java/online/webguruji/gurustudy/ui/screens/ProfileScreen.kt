@@ -97,7 +97,7 @@ fun ProfileScreen(
                             color = Color.White
                         )
                         Text(
-                            text = "GuruStudy v2.1.0 • CBSE Class 10 (2026–27)",
+                            text = "GuruStudy v2.3.2 • CBSE Class 10 (2026–27)",
                             fontSize = 11.sp,
                             color = Color(0xFFBAE6FD)
                         )
@@ -301,7 +301,10 @@ fun ProfileScreen(
                             // Accent Color
                             Text("Theme Accent Color", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                             Spacer(modifier = Modifier.height(8.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
                                 listOf(
                                     Pair("royal_blue", "Royal Blue"),
                                     Pair("emerald", "Emerald"),
@@ -315,7 +318,7 @@ fun ProfileScreen(
                                             repo.setAccentColor(id)
                                             Toast.makeText(context, "Accent set to $label", Toast.LENGTH_SHORT).show()
                                         },
-                                        label = { Text(label, fontSize = 11.sp) }
+                                        label = { Text(label, fontSize = 11.sp, maxLines = 1, softWrap = false) }
                                     )
                                 }
                             }
@@ -386,7 +389,10 @@ fun ProfileScreen(
                             Text("Daily Revision Target (Minutes)", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                             Text("Recommended: 240 mins (4 hours divided into 4 slots)", fontSize = 12.sp, color = Color(0xFF64748B))
                             Spacer(modifier = Modifier.height(8.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
                                 listOf(120, 180, 240, 300).forEach { mins ->
                                     FilterChip(
                                         selected = userProfile.dailyStudyGoalMinutes == mins,
@@ -395,7 +401,7 @@ fun ProfileScreen(
                                             repo.saveUserProfile(updated)
                                             onSaveProfile(updated)
                                         },
-                                        label = { Text("${mins / 60} Hours", fontSize = 11.sp) }
+                                        label = { Text("${mins / 60} Hours", fontSize = 11.sp, maxLines = 1, softWrap = false) }
                                     )
                                 }
                             }
@@ -405,7 +411,10 @@ fun ProfileScreen(
                             Text("Break Duration", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                             Text("Short break interval between focus sessions", fontSize = 12.sp, color = Color(0xFF64748B))
                             Spacer(modifier = Modifier.height(8.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
                                 listOf(5, 10, 15).forEach { mins ->
                                     FilterChip(
                                         selected = breakDuration == mins,
@@ -413,7 +422,7 @@ fun ProfileScreen(
                                             breakDuration = mins
                                             repo.setBreakDuration(mins)
                                         },
-                                        label = { Text("${mins}m Break", fontSize = 11.sp) }
+                                        label = { Text("${mins}m Break", fontSize = 11.sp, maxLines = 1, softWrap = false) }
                                     )
                                 }
                             }
@@ -576,7 +585,10 @@ fun ProfileScreen(
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text("Default Reader Theme", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                             Spacer(modifier = Modifier.height(8.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
                                 listOf(
                                     Pair("light", "☀️ Normal Light"),
                                     Pair("sepia", "📜 Warm Sepia"),
@@ -588,7 +600,7 @@ fun ProfileScreen(
                                             readerThemePref = id
                                             repo.setReaderTheme(id)
                                         },
-                                        label = { Text(label, fontSize = 11.sp) }
+                                        label = { Text(label, fontSize = 11.sp, maxLines = 1, softWrap = false) }
                                     )
                                 }
                             }
@@ -597,14 +609,17 @@ fun ProfileScreen(
 
                             Text("Line Spacing Mode", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                             Spacer(modifier = Modifier.height(8.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
                                 FilterChip(
                                     selected = readerLineSpacing == 1.5f,
                                     onClick = {
                                         readerLineSpacing = 1.5f
                                         repo.setReaderLineSpacing(1.5f)
                                     },
-                                    label = { Text("Standard (1.5x)", fontSize = 11.sp) }
+                                    label = { Text("Standard (1.5x)", fontSize = 11.sp, maxLines = 1, softWrap = false) }
                                 )
                                 FilterChip(
                                     selected = readerLineSpacing == 1.8f,
@@ -612,7 +627,7 @@ fun ProfileScreen(
                                         readerLineSpacing = 1.8f
                                         repo.setReaderLineSpacing(1.8f)
                                     },
-                                    label = { Text("Comfortable (1.8x)", fontSize = 11.sp) }
+                                    label = { Text("Comfortable (1.8x)", fontSize = 11.sp, maxLines = 1, softWrap = false) }
                                 )
                             }
 

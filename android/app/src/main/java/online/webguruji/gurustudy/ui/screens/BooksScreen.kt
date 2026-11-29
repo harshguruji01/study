@@ -26,6 +26,19 @@ import online.webguruji.gurustudy.data.repository.StudyRepository
 import online.webguruji.gurustudy.ui.theme.EmeraldGreen
 import online.webguruji.gurustudy.ui.theme.RoyalBlue
 
+private fun mapSubjectEmoji(icon: String, id: String): String {
+    return when {
+        icon == "calculate" || id.contains("math", true) -> "🧮"
+        icon == "science" || id.contains("sci", true) -> "🔬"
+        icon == "public" || id.contains("sst", true) || id.contains("social", true) -> "🌍"
+        icon == "menu_book" || id.contains("eng", true) -> "📖"
+        icon == "translate" || id.contains("hin", true) -> "🇮🇳"
+        icon == "smart_toy" || id.contains("ai", true) -> "🤖"
+        icon.length <= 2 -> icon
+        else -> "📘"
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun BooksScreen(
@@ -192,9 +205,11 @@ fun BooksScreen(
                     },
                     label = {
                         Text(
-                            text = "${subject.icon} ${subject.name}",
+                            text = "${mapSubjectEmoji(subject.icon, subject.id)} ${subject.name}",
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                            fontSize = 12.sp
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     },
                     shape = RoundedCornerShape(20.dp),
