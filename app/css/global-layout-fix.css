@@ -3,6 +3,37 @@
    Ensures zero vertical letter-by-letter breaking on all mobile screens (320px–430px)
    ========================================================================== */
 
+/* 0. Mobile Modal Scroll & Compact Onboarding Fit */
+.modal-backdrop {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  align-items: flex-start !important;
+  padding: 14px !important;
+}
+
+.modal-box {
+  max-height: calc(100dvh - 28px) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+  margin: auto !important;
+}
+
+#modal-onboarding .modal-box {
+  padding: 16px 18px !important;
+}
+
+#modal-onboarding .form-group {
+  margin-bottom: 10px !important;
+}
+
+#modal-onboarding .form-input,
+#modal-onboarding .form-select {
+  padding: 8px 12px !important;
+}
+
 /* 1. Global Viewport & Text Overflow Protection */
 html, body {
   width: 100%;
