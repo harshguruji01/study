@@ -1,10 +1,10 @@
 {
-  "versionCode": 12,
-  "versionName": "2.2.2",
+  "versionCode": 13,
+  "versionName": "2.2.3",
   "syllabusVersion": 2,
   "minRequiredVersion": 1,
   "forceUpdate": false,
-  "apkUrl": "https://github.com/harshguruji01/study/releases/download/v2.2.2/GuruStudy-latest.apk",
-  "sha256": "8549fd702aebc0d7078af1ea91360ae89d9ad5f5f26fe65b81a8e5a7a1344955",
-  "announcement": "New GuruStudy v2.2.2 is ready! Tap Download Now to update automatically."
+  "apkUrl": "https://github.com/harshguruji01/study/releases/download/v2.2.3/GuruStudy-latest.apk",
+  "sha256": "9b927fd7b342f1d66cf6851e132d0a7d2f4994612f55ffba73ff0eeb7424e9d7",
+  "announcement": "New GuruStudy v2.2.3 is ready! Tap Download Now to update automatically."
 }
