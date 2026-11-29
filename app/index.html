@@ -1618,7 +1618,6 @@
       </div>
     </div>
   </div>
-  </div>
 
   
   <!-- ==================== STANDALONE AUTH & SYNC MODAL ==================== -->
@@ -4010,8 +4009,6 @@
     });
 
     let currentPlanMode = '77-day';
-    let currentPlanPhaseFilter = 'all';
-    let currentPlanSearchQuery = '';
 
     const planSearchEl = document.getElementById('plan-search-input');
     if (planSearchEl) {
@@ -4280,15 +4277,6 @@
         });
       });
     }
-          document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-          document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
-          const todayNav = document.querySelector('[data-tab="tab-today"]');
-          if (todayNav) todayNav.classList.add('active');
-          document.getElementById('tab-today')?.classList.add('active');
-          await renderDashboard();
-        });
-      });
-    }
 
     async function renderMilestonesUI() {
       const grid = document.getElementById('milestones-grid');
@@ -4382,35 +4370,7 @@
       render();
     }
 
-    // Onboarding handlers
-    document.getElementById('btn-onboard-next-1').addEventListener('click', () => {
-      const name = document.getElementById('onboard-student-name').value.trim() || 'Student';
-      document.getElementById('onboarding-step-1').style.display = 'none';
-      document.getElementById('onboarding-step-2').style.display = 'block';
-    });
-
-    document.getElementById('btn-onboard-finish').addEventListener('click', async () => {
-      const name = document.getElementById('onboard-student-name').value.trim() || 'Student';
-      const lang = document.getElementById('onboard-language').value;
-      const startTime = document.getElementById('onboard-start-time').value || '17:00';
-      const tone = document.getElementById('onboard-alarm-tone').value;
-
-      await GuruDB.saveProfile({
-        student_name: name,
-        language_stream: lang,
-        target_score: '95%+'
-      });
-
-      await GuruDB.saveAlarmSettings({
-        daily_start_time: startTime,
-        alarm_tone: tone,
-        voice_tts_enabled: true
-      });
-
-      document.getElementById('modal-onboarding').classList.remove('active');
-      applyProfileToUI({ student_name: name });
-      await renderDashboard();
-    });
+    // Onboarding is handled cleanly by OnboardingEngine in app/js/gurustudy-core.js
 
     // Manual Log Handlers
     document.getElementById('btn-open-manual-log').addEventListener('click', () => {
