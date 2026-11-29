@@ -119,7 +119,7 @@ fun MockQuizTab(
     onAddMistake: (MistakeItem) -> Unit
 ) {
     var selectedSubjectFilter by remember { mutableStateOf("All") }
-    var testDurationMode by remember { mutableStateOf("Standard 10") } // "Quick 5", "Standard 10", "Timed Mock 20", "Board Mock 180m"
+    var testDurationMode by remember { mutableStateOf("Subject 20Q") } // "Subject 20Q", "Quick 5", "Standard 10", "Board Mock 180m"
 
     val allMcqs = remember(subjects, selectedSubjectFilter, testDurationMode) {
         val list = mutableListOf<Triple<String, String, McqQuestion>>()
@@ -135,9 +135,9 @@ fun MockQuizTab(
         }
         val count = when (testDurationMode) {
             "Quick 5" -> 5
-            "Timed Mock 20" -> 20
+            "Subject 20Q", "Timed Mock 20" -> 20
             "Board Mock 180m" -> 30
-            else -> 10
+            else -> 20
         }
         list.shuffled().take(count)
     }
@@ -236,12 +236,44 @@ fun MockQuizTab(
     val chTitle = currentItem.second
     val question = currentItem.third
 
+    var showUniversalHub by remember { mutableStateOf(false) }
+    val ctx = LocalContext.current
+    val repository = remember { StudyRepository(ctx) }
+
+    if (showUniversalHub) {
+        UniversalMockHubScreen(
+            repository = repository,
+            onBack = { showUniversalHub = false }
+        )
+        return
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
+        // Universal Mock Test Launcher Button (100 Tests x 50 Combined Questions)
+        Button(
+            onClick = { showUniversalHub = true },
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7C3AED)),
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 12.dp)
+                .height(48.dp)
+        ) {
+            Text(
+                text = "🌐 Universal Mock Test (100 Tests × 50 Qs) →",
+                color = Color.White,
+                fontWeight = FontWeight.Bold,
+                fontSize = 13.sp,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+            )
+        }
+
         // Filters row
         Row(
             modifier = Modifier.fillMaxWidth(),

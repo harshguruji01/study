@@ -26,6 +26,20 @@ class GuruStudyCoreUnitTest {
     }
 
     @Test
+    fun subject20Paper_returnsExactly20Questions() {
+        val paper = CbtPaperGenerator.generateSubject20Paper(subject = null)
+        assertEquals(20, paper.size)
+    }
+
+    @Test
+    fun universal50Paper_returnsExactly50QuestionsPerTest() {
+        val test1 = CbtPaperGenerator.generateUniversal50Paper(emptyList(), 1)
+        val test100 = CbtPaperGenerator.generateUniversal50Paper(emptyList(), 100)
+        assertEquals(50, test1.size)
+        assertEquals(50, test100.size)
+    }
+
+    @Test
     fun userProfile_academicRank_scalesWithXp() {
         assertEquals("Scholar", UserProfile(xpPoints = 100).academicRank)
         assertEquals("Board Contender", UserProfile(xpPoints = 1200).academicRank)

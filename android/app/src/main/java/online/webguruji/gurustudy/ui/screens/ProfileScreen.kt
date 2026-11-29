@@ -792,25 +792,11 @@ fun ProfileScreen(
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 OutlinedButton(
-                                    onClick = { showPrivacyPolicyDialog = true },
-                                    shape = RoundedCornerShape(8.dp),
-                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
-                                ) {
-                                    Text("Privacy Policy", fontSize = 11.sp, maxLines = 1, softWrap = false)
-                                }
-                                OutlinedButton(
-                                    onClick = { showTermsDialog = true },
-                                    shape = RoundedCornerShape(8.dp),
-                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
-                                ) {
-                                    Text("Terms of Use", fontSize = 11.sp, maxLines = 1, softWrap = false)
-                                }
-                                OutlinedButton(
                                     onClick = { showSupportDialog = true },
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
                                 ) {
-                                    Text("Support", fontSize = 11.sp, maxLines = 1, softWrap = false)
+                                    Text("Support & Help", fontSize = 11.sp, maxLines = 1, softWrap = false)
                                 }
                             }
                         }

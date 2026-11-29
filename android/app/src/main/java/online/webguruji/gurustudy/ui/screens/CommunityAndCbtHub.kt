@@ -40,8 +40,18 @@ import java.util.UUID
 @Composable
 fun CbtLauncherTab(subjects: List<NcertSubject>) {
     val context = LocalContext.current
+    val repository = remember { StudyRepository(context) }
     var selectedSubjIdx by remember { mutableIntStateOf(0) }
-    var selectedMarks by remember { mutableIntStateOf(80) }
+    var selectedMarks by remember { mutableIntStateOf(20) }
+    var showUniversalHub by remember { mutableStateOf(false) }
+
+    if (showUniversalHub) {
+        UniversalMockHubScreen(
+            repository = repository,
+            onBack = { showUniversalHub = false }
+        )
+        return
+    }
 
     Column(
         modifier = Modifier
@@ -56,29 +66,48 @@ fun CbtLauncherTab(subjects: List<NcertSubject>) {
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("📝 CBSE Class 10 CBT Mock Simulator", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                Text("📝 Subject-Wise 20Q & Universal 100-Test Hub", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
                 Text(
-                    text = "Official Sections A–E pattern • Question Palette Drawer • Assertion-Reason & Case Studies • Step-Marking Rubric • Weak-Chapter Heatmap",
+                    text = "Each subject has its own 20-question mock test, plus 100 Universal Combined Tests (50 questions each across all subjects).",
                     fontSize = 12.5.sp,
                     color = Color(0xFFBAE6FD)
                 )
             }
         }
 
-        Text("Select Subject", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        // Prominent Universal Mock Test Button (100 Tests x 50 Combined Questions)
+        Button(
+            onClick = { showUniversalHub = true },
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7C3AED)),
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(54.dp)
+        ) {
+            Text(
+                text = "🌐 Universal Mock Test (100 Tests × 50 Qs) →",
+                color = Color.White,
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        Text("Select Subject (20-Question Subject Mock)", fontWeight = FontWeight.Bold, fontSize = 14.sp)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(subjects.size) { i ->
                 FilterChip(
                     selected = selectedSubjIdx == i,
                     onClick = { selectedSubjIdx = i },
-                    label = { Text(subjects[i].name, maxLines = 1) }
+                    label = { Text(subjects[i].name, maxLines = 1, softWrap = false) }
                 )
             }
         }
 
         Text("Select Paper Pattern", fontWeight = FontWeight.Bold, fontSize = 14.sp)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(80 to "Full 80M (3 Hrs)", 40 to "Half 40M (90m)", 20 to "Quick 20M (45m)").forEach { (m, label) ->
+            listOf(20 to "Subject 20Q (30m)", 40 to "Half 40M (90m)", 80 to "Full 80M (3 Hrs)").forEach { (m, label) ->
                 FilterChip(
                     selected = selectedMarks == m,
                     onClick = { selectedMarks = m },
@@ -102,7 +131,7 @@ fun CbtLauncherTab(subjects: List<NcertSubject>) {
                 .fillMaxWidth()
                 .height(52.dp)
         ) {
-            Text("🚀 Start CBT Mock Exam Now", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            Text("🚀 Start ${subjects.getOrNull(selectedSubjIdx)?.name ?: "Subject"} Mock ($selectedMarks Q/M)", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

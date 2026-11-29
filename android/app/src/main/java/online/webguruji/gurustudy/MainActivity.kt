@@ -310,6 +310,34 @@ class MainActivity : ComponentActivity() {
                             ) {
                             Box(modifier = Modifier.fillMaxSize()) {
                             Scaffold(
+                                topBar = {
+                                    Surface(
+                                        color = MaterialTheme.colorScheme.surface,
+                                        shadowElevation = 2.dp
+                                    ) {
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .statusBarsPadding()
+                                                .padding(horizontal = 16.dp, vertical = 8.dp),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Text(
+                                                text = "🎓 GuruStudy",
+                                                fontSize = 17.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                            IconButton(
+                                                onClick = { mainScope.launch { sidebarDrawerState.open() } },
+                                                modifier = Modifier.size(36.dp)
+                                            ) {
+                                                Text("⋮", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                        }
+                                    }
+                                },
                                 bottomBar = {
                                     Surface(
                                         modifier = Modifier
@@ -480,17 +508,6 @@ class MainActivity : ComponentActivity() {
                                         )
                                     }
                                 }
-                            }
-                            // Top-right Three-Dot Menu Button
-                            FilledTonalIconButton(
-                                onClick = { mainScope.launch { sidebarDrawerState.open() } },
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .statusBarsPadding()
-                                    .padding(top = 6.dp, end = 8.dp)
-                                    .size(38.dp)
-                            ) {
-                                Text("⋮", fontSize = 18.sp, fontWeight = FontWeight.Bold)
                             }
                             }
                             }

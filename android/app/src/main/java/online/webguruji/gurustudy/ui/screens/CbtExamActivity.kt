@@ -77,9 +77,10 @@ class CbtExamActivity : ComponentActivity() {
         val subjectId = intent.getStringExtra("SUBJECT_ID") ?: "science"
         val totalMarks = intent.getIntExtra("TOTAL_MARKS", 80)
         val isOfficialSunday = intent.getBooleanExtra("IS_OFFICIAL_SUNDAY", false)
+        val universalTestNum = intent.getIntExtra("UNIVERSAL_TEST_NUM", 0)
 
         val repository = StudyRepository(this)
-        val attemptId = UUID.randomUUID().toString()
+        val attemptId = if (universalTestNum > 0) "universal_$universalTestNum" else UUID.randomUUID().toString()
         focusGuard.recordExamStart(attemptId)
 
         // Vol 2 Prompt 67/68/75: Block ranked Sunday exams on rooted/hooked/VPN-proxy devices
@@ -95,15 +96,20 @@ class CbtExamActivity : ComponentActivity() {
             isExternalDisplayDetected = external
         }.apply { start() }
 
-        // Vol 2 Prompt 63: Deterministic per-student question shuffle
-        val rawQuestions = CbtPaperGenerator.generate80MarkPaper(
-            repository.getSubjects().find { it.id == subjectId } ?: repository.getSubjects().firstOrNull(),
-            totalMarks
-        )
-        val questions = ExamFocusGuard.deterministicShuffle(rawQuestions, attemptId)
+        // Vol 2 Prompt 63: Deterministic per-student question shuffle (or Universal 50Q Test #1..#100)
+        val rawQuestions = if (universalTestNum > 0) {
+            CbtPaperGenerator.generateUniversal50Paper(repository.getSubjects(), universalTestNum)
+        } else {
+            CbtPaperGenerator.generate80MarkPaper(
+                repository.getSubjects().find { it.id == subjectId } ?: repository.getSubjects().firstOrNull(),
+                totalMarks
+            )
+        }
+        val questions = if (universalTestNum > 0) rawQuestions else ExamFocusGuard.deterministicShuffle(rawQuestions, attemptId)
 
         val userProfile = repository.getUserProfile()
         val subject = repository.getSubjects().find { it.id == subjectId } ?: repository.getSubjects().firstOrNull()
+        val examTitle = if (universalTestNum > 0) "Universal Mock #$universalTestNum" else (subject?.name ?: "CBSE Class 10")
 
         setContent {
             GuruStudyTheme(
@@ -138,7 +144,7 @@ class CbtExamActivity : ComponentActivity() {
                             }
                             else -> {
                                 CbtExamScreen(
-                                    subjectName = subject?.name ?: "CBSE Class 10",
+                                    subjectName = examTitle,
                                     totalMarks = totalMarks,
                                     isOfficialSunday = isOfficialSunday,
                                     questions = questions,
@@ -353,7 +359,7 @@ fun CbtExamScreen(
         repository.addMockTestRecord(
             MockTestRecord(
                 id = UUID.randomUUID().toString(),
-                title = if (isOfficialSunday) "Sunday All-India Mock" else "$subjectName ${totalMarks}M CBT",
+                title = if (subjectName.startsWith("Universal Mock #")) subjectName else if (isOfficialSunday) "Sunday All-India Mock" else "$subjectName ${totalMarks}M CBT",
                 subjectName = subjectName,
                 scoreObtained = obtained,
                 totalMarks = total,
