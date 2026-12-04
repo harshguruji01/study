@@ -11,8 +11,8 @@ android {
         applicationId = "online.webguruji.gurustudy"
         minSdk = 26
         targetSdk = 35
-        versionCode = 19
-        versionName = "2.3.9"
+        versionCode = 21
+        versionName = "2.3.11"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
